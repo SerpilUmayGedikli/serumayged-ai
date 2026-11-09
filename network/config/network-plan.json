@@ -1,0 +1,31 @@
+{
+  "disclaimer": "All addresses, hostnames and rules are fictional lab design data. They are not applied to any real network.",
+  "networks": [
+    {"name":"Corporate LAN","cidr":"10.30.10.0/24","gateway":"10.30.10.1","vlan":10,"dhcp_pool":"10.30.10.100-10.30.10.199","static_ips":[]},
+    {"name":"Server Network","cidr":"10.30.20.0/24","gateway":"10.30.20.1","vlan":20,"dhcp_pool":null,"static_ips":["10.30.20.10","10.30.20.11","10.30.20.12","10.30.20.13","10.30.20.14"]},
+    {"name":"Management Network","cidr":"10.30.30.0/24","gateway":"10.30.30.1","vlan":30,"dhcp_pool":"10.30.30.100-10.30.30.149","static_ips":[]},
+    {"name":"AI & Research","cidr":"10.30.40.0/24","gateway":"10.30.40.1","vlan":40,"dhcp_pool":"10.30.40.100-10.30.40.149","static_ips":[]},
+    {"name":"Database Network","cidr":"10.30.50.0/24","gateway":"10.30.50.1","vlan":50,"dhcp_pool":null,"static_ips":["10.30.50.10"]},
+    {"name":"DMZ","cidr":"10.30.60.0/24","gateway":"10.30.60.1","vlan":60,"dhcp_pool":null,"static_ips":["10.30.60.10"]},
+    {"name":"Guest Network","cidr":"10.30.70.0/24","gateway":"10.30.70.1","vlan":70,"dhcp_pool":"10.30.70.50-10.30.70.220","static_ips":[]},
+    {"name":"Backup Network","cidr":"10.30.80.0/24","gateway":"10.30.80.1","vlan":80,"dhcp_pool":null,"static_ips":["10.30.80.10"]},
+    {"name":"VPN","cidr":"10.30.90.0/24","gateway":"10.30.90.1","vlan":90,"dhcp_pool":"10.30.90.100-10.30.90.180","static_ips":[]}
+  ],
+  "dns_records": [
+    {"name":"sgai-dc01.ad.serumayged.test","type":"A","value":"10.30.20.10"},
+    {"name":"sgai-lnx01.ad.serumayged.test","type":"A","value":"10.30.20.11"},
+    {"name":"sgai-web01.ad.serumayged.test","type":"A","value":"10.30.60.10"},
+    {"name":"sgai-db01.ad.serumayged.test","type":"A","value":"10.30.50.10"},
+    {"name":"sgai-mon01.ad.serumayged.test","type":"A","value":"10.30.20.12"},
+    {"name":"sgai-ai01.ad.serumayged.test","type":"A","value":"10.30.20.13"},
+    {"name":"sgai-mlo01.ad.serumayged.test","type":"A","value":"10.30.20.14"}
+  ],
+  "firewall_rules": [
+    {"id":"FW-001","source":"Corporate LAN","destination":"DMZ","protocol":"TCP","port":"443","action":"ALLOW","direction":"intra","justification":"Internal web access","logging":"allow"},
+    {"id":"FW-002","source":"Management Network","destination":"Server Network","protocol":"TCP","port":"22,3389","action":"ALLOW","direction":"intra","justification":"Authorized administration","logging":"allow"},
+    {"id":"FW-003","source":"AI & Research","destination":"Database Network","protocol":"TCP","port":"5432","action":"ALLOW","direction":"intra","justification":"Approved experiment data access","logging":"allow"},
+    {"id":"FW-004","source":"Backup Network","destination":"Server Network","protocol":"TCP","port":"22,443,8007","action":"ALLOW","direction":"intra","justification":"Backup jobs","logging":"allow"},
+    {"id":"FW-005","source":"Management Network","destination":"Server Network","protocol":"UDP/TCP","port":"53","action":"ALLOW","direction":"intra","justification":"Internal DNS administration/use","logging":"allow"},
+    {"id":"FW-999","source":"ANY","destination":"ANY","protocol":"ANY","port":"ANY","action":"DENY","direction":"any","justification":"Default deny","logging":"deny"}
+  ]
+}

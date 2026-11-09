@@ -1,0 +1,2 @@
+# Incident Response
+NIST flow: Preparation, Detection, Analysis, Containment, Eradication, Recovery, Lessons Learned. Scenarios include compromised account, SSH indication, exposed key, vulnerable image, DB credential, AD anomaly, ransomware, backup failure, artifact tampering and prompt injection. Preserve evidence, scope/communicate, use approved containment and validate recovery; none occurred.

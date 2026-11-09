@@ -1,0 +1,2 @@
+route: { receiver: planned-local-receiver }
+receivers: [{ name: planned-local-receiver }]

@@ -1,0 +1,2 @@
+# Web Server Hardening
+Method sınırı, request limit, hidden-file denial, CSP, XFO, nosniff, Referrer-Policy, rate limit ve timeout saldırı yüzeyini azaltır. Ubuntu: `grep add_header web/nginx/snippets/security-headers.conf`; PowerShell: `Select-String add_header web/nginx/snippets/security-headers.conf`. Alıştırma: HSTS’nin neden yorum satırında olduğunu açıklayın. Güvenlik: limitler gerçek trafik ölçümü olmadan uygulanmaz.

@@ -1,0 +1,9 @@
+title: Synthetic impossible travel example
+id: sgai-synthetic-001
+status: experimental
+logsource: {category: authentication}
+detection:
+  selection: {synthetic: true, scenario: impossible_travel}
+  condition: selection
+level: medium
+tags: [attack.t1078, atlas]

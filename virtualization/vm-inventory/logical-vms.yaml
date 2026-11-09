@@ -1,0 +1,11 @@
+version: 1
+scope: static-design-only
+vms:
+  - name: SGAI-CLD01
+    role: optional-free-remote-lab
+    status: PLANNED
+    resources: {vcpu: 2, memory_mib: 4096, disk_gib: 40}
+  - name: SGAI-K8S01
+    role: kubernetes-lab
+    status: PLANNED
+    resources: {vcpu: 4, memory_mib: 8192, disk_gib: 60}

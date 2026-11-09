@@ -1,0 +1,3 @@
+# Automation Architecture (Planned)
+
+SGAI-AUTO01 is a logical control-node identity, initially WSL2 Ubuntu, not a deployed server. Ansible is the primary Linux configuration-management design; PowerShell supports Windows audit; Bash/Python provide offline validation. Inventory separates lab placeholders from future production inventory. Flow: reviewed Git config → audit/dry-run → static report → future approved apply. Authentication uses future scoped SSH keys/WinRM credentials stored outside Git; automation account is not Domain Admin or PostgreSQL superuser. Logs/metrics/backups follow Phase 07/08 designs.

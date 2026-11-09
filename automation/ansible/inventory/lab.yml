@@ -1,0 +1,16 @@
+all:
+  vars: { ansible_connection: local, sgai_execution_mode: audit }
+  children:
+    sgai_logical:
+      hosts:
+        SGAI-LNX01: { sgai_state: LAB_VALIDATED }
+        SGAI-WEB01: { sgai_state: DESIGNED }
+        SGAI-DB01: { sgai_state: DESIGNED }
+        SGAI-MON01: { sgai_state: DESIGNED }
+        SGAI-DC01: { sgai_state: PLANNED }
+        SGAI-NET01: { sgai_state: PLANNED }
+        SGAI-BKP01: { sgai_state: PLANNED }
+        SGAI-AI01: { sgai_state: DESIGNED }
+        SGAI-MLO01: { sgai_state: DESIGNED }
+        SGAI-CLD01: { sgai_state: PLANNED }
+        SGAI-K8S01: { sgai_state: PLANNED }

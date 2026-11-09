@@ -1,0 +1,2 @@
+---
+- import_playbook: inventory_audit.yml

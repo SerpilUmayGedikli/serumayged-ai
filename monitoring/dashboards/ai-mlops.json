@@ -1,0 +1,1 @@
+{"title":"SGAI AI & MLOps (PLANNED)","schemaVersion":41,"panels":[{"type":"text","title":"Future metrics","options":{"content":"Inference latency, errors, model version, training and GPU if compatible."}}]}

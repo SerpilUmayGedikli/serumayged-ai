@@ -1,0 +1,2 @@
+# Security Architecture (Design Only)
+SGAI-SEC01 is a logical WSL2/repository security-management identity, not a running server. Defense in depth combines Phase 03 segmentation (fictional `10.30.0.0/16`, deployment collision check required), IAM least privilege, hardened endpoints, Nginx/DB/container controls, encrypted backup, monitoring and incident response. All controls are DESIGNED/DOCUMENTED, not VERIFIED.

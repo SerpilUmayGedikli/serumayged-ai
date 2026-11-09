@@ -1,0 +1,10 @@
+name: automation-validation
+on: [push, pull_request]
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m py_compile automation/python/*.py
+      - run: bash -n automation/bash/*.sh
+      - run: python tests/phase_09_automation/test_automation.py

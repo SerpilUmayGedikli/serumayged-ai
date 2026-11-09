@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!*.example
+secrets/
+datasets/raw/
+datasets/processed/
+artifacts/
+models/
+mlruns/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf

@@ -1,0 +1,3 @@
+# Authentication and Authorization
+
+Authentication proves identity; authorization decides permitted action. LDAP searches directory attributes using a least-privilege bind identity, approved search base and narrow filter; anonymous or insecure simple bind is not a normal design. LDAPS protects LDAP transport with validated server certificate, trust chain and renewal ownership. Kerberos uses a KDC, Ticket Granting Ticket (TGT), Ticket Granting Service (TGS) tickets and SPNs; DNS SRV records locate services. Realm/time synchronization, ticket expiry and renewal are planned controls. NTLM is legacy-only, restricted, monitored and replaced with Kerberos where feasible.

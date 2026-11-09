@@ -1,0 +1,3 @@
+# Organizational Units
+
+Root `SERUMAYGED` contains Users, Groups, Computers, Workstations, Servers, ServiceAccounts, Departments, AdministrativeAccounts, DisabledAccounts and TestLab. Departments has AI Research & Development, Infrastructure & Systems, Network & Cybersecurity, DevOps & Cloud Engineering and Data & Database Engineering children. Each OU scopes delegated administration and GPO targeting; it is not a permission grant. Servers has stricter administrator ownership; ServiceAccounts has no interactive-user GPO; DisabledAccounts blocks normal access; TestLab prevents lab policy from leaking to managed production-like endpoints.

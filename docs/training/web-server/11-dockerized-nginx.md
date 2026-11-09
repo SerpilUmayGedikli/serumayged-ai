@@ -1,0 +1,2 @@
+# Dockerized Nginx Architecture
+Compose, Nginx tasarımını gelecekte izole `sgai-web-lab` projesinde tanımlar. localhost `8088`, read-only filesystem, capability drop, healthcheck ve 128M limit statik tasarım seçenekleridir. Ubuntu/PowerShell: yalnız `docker compose config` gelecekte statik inceleme için kullanılabilir. Alıştırma: `sgai_web_net`i bulun. Güvenlik: `up`, `pull`, `build` çalıştırılmaz.

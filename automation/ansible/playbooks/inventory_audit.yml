@@ -1,0 +1,10 @@
+---
+- name: SGAI logical inventory audit only
+  hosts: sgai_logical
+  gather_facts: false
+  tags: [audit, read_only]
+  tasks:
+    - ansible.builtin.assert:
+        that: [sgai_execution_mode == 'audit', sgai_state is defined]
+        quiet: true
+      tags: [audit, read_only]

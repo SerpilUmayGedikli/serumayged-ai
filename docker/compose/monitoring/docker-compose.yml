@@ -1,0 +1,21 @@
+name: sgai-monitoring-lab
+services:
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    profiles: [minimal]
+    networks: [sgai_mon_net]
+    volumes: ["../../../monitoring/config/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "sgai_prometheus_data:/prometheus"]
+    deploy: { resources: { limits: { cpus: "0.25", memory: 512M } } }
+  grafana:
+    image: grafana/grafana:11.5.2
+    profiles: [minimal]
+    networks: [sgai_mon_net]
+    deploy: { resources: { limits: { cpus: "0.25", memory: 384M } } }
+  loki:
+    image: grafana/loki:3.4.2
+    profiles: [logging]
+    networks: [sgai_mon_net]
+    volumes: ["../../../monitoring/config/loki.yml:/etc/loki/config.yml:ro", "sgai_loki_data:/loki"]
+    deploy: { resources: { limits: { cpus: "0.25", memory: 512M } } }
+networks: { sgai_mon_net: { name: sgai_mon_net, internal: true } }
+volumes: { sgai_prometheus_data: { name: sgai_prometheus_data }, sgai_loki_data: { name: sgai_loki_data } }

@@ -1,0 +1,1 @@
+{"title":"SGAI Docker Infrastructure (PLANNED)","schemaVersion":41,"panels":[{"type":"text","title":"Future metrics","options":{"content":"Container CPU, memory, network and health; no socket access in Phase 07."}}]}

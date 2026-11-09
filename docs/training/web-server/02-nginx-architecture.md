@@ -1,0 +1,2 @@
+# Nginx Architecture
+Nginx worker process, event loop, server block, location ve log bileşenlerinden oluşur. `web/nginx/nginx.conf` küçük lab sınırları için 1 worker/256 connection kullanır; bu ölçülmüş kapasite değildir. Ubuntu: `bash web/tools/web-check.sh --inventory`; PowerShell: `./web/tools/web-check.ps1`. Alıştırma: include zincirini izleyin. Güvenlik: `server_tokens off` tasarımdır, çalışan kontrol değildir.

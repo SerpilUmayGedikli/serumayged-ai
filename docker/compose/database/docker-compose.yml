@@ -1,0 +1,32 @@
+name: sgai-db-lab
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    container_name: sgai-db-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sgai_lab}
+      POSTGRES_USER: ${POSTGRES_USER:-db_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set_in_local_env_only}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - sgai_db_data:/var/lib/postgresql/data
+    networks: [sgai_db_net]
+    restart: unless-stopped
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: { cpus: "0.75", memory: 1G }
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+volumes:
+  sgai_db_data:
+    name: sgai_db_data
+networks:
+  sgai_db_net:
+    name: sgai_db_net
+    internal: true

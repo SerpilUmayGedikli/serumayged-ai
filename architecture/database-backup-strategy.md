@@ -1,0 +1,5 @@
+# Database Backup and Restore Strategy
+
+`pg_dump` provides logical full/schema backups; `pg_restore` restores reviewed backups; `pg_dumpall` is reserved for cluster-wide needs. Planned targets: encrypted, access-controlled storage and later SGAI-BKP01/off-site copy through a separately approved policy. Backups, dumps and archives never enter Git.
+
+Physical backup/WAL archiving are future designs for point-in-time recovery only after storage, encryption and operational ownership are approved. RPO/RTO are **NOT_DEFINED targets** until data class, storage, restore test and staffing are approved. Proposed policy: scheduled logical backup, retention by documented business need, checksum/encryption, least-privilege backup account, and periodic isolated restore verification. A restore test uses a disposable isolated target, records checksum/restore duration/result, then destroys only test data. Failure requires alerting, immutable evidence, investigation and no destructive retry. Backup status/age is a future SGAI-MON01 metric.

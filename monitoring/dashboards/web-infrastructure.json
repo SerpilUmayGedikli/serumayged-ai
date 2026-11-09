@@ -1,0 +1,1 @@
+{"title":"SGAI Web Infrastructure (PLANNED)","schemaVersion":41,"panels":[{"type":"text","title":"Future metrics","options":{"content":"Request rate, 4xx/5xx, latency and proxy health."}}]}

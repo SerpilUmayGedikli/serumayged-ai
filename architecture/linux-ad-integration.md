@@ -1,0 +1,3 @@
+# Linux AD Integration — Planned
+
+SGAI-LNX01 may later use `realmd`, SSSD, Kerberos, LDAP, PAM and NSS to authenticate approved domain groups. Example policy: only a dedicated `GG_Linux_Admins` group receives controlled sudo through a reviewed sudoers drop-in; Domain Admins and ordinary domain users do not automatically receive root/sudo. SSH access uses allowed groups and keys/MFA policy. Offline SSSD authentication cache is a risk: cache duration, revoked-account behavior and laptop/offline exception must be approved before use. Service identities must be non-interactive. No `/etc/sssd`, `krb5.conf`, PAM, sudo or SSH file is changed.

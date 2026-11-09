@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"SyntheticSecurityEvent","type":"object","required":["event_id","source","classification","synthetic"],"properties":{"event_id":{"type":"string"},"source":{"type":"string"},"classification":{"enum":["low","medium","high","critical"]},"synthetic":{"const":true}}}

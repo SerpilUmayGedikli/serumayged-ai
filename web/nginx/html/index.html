@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SERUMAYGED AI Technologies static Enterprise Operations Portal — evidence-based project state, no live telemetry">
+<title>SERUMAYGED AI | Operations Portal</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to dashboard content</a>
+<div class="nav-backdrop" hidden></div>
+<aside id="nav-links" class="sidebar" aria-label="Dashboard navigation">
+  <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">S</span><span>SERUMAYGED <b>AI</b><small>TECHNOLOGIES</small></span></a>
+  <nav class="side-nav" aria-label="Primary navigation">
+    <p class="nav-group">Overview</p>
+    <a class="active" href="#overview"><i aria-hidden="true">⌘</i>Dashboard</a>
+    <a href="#systems"><i aria-hidden="true">▣</i>Servers</a>
+    <a href="#portal"><i aria-hidden="true">▦</i>Service catalogue</a>
+    <p class="nav-group">Infrastructure</p>
+    <a href="#architecture"><i aria-hidden="true">⌁</i>Network &amp; architecture</a>
+    <a href="#monitoring"><i aria-hidden="true">◍</i>Monitoring</a>
+    <a href="#ai-research"><i aria-hidden="true">✦</i>AI / ML platform</a>
+    <a href="#lab-status"><i aria-hidden="true">▤</i>Resources &amp; status</a>
+    <p class="nav-group">Program</p>
+    <a href="#phases"><i aria-hidden="true">◫</i>Phases 00–21</a>
+    <a href="#operations"><i aria-hidden="true">⟲</i>Operations</a>
+  </nav>
+  <div class="side-footer"><a href="#documentation"><i aria-hidden="true">▧</i>Documentation</a><p><span></span>LAB / STATIC MODE</p></div>
+</aside>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Toggle navigation menu</span><span aria-hidden="true">☰</span></button>
+    <div class="title-block"><p>Operations <b>/</b> <span id="crumb">Dashboard</span></p><h1>Enterprise Infrastructure &amp; AI Operations</h1></div>
+    <label class="global-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search servers and services</span><input id="portal-search" type="search" placeholder="Search servers, services, status…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+    <div class="top-actions"><span class="mode-pill"><i></i>STATIC LAB</span><span class="profile" aria-hidden="true">SA</span></div>
+  </header>
+  <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+  <main id="main-content">
+
+    <section class="hero dashboard-section" id="overview">
+      <div>
+        <p class="eyebrow"><span></span>SERUMAYGED AI Technologies · Enterprise Infrastructure &amp; AI Data Center</p>
+        <h2>Intelligence<br><strong>Beyond Boundaries.</strong></h2>
+        <p class="lede">A governed view of the SERUMAYGED AI laboratory: architecture, operational evidence and approval boundaries. Static demonstration — every value on this page comes from repository evidence, never invented live telemetry.</p>
+        <div class="hero-actions"><a class="primary-button" href="#systems">Browse 11 logical servers <b aria-hidden="true">→</b></a><a class="ghost-button" href="#lab-status">View operational status</a></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="node n1"></div><div class="node n2"></div><div class="node n3"></div><div class="node n4"></div><div class="line l1"></div><div class="line l2"></div><div class="line l3"></div><div class="visual-card"><small>OPERATING MODE</small><strong>Static evidence</strong><em>No live telemetry · Not deployed</em></div></div>
+    </section>
+
+    <section class="summary-grid dashboard-section" aria-label="Project summary">
+      <a href="#systems"><span class="metric cyan" aria-hidden="true">▣</span><p>Logical servers</p><strong>11</strong><small>Architecture inventory, not VMs</small></a>
+      <a href="#phases"><span class="metric blue" aria-hidden="true">◫</span><p>Project phases</p><strong>22</strong><small>00–20 validated · 21 in progress</small></a>
+      <a href="#portal"><span class="metric violet" aria-hidden="true">⌬</span><p>Service domains</p><strong>15</strong><small>Designed and catalogued</small></a>
+      <a href="#lab-status"><span class="metric amber" aria-hidden="true">◔</span><p>Awaiting approval</p><strong>2</strong><small>SGAI-WEB01 · SGAI-DB01</small></a>
+      <a href="#lab-status"><span class="metric slate" aria-hidden="true">◉</span><p>Deployed services</p><strong>0</strong><small>No Docker deployment</small></a>
+      <a href="#ai-research"><span class="metric green" aria-hidden="true">✓</span><p>Healthy (local test)</p><strong>1</strong><small>Synthetic ML demo</small></a>
+    </section>
+
+    <!-- 11 logical servers -->
+    <section class="section-heading dashboard-section" id="systems">
+      <div><p class="eyebrow">Server catalogue</p><h2>11 logical servers</h2><p>Logical identities from <code>architecture/server-inventory.md</code>. Resource figures are planning profiles, not measurements. No identity is running.</p></div>
+      <div class="filter-bar" role="group" aria-label="Filter servers by status" data-filter-group="server-grid">
+        <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="healthy" aria-pressed="false">Healthy</button>
+        <button type="button" class="chip" data-filter="approval" aria-pressed="false">Awaiting approval</button>
+        <button type="button" class="chip" data-filter="blocked" aria-pressed="false">Blocked</button>
+        <button type="button" class="chip" data-filter="notrun" aria-pressed="false">Not run</button>
+        <button type="button" class="chip" data-filter="validated" aria-pressed="false">Validated</button>
+        <button type="button" class="chip" data-filter="designed" aria-pressed="false">Designed</button>
+        <button type="button" class="chip" data-filter="planned" aria-pressed="false">Planned</button>
+      </div>
+    </section>
+    <section class="server-grid dashboard-section" id="server-grid" aria-label="Logical server catalogue">
+      <article class="server-card" data-portal-card data-status="validated" data-search="sgai-lnx01 linux wsl2 ubuntu administration lab validated tools">
+        <header><code>SGAI-LNX01</code><span class="badge validated">LAB_VALIDATED</span></header>
+        <h3>Linux administration</h3><p>WSL2 Linux lab; Phase 01 tooling validated in the lab.</p>
+        <dl><dt>Zone</dt><dd>Lab services</dd><dt>Profile</dt><dd>1–2 vCPU · 1–2 GB (plan)</dd><dt>Runtime</dt><dd>No server deployment</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="approval" data-search="sgai-web01 web nginx reverse proxy dmz awaiting approval docker">
+        <header><code>SGAI-WEB01</code><span class="badge approval">AWAITING_APPROVAL</span></header>
+        <h3>Nginx reverse proxy</h3><p>Localhost-only Compose reviewed; container creation needs explicit approval.</p>
+        <dl><dt>Zone</dt><dd>DMZ / lab services</dd><dt>Profile</dt><dd>0.25 vCPU · 256 MB (plan)</dd><dt>Runtime</dt><dd>Not deployed · port 8088 not listening</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="approval" data-search="sgai-db01 database postgresql vlan 50 awaiting approval">
+        <header><code>SGAI-DB01</code><span class="badge approval">AWAITING_APPROVAL</span></header>
+        <h3>PostgreSQL data service</h3><p>Private <code>sgai_db_net</code>, least-privilege roles, no host port.</p>
+        <dl><dt>Zone</dt><dd>DB VLAN 50 · 10.30.50.10 (plan)</dd><dt>Profile</dt><dd>0.75 CPU · 1 GiB (plan)</dd><dt>Runtime</dt><dd>Not deployed</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="blocked" data-search="sgai-mon01 monitoring prometheus grafana loki blocked resource limit">
+        <header><code>SGAI-MON01</code><span class="badge blocked">BLOCKED_RESOURCE_LIMIT</span></header>
+        <h3>Prometheus · Grafana · Loki</h3><p>Minimal profile needs ~896 MiB; captured free RAM ~460 MiB.</p>
+        <dl><dt>Zone</dt><dd>Server VLAN 20 · 10.30.20.12 (plan)</dd><dt>Profile</dt><dd>1 vCPU · 1–2 GB (plan)</dd><dt>Runtime</dt><dd>Not started</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="designed" data-search="sgai-dc01 active directory dns identity ad.serumayged.test designed">
+        <header><code>SGAI-DC01</code><span class="badge designed">DESIGNED</span></header>
+        <h3>AD DS / DNS identity</h3><p>Domain <code>ad.serumayged.test</code>; nothing installed.</p>
+        <dl><dt>Zone</dt><dd>Server VLAN 20 · 10.30.20.10 (plan)</dd><dt>Profile</dt><dd>2 vCPU · 3–4 GB (plan)</dd><dt>Runtime</dt><dd>NOT_RUN</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="planned" data-search="sgai-net01 network firewall opnsense edge planned">
+        <header><code>SGAI-NET01</code><span class="badge planned">PLANNED</span></header>
+        <h3>OPNsense firewall lab</h3><p>Network edge with two isolated virtual NICs; deny inbound.</p>
+        <dl><dt>Zone</dt><dd>Network edge</dd><dt>Profile</dt><dd>1–2 vCPU · 1–2 GB (plan)</dd><dt>Runtime</dt><dd>Later VM</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="notrun" data-search="sgai-bkp01 backup recovery restic restore planned not run vlan 80">
+        <header><code>SGAI-BKP01</code><span class="badge notrun">NOT_RUN</span></header>
+        <h3>Backup &amp; recovery</h3><p>PLANNED service; Phase 21 backup/restore test not run.</p>
+        <dl><dt>Zone</dt><dd>Backup VLAN 80 · 10.30.80.0/24</dd><dt>Profile</dt><dd>1–2 vCPU · 1–2 GB + storage (plan)</dd><dt>Runtime</dt><dd>No backup or restore proof</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="healthy" data-search="sgai-ai01 ai ml training model serving healthy synthetic demo sklearn">
+        <header><code>SGAI-AI01</code><span class="badge healthy">HEALTHY · LOCAL TEST</span></header>
+        <h3>AI training &amp; serving</h3><p>DESIGNED server; synthetic scikit-learn demo passed batch/handler test.</p>
+        <dl><dt>Zone</dt><dd>AI compute</dd><dt>Profile</dt><dd>2–6 threads · 4–8 GB in use (plan)</dd><dt>Runtime</dt><dd>No host port bound</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="designed" data-search="sgai-mlo01 mlops mlflow registry evaluation designed">
+        <header><code>SGAI-MLO01</code><span class="badge designed">DESIGNED</span></header>
+        <h3>MLOps metadata</h3><p>MLflow, registry and evaluation architecture.</p>
+        <dl><dt>Zone</dt><dd>AI / MLOps</dd><dt>Profile</dt><dd>1 vCPU · 1 GB (plan)</dd><dt>Runtime</dt><dd>NOT_RUN</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="planned" data-search="sgai-cld01 cloud remote lab optional planned">
+        <header><code>SGAI-CLD01</code><span class="badge planned">PLANNED</span></header>
+        <h3>Optional remote lab</h3><p>Only if a free offer is verified; offsite test only.</p>
+        <dl><dt>Zone</dt><dd>Optional edge</dd><dt>Profile</dt><dd>2 vCPU · 4 GiB (plan)</dd><dt>Runtime</dt><dd>No provider account</dd></dl>
+      </article>
+      <article class="server-card" data-portal-card data-status="planned" data-search="sgai-k8s01 kubernetes k3s cluster orchestration planned">
+        <header><code>SGAI-K8S01</code><span class="badge planned">PLANNED</span></header>
+        <h3>k3s learning lab</h3><p>Isolated minimal cluster; templates only.</p>
+        <dl><dt>Zone</dt><dd>Orchestration</dd><dt>Profile</dt><dd>2 vCPU · 2–4 GB (plan)</dd><dt>Runtime</dt><dd>No cluster</dd></dl>
+      </article>
+      <p class="empty-state" hidden>No servers match the current search or filter.</p>
+    </section>
+
+    <!-- Service catalogue -->
+    <section class="section-heading dashboard-section" id="portal">
+      <div id="infrastructure"><p class="eyebrow">Service catalogue</p><h2>Infrastructure domains</h2><p>Cards describe actual project state. Select a card to jump to its context.</p></div>
+      <div class="filter-bar" role="group" aria-label="Filter services by status" data-filter-group="domain-grid">
+        <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="healthy" aria-pressed="false">Healthy</button>
+        <button type="button" class="chip" data-filter="approval" aria-pressed="false">Awaiting approval</button>
+        <button type="button" class="chip" data-filter="blocked" aria-pressed="false">Blocked</button>
+        <button type="button" class="chip" data-filter="notrun" aria-pressed="false">Not run</button>
+        <button type="button" class="chip" data-filter="validated" aria-pressed="false">Validated</button>
+        <button type="button" class="chip" data-filter="designed" aria-pressed="false">Designed</button>
+      </div>
+    </section>
+    <section class="domain-grid dashboard-section" id="domain-grid" aria-label="Infrastructure domains">
+      <a class="domain-card" data-portal-card data-status="validated" data-search="linux infrastructure users services lnx01" href="#systems"><span class="card-icon" aria-hidden="true">⌘</span><span class="badge validated">LAB_VALIDATED</span><h3>Linux Infrastructure</h3><p>SGAI-LNX01 tools, inventory and security baseline.</p><small>View server →</small></a>
+      <a class="domain-card" data-portal-card data-status="validated" data-search="network networking vlan dns routing firewall" href="#architecture"><span class="card-icon" aria-hidden="true">⌁</span><span class="badge validated">STATICALLY_VALIDATED</span><h3>Network Engineering</h3><p>Fictional 10.30.0.0/16 addressing and segmentation model.</p><small>View architecture →</small></a>
+      <a class="domain-card" data-portal-card data-status="approval" data-search="docker container compose nginx web" href="#lab-status"><span class="card-icon" aria-hidden="true">◫</span><span class="badge approval">AWAITING_APPROVAL</span><h3>Docker Infrastructure</h3><p>One guarded Engine; no project container deployed.</p><small>View readiness →</small></a>
+      <a class="domain-card" data-portal-card data-status="approval" data-search="database postgresql db schema" href="#lab-status"><span class="card-icon" aria-hidden="true">▤</span><span class="badge approval">AWAITING_APPROVAL</span><h3>Database Infrastructure</h3><p>Isolated PostgreSQL design and role model.</p><small>View readiness →</small></a>
+      <a class="domain-card" data-portal-card data-status="designed" data-search="iam identity active directory auth dc01" href="#systems"><span class="card-icon" aria-hidden="true">◈</span><span class="badge designed">DESIGNED</span><h3>IAM &amp; Active Directory</h3><p>Least-privilege identity and audit patterns.</p><small>View server →</small></a>
+      <a class="domain-card" data-portal-card data-status="blocked" data-search="monitoring prometheus grafana observability loki" href="#monitoring"><span class="card-icon" aria-hidden="true">◍</span><span class="badge blocked">BLOCKED_RESOURCE_LIMIT</span><h3>Monitoring</h3><p>Planned stack; launch blocked by memory headroom.</p><small>View observability →</small></a>
+      <a class="domain-card" data-portal-card data-status="notrun" data-search="backup recovery restic disaster" href="#operations"><span class="card-icon" aria-hidden="true">↶</span><span class="badge notrun">NOT_RUN</span><h3>Backup &amp; Recovery</h3><p>Policy and restore design awaiting scope approval.</p><small>View operations →</small></a>
+      <a class="domain-card" data-portal-card data-status="validated" data-search="automation ansible python configuration" href="#operations"><span class="card-icon" aria-hidden="true">⟲</span><span class="badge validated">STATICALLY_VALIDATED</span><h3>Automation</h3><p>Read-only audits and drift-checking foundations; no apply.</p><small>View operations →</small></a>
+      <a class="domain-card" data-portal-card data-status="validated" data-search="cybersecurity security vulnerabilities soc" href="#operations"><span class="card-icon" aria-hidden="true">◉</span><span class="badge validated">STATICALLY_VALIDATED</span><h3>Security &amp; Vulnerability Management</h3><p>Synthetic detection, threat model and baselines. Security design, not a live SOC.</p><small>View operations →</small></a>
+      <a class="domain-card" data-portal-card data-status="designed" data-search="virtualization compute vm proxmox hyper-v" href="#documentation"><span class="card-icon" aria-hidden="true">◇</span><span class="badge designed">DESIGNED</span><h3>Virtualization</h3><p>VM lifecycle, capacity and isolation design; no hypervisor.</p><small>Open documentation →</small></a>
+      <a class="domain-card" data-portal-card data-status="designed" data-search="kubernetes k8s k3s namespaces gitops" href="#systems"><span class="card-icon" aria-hidden="true">◌</span><span class="badge designed">DESIGNED</span><h3>Kubernetes</h3><p>Namespace, quota and NetworkPolicy templates; no cluster.</p><small>View server →</small></a>
+      <a class="domain-card" data-portal-card data-status="designed" data-search="cloud hybrid terraform opentofu" href="#documentation"><span class="card-icon" aria-hidden="true">☁</span><span class="badge designed">DESIGNED</span><h3>Cloud</h3><p>Provider-free hybrid and IaC design inputs.</p><small>Open documentation →</small></a>
+      <a class="domain-card" data-portal-card data-status="designed" data-search="data engineering lakehouse quality pipeline" href="#documentation"><span class="card-icon" aria-hidden="true">▥</span><span class="badge designed">DESIGNED</span><h3>Data Engineering</h3><p>Batch-first, synthetic data platform skeleton.</p><small>Open documentation →</small></a>
+      <a class="domain-card" data-portal-card data-status="healthy" data-search="ai ml model sklearn synthetic inference" href="#ai-research"><span class="card-icon" aria-hidden="true">✦</span><span class="badge healthy">HEALTHY · LOCAL TEST</span><h3>AI / ML Platform</h3><p>Synthetic model and API handler tested.</p><small>View result →</small></a>
+      <a class="domain-card" data-portal-card data-status="designed" data-search="mlops registry model monitoring serving mlflow" href="#ai-research"><span class="card-icon" aria-hidden="true">⌬</span><span class="badge designed">DESIGNED</span><h3>MLOps</h3><p>Experiment, registry and serving architecture.</p><small>View AI/ML →</small></a>
+      <p class="empty-state" hidden>No services match the current search or filter.</p>
+    </section>
+
+    <!-- Architecture -->
+    <section class="architecture dashboard-section" id="architecture">
+      <div class="arch-title"><p class="eyebrow">System &amp; network architecture</p><h2>From users to operations.</h2><p>Logical flow and segmentation for the designed environment. Addresses are a fictional <code>10.30.0.0/16</code> plan; no switch, VLAN or DNS record is created.</p></div>
+      <ol class="architecture-flow" aria-label="Logical request flow">
+        <li><b>Users</b><small>Managed endpoints</small></li>
+        <li><b>Edge</b><small>SGAI-NET01 · PLANNED</small></li>
+        <li><b>Security</b><small>Deny by default</small></li>
+        <li><b>Web / DMZ</b><small>SGAI-WEB01</small></li>
+        <li><b>Containers</b><small>Single Docker Engine</small></li>
+        <li><b>Data</b><small>SGAI-DB01</small></li>
+        <li><b>AI / ML</b><small>SGAI-AI01 · MLO01</small></li>
+        <li><b>Operations</b><small>SGAI-MON01 · BKP01</small></li>
+      </ol>
+      <div class="zone-grid">
+        <div class="zone"><h3>Network edge</h3><p>SGAI-NET01 OPNsense · inbound denied</p><span class="badge planned">PLANNED</span></div>
+        <div class="zone"><h3>DMZ / lab services</h3><p>SGAI-WEB01 · <code>127.0.0.1:8088</code> only</p><span class="badge approval">AWAITING_APPROVAL</span></div>
+        <div class="zone"><h3>Server VLAN 20 · 10.30.20.0/24</h3><p>SGAI-DC01 .10 · SGAI-MON01 .12</p><span class="badge designed">DESIGNED</span></div>
+        <div class="zone"><h3>Database VLAN 50 · 10.30.50.0/24</h3><p>SGAI-DB01 .10 · private <code>sgai_db_net</code></p><span class="badge approval">AWAITING_APPROVAL</span></div>
+        <div class="zone"><h3>Backup VLAN 80 · 10.30.80.0/24</h3><p>SGAI-BKP01 · IP/DNS NOT_DEFINED</p><span class="badge notrun">NOT_RUN</span></div>
+        <div class="zone"><h3>AI compute / MLOps</h3><p>SGAI-AI01 · SGAI-MLO01 · isolated envs</p><span class="badge designed">DESIGNED</span></div>
+      </div>
+    </section>
+
+    <!-- Monitoring -->
+    <section class="observability dashboard-section" id="monitoring">
+      <div class="panel-title"><div><p class="eyebrow">Monitoring &amp; Observability</p><h2>Designed pipeline, no collected metrics.</h2></div><span class="badge blocked">BLOCKED_RESOURCE_LIMIT</span></div>
+      <ol class="pipeline" aria-label="Planned telemetry pipeline">
+        <li><b>Exporters / Alloy</b><small>node, cAdvisor, Postgres</small><span class="badge notrun">NOT_RUN</span></li>
+        <li><b>Prometheus</b><small>metrics, retention caps</small><span class="badge notrun">NOT_RUN</span></li>
+        <li><b>Loki</b><small>log aggregation</small><span class="badge notrun">NOT_RUN</span></li>
+        <li><b>Grafana</b><small>dashboards (config only)</small><span class="badge notrun">NOT_RUN</span></li>
+        <li><b>Alerting</b><small>receivers NOT_DEFINED</small><span class="badge notrun">NOT_RUN</span></li>
+      </ol>
+      <div class="obs-grid">
+        <div class="empty-chart" role="img" aria-label="No telemetry collected"><strong>No telemetry collected</strong><p>Charts appear here only after an approved SGAI-MON01 deployment produces real metrics. This portal never renders simulated graphs.</p></div>
+        <div class="gate">
+          <h3>Resource gate · Phase 21.4</h3>
+          <div class="resource-row"><span>Need</span><div class="meter"><i class="w-100"></i></div><strong>~896 MiB</strong></div>
+          <div class="resource-row"><span>Free</span><div class="meter warning"><i class="w-51"></i></div><strong>~460 MiB</strong></div>
+          <p class="resource-note">Minimal Prometheus + Grafana limits vs. captured available RAM (recorded snapshot). Even with headroom, deployment stays AWAITING_APPROVAL.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI / ML -->
+    <section class="ai-section dashboard-section" id="ai-research">
+      <div class="arch-title"><p class="eyebrow">AI / ML infrastructure &amp; experiment environment</p><h2>Synthetic, local, reproducible.</h2><p>Phase 21.7 recorded result from <code>ai/phase-21-demo</code>. Batch evidence only — no hosted API, GPU, model download or sensitive data.</p></div>
+      <div class="ai-grid">
+        <article class="ai-card">
+          <header><h3>Experiment · sgai-ml-demo</h3><span class="badge healthy">HEALTHY · LOCAL TEST</span></header>
+          <p class="resource-note">Deterministic synthetic dataset (240 rows · 6 features) · scikit-learn LogisticRegression.</p>
+          <div class="metric-grid">
+            <div><small>Accuracy</small><strong>0.8167</strong></div>
+            <div><small>Precision</small><strong>0.7714</strong></div>
+            <div><small>Recall</small><strong>0.9000</strong></div>
+            <div><small>F1</small><strong>0.8308</strong></div>
+          </div>
+          <p class="footnote">Recorded offline test result, not a live model metric.</p>
+        </article>
+        <article class="ai-card">
+          <header><h3>ML lifecycle</h3></header>
+          <ol class="steps">
+            <li><b>Data</b><span>Synthetic manifest, no PII</span><em class="badge validated">VALIDATED</em></li>
+            <li><b>Train</b><span><code>train.py</code> on CPU</span><em class="badge healthy">PASS</em></li>
+            <li><b>Serve</b><span>FastAPI handler test, no port bound</span><em class="badge healthy">PASS</em></li>
+            <li><b>Track</b><span>MLflow on SGAI-MLO01</span><em class="badge designed">DESIGNED</em></li>
+            <li><b>GPU</b><span>RTX 3050 Laptop · 4 GB VRAM compatibility</span><em class="badge notrun">NOT_DEFINED</em></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- Status + resources -->
+    <section class="split-grid dashboard-section" id="lab-status">
+      <article class="status-panel"><div class="panel-title"><div><p class="eyebrow">Operational status</p><h2>Evidence-based state</h2></div><span class="legend">Not live</span></div>
+        <ul>
+          <li><span class="dot healthy"></span><div><strong>HEALTHY</strong><p>SGAI-AI01 synthetic ML training + handler validation.</p></div><time>local test</time></li>
+          <li><span class="dot approval"></span><div><strong>AWAITING_APPROVAL</strong><p>SGAI-WEB01 and SGAI-DB01 Docker resource creation.</p></div><time>not deployed</time></li>
+          <li><span class="dot blocked"></span><div><strong>BLOCKED_RESOURCE_LIMIT</strong><p>SGAI-MON01 minimal profile exceeds captured free memory.</p></div><time>not run</time></li>
+          <li><span class="dot notrun"></span><div><strong>NOT_RUN</strong><p>SGAI-BKP01 backup/restore; Docker health/log tests; security scans.</p></div><time>not run</time></li>
+          <li><span class="dot static"></span><div><strong>STATICALLY_VALIDATED</strong><p>Architecture, security and platform design artifacts.</p></div><time>offline tests</time></li>
+        </ul>
+        <a class="text-link" href="/data/phase-21-status.json">Open evidence JSON →</a>
+      </article>
+      <article class="resources-panel"><div class="panel-title"><div><p class="eyebrow">Resource overview</p><h2>Capacity snapshot</h2></div><span class="demo-label">RECORDED SNAPSHOT</span></div>
+        <p class="resource-note">Phase 21.0 audit, 2026-11-09. Recorded once — not a live agent, never refreshed by this page.</p>
+        <div class="resource-row"><span>CPU</span><div class="meter empty"></div><strong>20 logical · util NOT_RUN</strong></div>
+        <div class="resource-row"><span>RAM</span><div class="meter warning"><i class="w-97"></i></div><strong>~460 of 16,074 MiB free</strong></div>
+        <div class="resource-row"><span>Disk</span><div class="meter empty"></div><strong>155,528 MiB free</strong></div>
+        <div class="resource-row"><span>GPU</span><div class="meter empty"></div><strong>NOT_RUN</strong></div>
+        <dl class="budget"><dt>Docker memory budget</dt><dd>~7.6 GiB</dd><dt>Host VRAM</dt><dd>4 GB</dd><dt>Heavy profiles</dt><dd>Sequential only</dd></dl>
+        <div class="resource-foot"><span>Monitoring profile</span><b>BLOCKED_RESOURCE_LIMIT</b></div>
+      </article>
+    </section>
+
+    <!-- Phases -->
+    <section class="phases dashboard-section" id="phases">
+      <div class="panel-title"><div><p class="eyebrow">Program progress</p><h2>Phases 00–21</h2><p>Source: <code>docs/project/project-status.md</code> and the Phase 21 execution tracker. No phase is DEPLOYED.</p></div></div>
+      <div class="progress-pair">
+        <div><div class="progress-label"><span>Design &amp; documentation</span><b>21 / 22 phases</b></div><div class="meter"><i class="w-95"></i></div></div>
+        <div><div class="progress-label"><span>Runtime deployment</span><b>0 services deployed</b></div><div class="meter empty"></div></div>
+      </div>
+      <ol class="phase-list">
+        <li><b>00</b><span>Architecture baseline</span><em class="badge validated">STATIC</em></li>
+        <li><b>01</b><span>SGAI-LNX01 Linux tools</span><em class="badge validated">LAB</em></li>
+        <li><b>02</b><span>Docker design</span><em class="badge validated">STATIC</em></li>
+        <li><b>03</b><span>Network design</span><em class="badge validated">STATIC</em></li>
+        <li><b>04</b><span>SGAI-WEB01 web/UI</span><em class="badge validated">STATIC</em></li>
+        <li><b>05</b><span>PostgreSQL design</span><em class="badge validated">STATIC</em></li>
+        <li><b>06</b><span>IAM / AD design</span><em class="badge validated">STATIC</em></li>
+        <li><b>07</b><span>Monitoring design</span><em class="badge validated">STATIC</em></li>
+        <li><b>08</b><span>Backup / DR design</span><em class="badge validated">STATIC</em></li>
+        <li><b>09</b><span>Automation design</span><em class="badge validated">STATIC</em></li>
+        <li><b>10</b><span>Cybersecurity design</span><em class="badge validated">STATIC</em></li>
+        <li><b>11</b><span>Virtualization / compute</span><em class="badge validated">STATIC</em></li>
+        <li><b>12</b><span>Kubernetes orchestration</span><em class="badge validated">STATIC</em></li>
+        <li><b>13</b><span>AI/ML &amp; MLOps skeleton</span><em class="badge validated">STATIC</em></li>
+        <li><b>14</b><span>Data platform</span><em class="badge validated">STATIC</em></li>
+        <li><b>15</b><span>Cloud / hybrid / IaC</span><em class="badge validated">STATIC</em></li>
+        <li><b>16</b><span>Advanced operations</span><em class="badge validated">STATIC</em></li>
+        <li><b>17</b><span>Security operations</span><em class="badge validated">STATIC</em></li>
+        <li><b>18</b><span>Platform engineering</span><em class="badge validated">STATIC</em></li>
+        <li><b>19</b><span>Operations portal</span><em class="badge validated">STATIC</em></li>
+        <li><b>20</b><span>Final integration</span><em class="badge validated">STATIC</em></li>
+        <li class="current"><b>21</b><span>Operational deployment</span><em class="badge approval">IN_PROGRESS</em></li>
+      </ol>
+      <h3 class="sub-title">Phase 21 steps</h3>
+      <ul class="step-list">
+        <li><span>21.0 Read-only audit</span><em class="badge healthy">DONE</em></li>
+        <li><span>21.1 Resource monitor &amp; registry</span><em class="badge healthy">DONE</em></li>
+        <li><span>21.2 Web (SGAI-WEB01)</span><em class="badge approval">AWAITING_APPROVAL</em></li>
+        <li><span>21.3 Database (SGAI-DB01)</span><em class="badge approval">AWAITING_APPROVAL</em></li>
+        <li><span>21.4 Monitoring (SGAI-MON01)</span><em class="badge blocked">BLOCKED</em></li>
+        <li><span>Backup / restore (SGAI-BKP01)</span><em class="badge notrun">NOT_RUN</em></li>
+        <li><span>21.6 Automation validation</span><em class="badge notrun">PARTIAL / NOT_RUN</em></li>
+        <li><span>21.7 AI/ML local demo</span><em class="badge healthy">HEALTHY</em></li>
+        <li><span>21.8–21.9 Platform &amp; security validation</span><em class="badge validated">FILE-LEVEL</em></li>
+      </ul>
+    </section>
+
+    <section class="operations-strip dashboard-section" id="operations"><div><p class="eyebrow">Operations control plane</p><h2>Guardrails before deployment.</h2><p>Read-only audit, service registry, readiness decisions and scoped rollback instructions create the path from design to approved operation. Security operations use synthetic events — this is not a live SOC.</p></div><div class="operation-list"><span>Read-only audit</span><span>Resource gate</span><span>Approval boundary</span><span>Scoped rollback</span></div></section>
+
+    <section class="documentation dashboard-section" id="documentation"><div><p class="eyebrow">Documentation</p><h2>Repository-first technical evidence.</h2><p>These are repository paths, not public URLs.</p></div><div class="doc-grid"><code>docs/operations/phase-21-final-report.md</code><code>docs/project/phase-21-execution-tracker.md</code><code>architecture/server-inventory.md</code><code>architecture/final-enterprise-architecture.md</code><code>docs/operations/phase-21-frontend-implementation.md</code><code>docs/testing/final-integration-validation.md</code></div></section>
+  </main>
+  <footer><span>© SERUMAYGED AI Technologies</span><span>Enterprise Infrastructure &amp; AI Data Center</span><span>LAB environment · Not deployed · no production service implied</span></footer>
+</div>
+</body>
+</html>

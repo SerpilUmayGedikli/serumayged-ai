@@ -1,0 +1,1 @@
+{"title":"SGAI PostgreSQL (PLANNED)","schemaVersion":41,"panels":[{"type":"text","title":"Future metrics","options":{"content":"Connections, transactions, locks, cache hit, size, backup age."}}]}
