@@ -3,22 +3,35 @@ services:
   postgres:
     image: postgres:16.6-alpine
     container_name: sgai-db-postgres
+    # Logical server SGAI-DB01. Docker DNS alias on the private network: sgai-db01 (service name: postgres).
+    hostname: sgai-db01
+    # Run as the image's own non-root `postgres` user (uid/gid 70 in the Alpine variant) instead of root.
+    # The official entrypoint only does chown/chmod and `gosu postgres` when started as root; those steps need
+    # CAP_CHOWN/CAP_FOWNER/CAP_SETUID/CAP_SETGID, which `cap_drop: ALL` removes. Started as uid 70 it skips them
+    # and the image already provides a writable data dir (owner postgres, mode 1777, "allows semi-arbitrary --user")
+    # and /var/run/postgresql (owner postgres). No capability is added back. Evidence: docs/operations/phase-21.7-db-monitoring-configuration.md
+    user: "70:70"
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-sgai_lab}
       POSTGRES_USER: ${POSTGRES_USER:-db_admin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set_in_local_env_only}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in a local untracked .env file}
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - sgai_db_data:/var/lib/postgresql/data
-    networks: [sgai_db_net]
-    restart: unless-stopped
+    networks:
+      sgai_db_net:
+        aliases: [sgai-db01]
+    # Not restarted automatically (also not by Docker Desktop at login): heavy profiles run one at a time on this host.
+    restart: "no"
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
     deploy:
       resources:
         limits: { cpus: "0.75", memory: 1G }
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      # TCP on 127.0.0.1 on purpose: the entrypoint's temporary init server listens on the unix socket only
+      # (listen_addresses=''), so a socket-based probe could report "ready" before initialisation has finished.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 30s
       timeout: 5s
       retries: 5
