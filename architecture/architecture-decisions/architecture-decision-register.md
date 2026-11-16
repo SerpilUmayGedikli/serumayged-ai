@@ -1,20 +1,20 @@
 # Architecture Decision Register (Phase 21.9)
 
-**Date:** 2026-11-09 (approvals 2026-11-16) · **Status: all nine entries are `APPROVED` by the owner, one by one; the follow-up file changes were applied on 2026-11-16 (see section 12).** An approval records the decision; the affected files were changed in a separate step on 2026-11-16 (section 12).
+**Date:** 2026-11-09 (approvals 2026-11-16; reviewed Phase 21.10) · **Status: ADR-P21-001 ... 009 are `APPROVED` by the owner (one by one, 2026-11-16) and applied (section 12); ADR-P21-010 and ADR-P21-011 are `NEEDS_USER_APPROVAL` (sections 13 and 14).** An approval records the decision; the affected files were changed in a separate step on 2026-11-16 (section 12).
 **Scope:** options and recommendations for the nine open architecture questions found by the Phase 21.8 audit (`docs/testing/phase-21.8-consistency-privacy-audit.md`, findings F1-F12). No file other than this register, the public-release plan and the CI plan was created or changed; no configuration, source code, DNS, hosts file, firewall or service was touched.
 
 ## 0. How to read this register
 
-- **ID scheme.** `ADR-P21-001` ... `ADR-P21-009` (the task called them ADR-001 ... ADR-009). The prefix avoids a clash with the two accepted standalone records that already exist in this directory: `ADR-006-zero-budget-deployment.md` and `ADR-007-hybrid-ai-compute.md` (ADR-001 to ADR-005 do not exist). Which numbering scheme to use going forward is itself a small open decision (see section 11).
+- **ID scheme (settled in Phase 21.10).** `ADR-P21-nnn`: ADR, phase scope `P21`, sequential number; the standard, the status labels and the index are in `README.md` of this directory. The two legacy records `ADR-006` and `ADR-007` keep their ids (no renaming; ADR-001 to ADR-005 were never written). This register holds `ADR-P21-001` ... `ADR-P21-011`.
 - **Location.** The repository keeps architecture documents in `architecture/`, and its only existing ADRs in `architecture/architecture-decisions/`; this register follows that structure instead of creating a second `docs/architecture/` tree.
 - **Constraints inherited from accepted decisions.** ADR-006 (zero budget: no paid software, hardware or cloud) and ADR-007 (small workloads, sequential heavy profiles on this hardware). Every recommendation below is tested against them.
 - **Evidence.** File references are to the committed repository. Statements about third-party tools reflect general upstream documentation and are marked *(unverified here)* where this repository could not test them; no tool was installed or run.
 - **Host facts** (read-only, measured 2026-11-09, not re-measured in this phase): Windows 11 Home, 16 GiB RAM, 768 MiB available at measurement time, ~7.6 GiB Docker budget, 4 GB VRAM, Docker Desktop engine not running.
-- **Status vocabulary.** `PROPOSED` (this register), `PLANNED` (a rule/record that would exist after approval; it is **not** active anywhere), `NOT_DEFINED`.
+- **Status vocabulary.** `PROPOSED`, `NEEDS_USER_APPROVAL`, `APPROVED`, `REJECTED`, `SUPERSEDED` (decision states, see `README.md`); `PLANNED` (a rule/record that would exist after approval; it is **not** active anywhere); `NOT_DEFINED`. A record is `APPROVED` only when this file contains the owner's explicit approval with a date.
 
 ## 1. Summary table
 
-| ID | Question | Recommendation (proposed) | Approval needed |
+| ID | Question | Recommendation | Status |
 |---|---|---|---|
 | ADR-P21-001 | BKP01 address | Assign `10.30.80.10` to SGAI-BKP01 (plan-level check found no conflict); add a PLANNED DNS record; real-network collision check before use | **APPROVED 2026-11-16** (applied 2026-11-16) |
 | ADR-P21-002 | Backup tool | Restic as the single primary candidate; Borg only as a documented alternative; PBS only if a separate Proxmox host is ever chosen; port 8007 conditional on PBS | **APPROVED 2026-11-16** (applied 2026-11-16) |
@@ -25,6 +25,8 @@
 | ADR-P21-007 | DB access vs Compose | WEB01 is not a DB client; container clients via a dedicated internal data network; host-run clients only via loopback-only publication, each with approval | **APPROVED 2026-11-16** (applied 2026-11-16) |
 | ADR-P21-008 | SEC01 / AUTO01 | Logical roles hosted on SGAI-LNX01 (WSL2), not additional servers: "11 logical servers + 2 logical roles" | **APPROVED 2026-11-16** (applied 2026-11-16) |
 | ADR-P21-009 | Nginx DNS names | Keep the separate concepts; plan one CNAME `web` -> `sgai-web01`; no DNS for `health`, `app`, `api` | **APPROVED 2026-11-16** (applied 2026-11-16) |
+| ADR-P21-010 | Backup flow direction (FW-004) | No recommendation is final: the documents conflict (pull in FW-004, push in the database diagram); push with write-only credentials is the likely fit for Restic | NEEDS_USER_APPROVAL |
+| ADR-P21-011 | Restic adoption prerequisites | Adopt only after disk/repository target, key management and a restore test are defined; nothing is installed | NEEDS_USER_APPROVAL |
 
 ## 2. ADR-P21-001 - SGAI-BKP01 IP address
 
@@ -174,11 +176,12 @@ Notes: (1) `database-network-security.md` already marks MON01 -> DB01 as "future
 
 **Proposed decision.** A; `PLANNED` only. No DNS or hosts file is changed by this register; for local use the documented `curl -H "Host: web.ad.serumayged.test" http://127.0.0.1:8088/` remains the only path, and any name mapping on the Windows host stays a separate approval. **Resources:** none. **Security:** keeps unknown Hosts rejected (`444`). **Decision: APPROVED by the owner on 2026-11-16 as proposed - alternative A**: plan only `web.ad.serumayged.test` -> CNAME `sgai-web01.ad.serumayged.test` (PLANNED); no DNS for `health`, `app`, `api`. Applied 2026-11-16: add the PLANNED record to the DNS documents; no DNS or hosts change is made.
 
-## 11. Open meta-decisions and next steps
+## 11. Open items, numbering and next steps
 
 **Approval log (owner, 2026-11-16, step by step):** 008 and 005; then 001, 002 and 003; then 006, 007, 004 and 009 - all nine approved as recommended. An approval fixes the decision; the follow-up file changes were applied afterwards (section 12).
 
-1. Numbering scheme for ADRs (existing `ADR-006`, `ADR-007`; this register's `ADR-P21-001...009`) - still open.
+1. Numbering scheme: **settled** in Phase 21.10 (`README.md`): scoped `ADR-<scope>-<nnn>`, legacy `ADR-006`/`ADR-007` kept unchanged.
+   Open sub-items of approved decisions: (a) ADR-P21-001: the real-network collision check for `10.30.80.10` has **not** been done and nothing in this repository claims the address is free on any real network; whether to defer it until a real network or hypervisor exists (recommended) or to ask the owner to check the actual network earlier needs the owner's acknowledgement; (b) ADR-P21-002 follow-ups are the new ADR-P21-010 (flow direction) and ADR-P21-011 (Restic prerequisites).
 2. Suggested implementation order: 008, 005 (wording) -> 001, 002, 003 (data and validators) -> 006, 007 (firewall/DB documents) -> 004, 009.
 3. After approval, apply each accepted decision in its own reviewed change with its own test (for example a repository test that checks DNS, IP, VLAN and zone consistency; see `docs/project/ci-readiness-plan.md`).
 4. Nothing in this register changes deployment status: every affected server keeps its gate (`BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDENCY`, `NOT_READY`) and nothing is `DEPLOYED`.
@@ -200,3 +203,46 @@ Applied after the approvals, documentation/plan/validator/portal only; no Compos
 | 009 | `architecture/dns-design.md` (PLANNED CNAME `web`; no `health`/`app`/`api` records) |
 
 Regression test: `tests/phase_21/test_architecture_decisions.py` (verified against 13 re-introduced inconsistencies). Still open: ADR numbering scheme; the real-network collision check for `10.30.80.10`; the push/pull model and direction of FW-004; installing and testing Restic.
+
+## 13. ADR-P21-010 - Direction of the backup flow (FW-004)
+
+**Status: NEEDS_USER_APPROVAL.** Nothing is changed by this record; the rule stays as written until the owner decides.
+
+**Evidence.**
+
+| Source | What it says |
+|---|---|
+| `network/config/network-plan.json` and `architecture/firewall-policy.md` FW-004 | source **Backup Network**, destination **Server Network**, TCP 22 and 443, "Backup jobs": the backup zone initiates (pull) |
+| `architecture/network-architecture.md` zone table | Backup zone "required access: approved backup flows **to servers**": also pull |
+| `architecture/database-architecture.md` diagram | `DB --> SGAI-BKP01 planned backup`: the database side initiates (push) |
+| FW-004 destination | only Server VLAN 20 (LNX01, DC01, MON01, AI01, MLO01); the database (VLAN 50) and web (VLAN 60) zones are not covered in either direction |
+| Backup tool (ADR-P21-002) | Restic runs on the machine that is backed up and writes to a repository, i.e. it is client-initiated *(upstream design; not verified here)* |
+| Reality of this lab | all logical servers run on one laptop; the VLANs are a fictional design and no real traffic crosses them, so the rule is design intent, not an enforced firewall |
+
+The direction is therefore **not decided by the evidence**: two documents say pull, one says push, and the destination list is incomplete in both models.
+
+| Alternative | Meaning | Trade-offs |
+|---|---|---|
+| A. Pull (as FW-004 reads today) | BKP01 logs in to every source (TCP 22 into the sources) | BKP01 concentrates access to all servers (a compromised backup host reaches everything); awkward for Restic, which does not pull; needs the destination list extended to VLAN 50 and others |
+| B. Push | each source connects to the backup repository on BKP01 (SFTP 22 or HTTPS 443, depending on the repository backend); rules read `<source zone> -> Backup VLAN 80` | fits Restic; sources hold write-only credentials (with an append-only repository mode if used, *unverified here*); needs one planned rule per source zone and rewording of the zone table |
+| C. No network rule for now | the repository stays on the same host (local or external disk) while everything is one laptop | no cross-zone rule is needed until a real separate backup host exists; FW-004 is then documented as "applies when BKP01 is a separate host" |
+
+**Resources:** none. **Security:** B or C avoid a credential-concentrating backup host; A is the least favourable. **Recommendation (not a decision):** C now and B when a separate backup host is ever defined; do not extend A. **Owner approval required: yes.** Until then FW-004 is described as written (Backup -> Server, TCP 22/443) and flagged as unresolved in `architecture/firewall-policy.md`.
+
+## 14. ADR-P21-011 - Restic adoption prerequisites
+
+**Status: NEEDS_USER_APPROVAL.** ADR-P21-002 (approved) made Restic the single primary *candidate*; it is **not selected, not installed and has never run**. This record lists what must be settled before installation is even proposed. Nothing here is implemented.
+
+| Prerequisite | Requirement | State |
+|---|---|---|
+| Disk space | space for the repository on a medium **other than** the project/Git location; the single 1 TB SSD does not meet 3-2-1 (`backup-architecture.md`); the size depends on what is backed up and must be estimated before choosing a target; last measured free disk was 143.7 GiB on 2026-11-09 (stale) | `NOT_DEFINED` |
+| Repository target | options within the zero budget: a second internal/external drive (user-provided), or a local folder on the same disk (no protection against disk loss); cloud/S3 or a remote host would cost money or need a host that does not exist | `NOT_DEFINED` |
+| Encryption key management | Restic repositories are always encrypted; losing the repository password makes the data unrecoverable; the password must be kept outside Git, outside the repository medium and outside any tracked `.env` or Compose file (for example in a password manager plus an offline copy); owner and recovery procedure must be named; rotation by adding/removing keys *(upstream feature)* | `NOT_DEFINED` |
+| Scope | what is protected: configuration and documentation are already versioned in Git; the real candidates are `pg_dump` artefacts and local `.env` files (the latter only with care); datasets, model weights and logs are excluded by policy | `NOT_DEFINED` |
+| Restore test | a documented restore into an empty, isolated directory, with `restic check` and a checksum comparison against the source, recorded as evidence; no restore over live data; RPO/RTO set before the test (`backup-retention-policy.md` marks several values `NOT_DEFINED until restore test`) | `NOT_RUN` |
+| Flow direction | ADR-P21-010 | `NEEDS_USER_APPROVAL` |
+| Installation | a pinned release from the upstream project (Windows or WSL), verified signature, installed only with the owner's approval; no package manager action is taken by documentation work | not approved |
+| Scheduling and resources | runs only while no other heavy profile is active (resource policy); CPU/RAM/IO use not measured | not measured |
+| Retention | map the retention table (7 daily/4 weekly/3 monthly for PostgreSQL metadata, others `NOT_DEFINED`) to Restic forget/prune rules after the restore test | `NOT_DEFINED` |
+
+**Recommendation:** approve Restic *adoption planning* only after the owner has chosen a repository medium and a key-custody method; keep "candidate" wording everywhere until the first successful, recorded restore test. **Owner approval required: yes** (adoption and each prerequisite).

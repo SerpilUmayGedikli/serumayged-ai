@@ -14,7 +14,7 @@ HTTPS is only Corporate→DMZ unless an approved exception exists. SSH/RDP only 
 Notes (Phase 21.9 decisions, approved 2026-11-16):
 
 - **FW-003** source *AI & Research* means VLAN 40 **research clients**. SGAI-AI01 (`10.30.20.13`) and SGAI-MLO01 (`10.30.20.14`) are servers in the Server Network (VLAN 20) and are not covered by FW-003 (ADR-P21-005).
-- **FW-004:** TCP 8007 (Proxmox Backup Server) was removed from the default rule; it applies only if PBS is ever chosen (ADR-P21-002). Restic is the single primary candidate; the rule's direction must be rewritten after the push/pull backup model is fixed.
+- **FW-004:** TCP 8007 (Proxmox Backup Server) was removed from the default rule; it applies only if PBS is ever chosen (ADR-P21-002). Restic is the single primary candidate. **The direction of FW-004 is unresolved** (it is written Backup -> Server, i.e. pull, while the database diagram implies the database side initiating, and the destination covers only Server VLAN 20): `ADR-P21-010` (`NEEDS_USER_APPROVAL`) lists the evidence and options; until the owner decides, the rule stays as written and must not be read as decided.
 
 ## Planned flows (PLANNED - not active rules, not in `network-plan.json`)
 
