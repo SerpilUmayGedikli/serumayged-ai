@@ -23,7 +23,9 @@ services:
       resources:
         limits: { cpus: "0.25", memory: 128M }
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1"]
+      # /healthz exists only on the health.ad.serumayged.test virtual host (conf.d/health.conf); any other Host
+      # reaches default_server and is dropped with 444 by design, so the probe must send that Host header.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "--header", "Host: health.ad.serumayged.test", "http://127.0.0.1:8080/healthz"]
       interval: 30s
       timeout: 3s
       retries: 3
