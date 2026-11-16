@@ -2,26 +2,35 @@
 
 ## Current position
 
-**Current phase:** 20 complete — Final static integration and quality assurance
+**Current phase:** 21 in progress (operational deployment; nothing deployed). Phases 00-20 are complete as static/offline artifacts. A final repository audit was completed on 2026-11-09.
 
-Phases 00–10 are retained as existing work. Phase 10 validation passed on 2026-11-09 without a scan, remediation, package installation, service start or configuration change.
+Phases 00-10 are retained as existing work. Phase 10 validation passed on 2026-11-09 without a scan, remediation, package installation, service start or configuration change.
 
 ## Completed phases
 
 | Range | State | Evidence |
 |---|---|---|
-| 00–10 | retained / previously validated | architecture, phase validation reports and tests |
-| 11–20 | complete as static/offline artifacts | phase reports, architecture documents, examples and final validator |
+| 00-10 | retained / previously validated | architecture, phase validation reports and tests |
+| 11-20 | complete as static/offline artifacts | phase reports, architecture documents, examples and final validator |
+| 21 | **IN_PROGRESS** | `docs/project/phase-21-execution-tracker.md`, `docs/operations/phase-21-*.md`; local synthetic ML demo `HEALTHY`; web/database `AWAITING_APPROVAL`; monitoring `BLOCKED_RESOURCE_LIMIT`; backup `NOT_RUN` |
+| Final audit | done (read-only) | `docs/project/final-audit-report.md`, `docs/project/deployment-readiness-matrix.md`, `docs/testing/final-audit-validation.md` |
+| Remediation C1 + H1 ("21.5") | done, **uncommitted** | `docs/testing/phase-21.5-remediation-validation.md`; clean-clone simulation 21/21 PASS; healthcheck fix static only |
 
-## Pending phases
+## Pending work
 
-No planned design phase remains in this master prompt. Runtime deployment is a separate, approval-bound program.
+Runtime deployment is a separate, approval-bound program. Audit findings **C1** (`.gitignore` excluded `data/`) and **H1** (web healthcheck/Host mismatch) were remediated on 2026-11-09 (Phase 21.5): C1 is fixed in the working tree/index and takes effect on commit; H1 is fixed statically and not yet run on a real Nginx. Still open before any deployment: review **H2/H3**, re-measure resources (H4). First deployment candidate: SGAI-WEB01, alone. See the deployment readiness matrix.
 
 ## Created and updated files
 
-Faz 11–20 yeni teslimatları: `architecture/` altında 35+ entegrasyon/mimari belgesi; `virtualization/`, `kubernetes/`, `ai/`, `data/`, `cloud/`, `infrastructure/`, `operations/` ve `development/` altında statik örnekler; `security/soc/`, `security/detection-rules/` ve `security/incident-playbooks/` altında sentetik SecOps girdileri; Faz 11–20 doğrulama raporları; `docs/training/advanced/` eğitim dizisi ve `tests/final_validation.py`.
+Faz 11-20 yeni teslimatları: `architecture/` altında 35+ entegrasyon/mimari belgesi; `virtualization/`, `kubernetes/`, `ai/`, `data/`, `cloud/`, `infrastructure/`, `operations/` ve `development/` altında statik örnekler; `security/soc/`, `security/detection-rules/` ve `security/incident-playbooks/` altında sentetik SecOps girdileri; Faz 11-20 doğrulama raporları; `docs/training/advanced/` eğitim dizisi ve `tests/final_validation.py`.
 
-Güncellenenler: `README.md`, `docs/project/project-status.md`, `web/nginx/html/index.html`, `web/nginx/html/assets/site.js`, Faz 10 testi/raporu ve bu takip dosyası.
+Faz 21: `operations/phase-21/`, `ai/phase-21-demo/`, `docs/operations/phase-21-*.md`, operations portal (`web/nginx/html/`), `tests/phase_21/`.
+
+Final audit (2026-11-09): added `docs/project/final-audit-report.md`, `docs/project/deployment-readiness-matrix.md`, `docs/testing/final-audit-validation.md`; updated this tracker. No other file was changed by the audit.
+
+Note: at the time of the audit the working tree held uncommitted frontend accessibility work (6 modified files, `tests/phase_21/test_frontend_a11y.py` untracked) that was preserved untouched.
+
+Phase 21.5 remediation (2026-11-09): changed `.gitignore` (allow-list instead of `data/`), the web Compose healthcheck, `web/nginx/README.md` (Host requirement); added `tests/phase_21/test_repo_integrity.py`, `tests/phase_21/test_nginx_healthcheck.py`, `docs/testing/phase-21.5-remediation-validation.md`; updated the audit report, readiness matrix and this tracker; staged the four previously ignored files (`data/README.md`, `data/pipelines/synthetic-orders.json`, `data/quality/rules.json`, `web/nginx/html/data/phase-21-status.json`). No commit was made.
 
 ## Test ledger
 
@@ -29,18 +38,24 @@ Güncellenenler: `README.md`, `docs/project/project-status.md`, `web/nginx/html/
 |---|---|---|
 | Phase 10 architecture/risk validator | PASS | offline only |
 | Phase 10 Python test and syntax check | PASS | offline only |
-| Final static integration validation | PASS | architecture/configuration/UI file checks only |
-| All discovered Python test scripts | PASS | Phases 04–10 regression plus final static validation |
-| Runtime deployment / scan / remediation | NOT_RUN | prohibited without approval |
+| Final static integration validation | PASS (working tree) / PASS (clean-clone simulation after C1 fix) / FAIL (clone of the existing commit until the fix is committed) | audit C1; see Phase 21.5 validation |
+| Clean-clone simulation of the would-be commit (Phase 21.5) | PASS 21/21 | built in scratch from `git ls-files -co --exclude-standard`; real repo untouched |
+| Phase 21.5 regression tests (`test_repo_integrity`, `test_nginx_healthcheck`) | PASS | each verified to fail on the pre-fix configuration |
+| All discovered Python tests and validators (19 runs, final audit) | PASS (working tree) | `docs/testing/final-audit-validation.md` |
+| Static sweeps: `py_compile`, `bash -n`, PowerShell AST, YAML, JSON, `docker compose config` | PASS | offline only |
+| Secret scan including ignored files | PASS | no hits |
+| Runtime deployment / scan / remediation / Nginx / backup / Kubernetes | NOT_RUN | prohibited without approval |
 
 ## Known issues and technical debt
 
 - All later-phase technology choices are architecture and example configuration, not installed services.
-- WSL2 is not equivalent to a VM host, Kubernetes cluster, SOC or production network.
+- WSL2 is not equivalent to a VM host, Kubernetes cluster, SOC or production network; the host is Windows 11 Home (no Hyper-V host role).
 - Existing static documentation links require a future approved publication path.
 - Real capacity, compatibility and recovery evidence require a separately approved implementation window.
+- Final audit findings (details in the audit report): C1 (fixed 21.5, uncommitted) and H1 (fixed 21.5, static only); open: H2-H3 database/monitoring Compose gaps; H4 RAM (768 MiB available) and Docker engine stopped; A1-A10 documentation inconsistencies (BKP01 IP, backup tool, DNS names, firewall flows, server count, resource specs, hypervisor, status vocabulary); stale README/project-status/web-ui-design; CI never run (no remote) and covers only two checks.
+- Phase numbering: "21.2/21.3/21.4" labels in session prompts overlap with Web / Database / Monitoring deployment steps (recorded in the audit report, not renamed).
 - A Phase 05 regression expectation was restored in `identity/service-account-design.md`; the full discovered Python suite then passed.
 
 ## Next execution step
 
-Review the final report and choose a separately approved implementation scope; do not interpret the static design completion as deployment.
+Review `docs/project/final-audit-report.md` and `docs/testing/phase-21.5-remediation-validation.md`, then commit the staged and pending changes. Recommended order: commit and re-check with a real `git clone`; review H2/H3; refresh stale documents; then choose one separately approved deployment scope (SGAI-WEB01 first). Do not interpret the static design completion or this audit as deployment approval.
