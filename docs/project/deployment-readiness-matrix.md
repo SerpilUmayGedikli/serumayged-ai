@@ -23,7 +23,7 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 | SGAI-WEB01 | `READY_FOR_REVIEW` | smallest footprint; H1 (healthcheck Host) fixed statically and C1 (ignored files) fixed and committed in Phase 21.5; real Nginx behaviour still unverified |
 | SGAI-DB01 | `BLOCKED_RESOURCE_LIMIT` | 1 GiB limit vs 768 MiB available; design defects H2 |
 | SGAI-MON01 | `BLOCKED_RESOURCE_LIMIT` | ~896 MiB limits vs 768 MiB available; design gaps H3 |
-| SGAI-BKP01 | `BLOCKED_DEPENDENCY` | no tool installed, no target, nothing to back up yet; address `10.30.80.10` assigned (PLANNED) and Restic chosen as primary candidate (ADR-P21-001/002, 2026-11-16) |
+| SGAI-BKP01 | `BLOCKED_DEPENDENCY` | no tool installed, no target, nothing to back up yet; address `10.30.80.10` assigned (PLANNED; not checked on any real network) and Restic is the primary *candidate*, not selected or installed (ADR-P21-001/002, 2026-11-16; open: ADR-P21-010 flow direction, ADR-P21-011 prerequisites) |
 | SGAI-AI01 | `READY_FOR_REVIEW` (local, no Docker) | small demo; port bind needs approval |
 | SGAI-MLO01 | `NOT_READY` | no configuration exists; MLflow absent |
 | SGAI-DC01 | `BLOCKED_RESOURCE_LIMIT` | 3-4 GB VM; no VM host on Windows Home (also dependency-blocked) |
@@ -156,3 +156,20 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 2. Re-measure RAM. Only if headroom exists: SGAI-AI01 loopback demo (no Docker) - or SGAI-DB01 after H2/A3, never together with monitoring (resource policy: heavy profiles are sequential).
 3. SGAI-MON01 after the database and with exporters designed; SGAI-BKP01 after there is data and a chosen tool.
 4. VM-based and Kubernetes services only after a hypervisor/cluster decision and a larger memory budget.
+
+## Local infrastructure deployment readiness checklist (global)
+
+This is the checklist for starting **any** service on this laptop. It is separate from the public-repository release checklist (`docs/project/public-repository-readiness.md`); passing one says nothing about the other. Status today: **nothing below has been applied** and no service is `DEPLOYED`.
+
+| # | Requirement | Status | Notes |
+|---|---|---|---|
+| 1 | Fresh read-only RAM and disk measurement immediately before the step | PENDING | last values (768 MiB RAM available, 147,105 MiB disk free) date from 2026-11-09 and must not be reused |
+| 2 | Docker Desktop started by the owner (the repository never starts it) | PENDING | engine was not running at the last check |
+| 3 | One service at a time (heavy profiles are sequential; first candidate SGAI-WEB01) | PENDING | order in "Sequencing recommendation" |
+| 4 | Explicit owner approval per service and per action (image pull, network, volume, container, published port) | PENDING | no approval has been given |
+| 5 | Local `.env` files and secrets outside Git (`POSTGRES_PASSWORD`, `GRAFANA_ADMIN_PASSWORD`; no secret in Compose or docs) | PENDING | only `.env.example` placeholders exist; real `.env` files are ignored by Git |
+| 6 | Backup and restore plan before any persistent data (database) | PENDING | tool not selected (ADR-P21-011), flow direction undecided (ADR-P21-010), no restore ever run |
+| 7 | Rollback plan: `stop` first; `down` without `-v` only on approval; volumes never deleted or pruned without separate approval | PENDING | recorded per service above; registry covers web, database and the ML demo only |
+| 8 | Runtime healthcheck verified (WEB01 Host header, `pg_isready` over TCP, Prometheus/Grafana endpoints) | NOT_RUN | healthchecks exist only as static configuration |
+| 9 | Existing non-SERUMAYGED resources (Supabase/fitlog) left untouched; no prune | PENDING | applies to every step |
+| 10 | Real-network checks the plan depends on (collision check for `10.30.80.10`, any hosts/DNS mapping, firewall) | NOT_APPLICABLE until a real network, VM host or name mapping is approved | nothing in the repository claims these addresses are free |

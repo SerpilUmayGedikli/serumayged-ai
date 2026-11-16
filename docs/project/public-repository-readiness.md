@@ -1,20 +1,21 @@
-# Public Repository Readiness and Release Decision Plan (Phase 21.9)
+# Public Repository Readiness and Release Decision Gate (Phase 21.9, updated Phase 21.10)
 
-**Date:** 2026-11-09 · **Status: NOT READY for a public push - several owner decisions are open.** This is a planning document. No `LICENSE`, `SECURITY.md` or `CONTRIBUTING.md` was created; no file was anonymised; no remote was added; the commit history was not touched. It is not legal advice.
-Inputs: `docs/testing/phase-21.8-consistency-privacy-audit.md` (findings P1-P8), `architecture/architecture-decisions/architecture-decision-register.md`.
+**Status: NOT READY for a public push - the owner decisions REL-01 ... REL-07 below are open.** This is a governance document: it contains options, trade-offs and recommendations, **not decisions**. No `LICENSE`, `SECURITY.md` or `CONTRIBUTING.md` exists or was created; no file was anonymised; no remote was added; nothing was pushed; the commit history was not touched. It is not legal advice.
+Inputs: `docs/testing/phase-21.8-consistency-privacy-audit.md` (findings P1-P8), `architecture/architecture-decisions/architecture-decision-register.md`. This checklist covers **publishing the repository only**; local infrastructure deployment has its own checklist in `docs/project/deployment-readiness-matrix.md` and the two must not be mixed.
 
 ## 1. Where the repository stands
 
-| Item | State |
+| Item | State (checked in Phase 21.10, read-only) |
 |---|---|
-| Content | 490 tracked files (design documents, offline tests, configuration, a static portal, a small synthetic ML demo); nothing deployed; documented as a junior portfolio project |
-| Secrets, absolute paths, e-mail addresses, phone numbers, tokens | none found (490-file scan, Phase 21.8) |
-| Local identity strings in the tree | 2 (computer name in one evidence file; WSL user name in one report) |
-| Commit metadata | author/committer name plus a GitHub noreply address; 8 commits with `Co-Authored-By` trailers |
+| Content | about 500 tracked files (design documents, offline tests, configuration, a static portal, a small synthetic ML demo); nothing deployed; documented as a junior portfolio project; no binary, model, dataset or large file is tracked (largest file about 33 KB) |
+| Secrets, absolute paths, e-mail addresses, phone numbers, tokens | none found in the tracked files (pattern scan repeated in Phase 21.10) |
+| Local identity strings in the tree | computer name in one evidence file (`operations/phase-21/environment-inventory/resource-snapshot.json`); WSL user name in `docs/testing/phase-01-validation.md`; both are also *named* in the Phase 21.8 audit record (`docs/testing/phase-21.8-consistency-privacy-audit.md`), so a later redaction must cover that file too |
+| Commit metadata | 11 commits, one author/committer identity (real name plus a GitHub noreply address); all 11 carry a `Co-Authored-By` trailer: 10 "Claude Sonnet 5.5", 1 "Claude Opus 5.5"; no commit message contains the computer or user name |
 | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` | none |
-| Remote / CI | no remote; the two workflows have never run |
-| Branch name | local branch is `master`; project notes refer to `main` |
-| Uncommitted work | Phase 21.8 changes (14 files + 1 report) and this phase's new documents are not committed |
+| Remote / CI | no remote, no GitHub account or repository is referenced; the two workflows have never run |
+| Branch name | local branch is `master`; no document in the repository states a preference (the default for new GitHub repositories is `main`) |
+| Working tree | clean at the start of Phase 21.10; Phase 21.8 and 21.9 work is committed |
+| Real-clone test | a real `git clone` of the last commit of Phase 21.9 passed 17 test files and 6 validators (offline, static) |
 
 ## 2. Licence
 
@@ -35,8 +36,8 @@ A public repository without a licence is not "free to use": by default all right
 |---|---|---|---|
 | Computer name | `operations/phase-21/environment-inventory/resource-snapshot.json`; written by `resource-monitor.py` | low; identifies a machine, not secret | see section 6 |
 | WSL/Linux user name | `docs/testing/phase-01-validation.md` | low; no path, same as the Windows account name in practice | generalise in a later edit, or accept |
-| Author and committer name | all 8 commits | the real name becomes public with the first push | keep (portfolio use), or use a pseudonym for **future** commits via `git config` |
-| GitHub noreply address | all 8 commits | GitHub's privacy-preserving address; it embeds the numeric account id and login, which are already public on the account | acceptable; no real e-mail is exposed |
+| Author and committer name | all 11 commits | the real name becomes public with the first push | keep (portfolio use), or use a pseudonym for **future** commits via `git config` |
+| GitHub noreply address | all 11 commits | GitHub's privacy-preserving address; it embeds the numeric account id and login, which are already public on the account | acceptable; no real e-mail is exposed |
 | Names of other local projects (Supabase, fitlog) | 20 documents | names only, no data | generalise to "existing non-SERUMAYGED resources" before publishing, or accept |
 | `.claude/launch.json` | tracked | tooling metadata, harmless | keep or drop deliberately |
 
@@ -53,7 +54,7 @@ A public repository without a licence is not "free to use": by default all right
 
 ## 4. `Co-Authored-By` trailers
 
-**Current state.** 8 commits carry `Co-Authored-By` lines naming a Claude model with `noreply@anthropic.com` (7 "Sonnet 5.5", 1 "Opus 5.5"). They are commit-message text; they do not affect code, tests or tooling.
+**Current state.** All 11 commits carry `Co-Authored-By` lines naming a Claude model with `noreply@anthropic.com` (10 "Sonnet 5.5", 1 "Opus 5.5"); every new commit adds another one. They are commit-message text; they do not affect code, tests or tooling.
 **Public visibility.** Hosting platforms may list co-authors on the commit and associate the address with an account if one exists *(platform behaviour, not verified here)*. The model names differ between commits (an inconsistency, not an error).
 **Portfolio effect.** Honest disclosure of AI assistance is generally seen as a strength when the owner can explain and defend the design; hiding it can backfire if asked, and a README that claims sole authorship next to visible trailers would look inconsistent. Technically, removing the trailers is only possible through a history rewrite or a clean new history (section 3).
 
@@ -89,28 +90,47 @@ A public repository without a licence is not "free to use": by default all right
 
 **Recommendation (owner decides):** a fixed label by default, with an opt-in switch; change in a dedicated, tested source change (not in this phase). The existing snapshot file is **not** deleted or edited now (it is a historical measurement already in history); decide whether to replace the value together with the history strategy.
 
-## 7. Technical readiness checklist before the first push
+## 7. Public release readiness checklist
 
-| # | Item | Status |
-|---|---|---|
-| 1 | Owner decisions: licence, identity/history strategy, trailers policy, branch name (`main` vs `master`), snapshot hostname, Supabase/fitlog wording | **open** |
-| 2 | Commit the pending documentation work (Phase 21.8 and this phase) and verify with a real clone | open |
-| 3 | Add `LICENSE` (and optionally `SECURITY.md`, `CONTRIBUTING.md`) after decision | open |
-| 4 | Final scans: secrets, absolute paths, e-mail, personal strings | passed on 2026-11-09; repeat after the last commit |
-| 5 | Resolve or label the open architecture decisions so the README does not promise a finished design (`architecture-decision-register.md`) | open |
-| 6 | Create the remote as **private**, push, check rendering of the README and links, then decide on public | open |
-| 7 | CI: workflows exist but have never run; enable and fix first-run issues (`docs/project/ci-readiness-plan.md`) | open |
-| 8 | Hosting-side features to review after creation: secret scanning/push protection, default branch protection | open |
+Labels: `PASS` (verified, with evidence), `FAIL`, `PENDING` (needs an owner decision or an action not yet taken), `NOT_APPLICABLE`. Nothing here was executed against GitHub: there is no remote, so CI has **not** run.
+
+| # | Category | Status | Evidence / what is missing |
+|---|---|---|---|
+| 1 | Licence decision | PENDING | no `LICENSE`; REL-01 |
+| 2 | Privacy scan (secrets, absolute paths, e-mail, phone numbers) | PASS | tracked files scanned; 0 hits |
+| 3 | Personal identifiers (computer name, WSL user name, author metadata, other local project names) | PENDING | present in the tree and history; REL-04 |
+| 4 | Git history policy | PENDING | REL-02 |
+| 5 | `Co-Authored-By` policy and AI-assistance statement | PENDING | REL-03 |
+| 6 | README accuracy | PASS | states junior portfolio, logical servers, static vs runtime validation and current phase; re-check after any decision that changes it (for example an AI-assistance statement) |
+| 7 | Architecture decision status | PENDING | `ADR-P21-001...009` APPROVED and applied; `ADR-P21-010` (backup flow direction) and `ADR-P21-011` (Restic prerequisites) `NEEDS_USER_APPROVAL`; the real-network collision check for `10.30.80.10` is not done and nothing claims the address is free |
+| 8 | Tests pass in a clean clone | PASS | real clone of the last Phase 21.9 commit: 17 test files, 6 validators; repeat on the final commit before publishing |
+| 9 | CI readiness | PENDING | plan only (`docs/project/ci-readiness-plan.md`); CI itself `NOT_RUN` (no remote) |
+| 10 | Secret scan | PASS | same scan as row 2; repeat on the final commit |
+| 11 | Source code and artifact check | PASS | no binaries, model weights, datasets or databases tracked; local artifacts (`ai/phase-21-demo/artifacts/`) are ignored; no real `.env` tracked |
+| 12 | Supporting documents (`SECURITY.md`, `CONTRIBUTING.md`) | PENDING | REL-06 |
+| 13 | Repository branch name | PENDING | REL-05 |
+| 14 | GitHub remote (private first) | PENDING | none exists; REL-07; no account or repository is assumed |
+| 15 | Hosting-side features (secret scanning, push protection, branch protection) | NOT_APPLICABLE until a remote exists | review after creation |
+| 16 | Final owner approval before the first push | PENDING | explicit approval required |
+
+Overall: **not ready** - 10 of 16 rows are `PENDING`, 5 `PASS`, 1 `NOT_APPLICABLE`, none `FAIL`; the technical content is clean, the open items are owner decisions.
 
 ## 8. Verification commands to repeat just before publishing (read-only)
 
-Working-tree status and `git diff --check`; the full offline test loop in a fresh clone; the secret and absolute-path scans; the Markdown link check; a search for the identity strings listed in section 3 to confirm that what remains is intentional.
+Working-tree status and `git diff --check`; the full offline test loop in a fresh clone of the final commit; the secret and absolute-path scans; the Markdown link check; a search for the identity strings listed in section 3 (including the Phase 21.8 audit record) to confirm that what remains is intentional.
 
-## 9. Decisions requested from the owner
+## 9. Decisions requested from the owner (REL-01 ... REL-07)
 
-1. Licence (MIT recommended; Apache-2.0 alternative) and copyright name.
-2. History strategy (1+2 or 3 in section 3).
-3. Co-author trailers and AI-assistance statement.
-4. Branch name for the public default branch.
-5. Resource snapshot hostname handling and whether to generalise the WSL user name and the Supabase/fitlog wording.
-6. Which supporting documents to add.
+All are `NEEDS_USER_APPROVAL`; none has been taken on the owner's behalf.
+
+| Id | Decision | Options (section) | Recommendation | Effect if undecided |
+|---|---|---|---|---|
+| REL-01 | Licence and copyright name | MIT / Apache-2.0 / GPL-3.0 / none (2) | MIT (Apache-2.0 as alternative) | no reuse rights; `LICENSE` not created |
+| REL-02 | History strategy | publish as is / neutral identity for future commits / clean-history new repository / in-place rewrite (3) | keep the local repository as private archive; choose between "as is + neutral future identity" and "clean history" before the first push; in-place rewrite not recommended | nothing is published |
+| REL-03 | `Co-Authored-By` trailers and AI-assistance statement | keep / keep and add a README statement / normalise or omit in a clean-history repository (4) | keep and add a short README statement in the owner's words | trailers stay in history |
+| REL-04 | Personal identifiers: computer name in the snapshot (and the monitor script), WSL user name, Git author name/e-mail, other local project names | per item in sections 3 and 6 | assess separately; low risk for the tree strings, higher relevance for author metadata; a fixed label for the snapshot host name via a tested source change | strings stay in tree and history |
+| REL-05 | Default branch name | keep `master` / `main` | `main` (convention; renaming the local branch before the first push has no history impact; not done) | `master` is used |
+| REL-06 | Supporting documents | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` (5) | `LICENSE` required; `SECURITY.md` short; `CONTRIBUTING.md` optional | none created |
+| REL-07 | Remote and visibility sequence | private first then public / public directly | private first, run section 8, then decide | no remote |
+
+Sequence once all are decided: apply decisions in separate reviewed changes -> repeat section 8 on the final commit -> create the remote as private -> push -> check rendering and CI -> switch to public only with explicit approval.
