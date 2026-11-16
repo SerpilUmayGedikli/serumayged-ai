@@ -50,13 +50,26 @@ The repository has no commits, so `git diff` was unavailable; the review was don
 - Statuses used: `HEALTHY`, `AWAITING_APPROVAL`, `BLOCKED_RESOURCE_LIMIT`, `NOT_RUN`, `LAB_VALIDATED`, `STATICALLY_VALIDATED`, `DESIGNED`, `PLANNED`, `NOT_DEFINED`.
 - Resource values are the single recorded audit snapshot, labelled `RECORDED SNAPSHOT`. Only RAM has a bar (computed from 460 of 16,074 MiB). CPU utilisation and GPU are `NOT_RUN`; disk shows free space only (total not recorded).
 - AI metrics are labelled "recorded offline test result, not a live model metric".
-- No charts, canvas, random data, timers or fetch calls. Monitoring shows an explicit "No telemetry collected" empty state.
+- No charts, canvas, random data, intervals or fetch calls. Monitoring shows an explicit "No telemetry collected" empty state.
 - No external CDN, font or URL; all assets same-origin and compatible with the existing CSP (no inline style/script/handlers).
 
 ## Interactions
 
 Sidebar links → section anchors (with sticky-header offset); active link + breadcrumb follow scroll; mobile menu toggles via button, closes on backdrop, `Escape` or link click and updates `aria-expanded`; search filters both catalogues by text (multi-word AND) with live result count and empty states; per-catalogue status chips (`aria-pressed`); `Enter` in search scrolls to the first match.
 
+## Phase 21.3 frontend audit changes (2026-11-09)
+
+User-numbered quality audit; unrelated to the 21.3 Database Deployment step (still `AWAITING_APPROVAL`). No redesign; details and evidence in `docs/testing/phase-21-frontend-validation.md`.
+
+| File | Change |
+|---|---|
+| `web/nginx/html/index.html` | Named landmarks (`aria-labelledby`/`aria-label`), focusable `<main>`, `<noscript>` menu link, `aria-hidden` meters, no `role="img"` on the empty-telemetry panel, always-present status live region, shorter search placeholder, `aria-keyshortcuts`, `color-scheme`/`theme-color` meta |
+| `web/nginx/html/assets/site.css` | Contrast: five tertiary text colours changed to `#8399b0`; focus outline for sidebar links; closed mobile drawer `visibility:hidden`; `:target`/noscript fallback; `.js`-gated menu button; empty status region visually hidden; badge text 9.6 px; flow arrows only when the flow fits one row |
+| `web/nginx/html/assets/site.js` | Drawer focus management (focus in, Tab wrap, Escape/toggle restore, auto-close above 900 px), debounced status announcements, Escape clears search, `.js` class |
+| `tests/phase_21/test_frontend_a11y.py` | New static accessibility and contrast test |
+
+Honesty rules unchanged: no status, value or chart was added or altered; visible text is identical except the search placeholder.
+
 ## Not done / next
 
-Deployment is Phase 21.2 web runtime (AWAITING_APPROVAL) and later — not started. See `docs/testing/phase-21-frontend-validation.md` for test evidence and known gaps.
+Deployment (web runtime, AWAITING_APPROVAL; the real Nginx CSP delivery stays unverified until then) and later — not started. See `docs/testing/phase-21-frontend-validation.md` for test evidence and known gaps.

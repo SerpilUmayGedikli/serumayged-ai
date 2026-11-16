@@ -10,6 +10,7 @@ Phase 21 is **IN_PROGRESS**; independent local evidence is complete, while deplo
 - 21.1 resource monitor, registry and readiness checker created/executed.
 - 21.7 synthetic scikit-learn model trained; artifact, metrics and FastAPI handler validation passed.
 - 21.8–21.9 file-level platform/security validation and portal evidence update completed.
+- Frontend: operations portal (`web/nginx/html`) completed and audited - 11-server catalogue, monitoring/AI-ML/phase sections, search and filters (committed as `278d1e3`); accessibility, contrast, responsive (375-1920 px), Firefox layout and CSP-compatibility audit done 2026-11-09. Evidence: `docs/operations/phase-21-frontend-implementation.md`, `docs/testing/phase-21-frontend-validation.md`. (This is not the 21.3 database deployment step, which stays `AWAITING_APPROVAL`.)
 
 ## Service health
 
@@ -27,8 +28,13 @@ Explicit approval is required before Docker image pull/container/network/volume/
 
 ## Tests
 
+PASS (frontend, 2026-11-09): 12 test files incl. new `tests/phase_21/test_frontend.py` and `test_frontend_a11y.py`; `node --check`; CSS/Python/bash checks; browser checks at 375/768/1440/1540/1920 px; Firefox 137 layout screenshots; CSP simulation with 0 violations.  
 PASS: resource snapshot; readiness assessment; synthetic ML training/API handler test; Phase 21 operational artifact validation; final static integration validation; prior discovered Python regression suite.  
-NOT_RUN: Docker deployment/health/log tests; database tests; monitoring; real backup/restore; WSL inventory; Kubernetes/hypervisor; security scans.
+NOT_RUN: real Nginx `nginx -t`/response headers (CSP unverified), Safari, Firefox JavaScript, screen reader and axe/Lighthouse checks; Docker deployment/health/log tests; database tests; monitoring; real backup/restore; WSL inventory; Kubernetes/hypervisor; security scans.
+
+## Deployment prerequisite found by the frontend audit
+
+Nginx `default.conf` returns 444 for unknown Host headers: when SGAI-WEB01 is eventually approved, requests to `127.0.0.1:8088` need `Host: web.ad.serumayged.test`. Not changed in this task.
 
 ## Next action
 

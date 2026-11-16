@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07111f">
 <meta name="description" content="SERUMAYGED AI Technologies static Enterprise Operations Portal — evidence-based project state, no live telemetry">
 <title>SERUMAYGED AI | Operations Portal</title>
 <link rel="stylesheet" href="/assets/site.css">
@@ -32,17 +34,18 @@
 <div class="app-shell">
   <header class="topbar">
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Toggle navigation menu</span><span aria-hidden="true">☰</span></button>
-    <div class="title-block"><p>Operations <b>/</b> <span id="crumb">Dashboard</span></p><h1>Enterprise Infrastructure &amp; AI Operations</h1></div>
-    <label class="global-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search servers and services</span><input id="portal-search" type="search" placeholder="Search servers, services, status…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+    <noscript><a class="noscript-menu" href="#nav-links">Menu</a></noscript>
+    <div class="title-block"><p>Operations <b aria-hidden="true">/</b> <span id="crumb">Dashboard</span></p><h1>Enterprise Infrastructure &amp; AI Operations</h1></div>
+    <label class="global-search"><span aria-hidden="true">⌕</span><span class="sr-only">Search servers and services</span><input id="portal-search" type="search" placeholder="Search servers, services…" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label>
     <div class="top-actions"><span class="mode-pill"><i></i>STATIC LAB</span><span class="profile" aria-hidden="true">SA</span></div>
   </header>
-  <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
-  <main id="main-content">
+  <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+  <main id="main-content" tabindex="-1">
 
-    <section class="hero dashboard-section" id="overview">
+    <section class="hero dashboard-section" id="overview" aria-labelledby="overview-title">
       <div>
         <p class="eyebrow"><span></span>SERUMAYGED AI Technologies · Enterprise Infrastructure &amp; AI Data Center</p>
-        <h2>Intelligence<br><strong>Beyond Boundaries.</strong></h2>
+        <h2 id="overview-title">Intelligence<br><strong>Beyond Boundaries.</strong></h2>
         <p class="lede">A governed view of the SERUMAYGED AI laboratory: architecture, operational evidence and approval boundaries. Static demonstration — every value on this page comes from repository evidence, never invented live telemetry.</p>
         <div class="hero-actions"><a class="primary-button" href="#systems">Browse 11 logical servers <b aria-hidden="true">→</b></a><a class="ghost-button" href="#lab-status">View operational status</a></div>
       </div>
@@ -59,8 +62,8 @@
     </section>
 
     <!-- 11 logical servers -->
-    <section class="section-heading dashboard-section" id="systems">
-      <div><p class="eyebrow">Server catalogue</p><h2>11 logical servers</h2><p>Logical identities from <code>architecture/server-inventory.md</code>. Resource figures are planning profiles, not measurements. No identity is running.</p></div>
+    <section class="section-heading dashboard-section" id="systems" aria-labelledby="systems-title">
+      <div><p class="eyebrow">Server catalogue</p><h2 id="systems-title">11 logical servers</h2><p>Logical identities from <code>architecture/server-inventory.md</code>. Resource figures are planning profiles, not measurements. No identity is running.</p></div>
       <div class="filter-bar" role="group" aria-label="Filter servers by status" data-filter-group="server-grid">
         <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="chip" data-filter="healthy" aria-pressed="false">Healthy</button>
@@ -132,8 +135,8 @@
     </section>
 
     <!-- Service catalogue -->
-    <section class="section-heading dashboard-section" id="portal">
-      <div id="infrastructure"><p class="eyebrow">Service catalogue</p><h2>Infrastructure domains</h2><p>Cards describe actual project state. Select a card to jump to its context.</p></div>
+    <section class="section-heading dashboard-section" id="portal" aria-labelledby="portal-title">
+      <div id="infrastructure"><p class="eyebrow">Service catalogue</p><h2 id="portal-title">Infrastructure domains</h2><p>Cards describe actual project state. Select a card to jump to its context.</p></div>
       <div class="filter-bar" role="group" aria-label="Filter services by status" data-filter-group="domain-grid">
         <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="chip" data-filter="healthy" aria-pressed="false">Healthy</button>
@@ -164,8 +167,8 @@
     </section>
 
     <!-- Architecture -->
-    <section class="architecture dashboard-section" id="architecture">
-      <div class="arch-title"><p class="eyebrow">System &amp; network architecture</p><h2>From users to operations.</h2><p>Logical flow and segmentation for the designed environment. Addresses are a fictional <code>10.30.0.0/16</code> plan; no switch, VLAN or DNS record is created.</p></div>
+    <section class="architecture dashboard-section" id="architecture" aria-labelledby="arch-title">
+      <div class="arch-title"><p class="eyebrow">System &amp; network architecture</p><h2 id="arch-title">From users to operations.</h2><p>Logical flow and segmentation for the designed environment. Addresses are a fictional <code>10.30.0.0/16</code> plan; no switch, VLAN or DNS record is created.</p></div>
       <ol class="architecture-flow" aria-label="Logical request flow">
         <li><b>Users</b><small>Managed endpoints</small></li>
         <li><b>Edge</b><small>SGAI-NET01 · PLANNED</small></li>
@@ -187,8 +190,8 @@
     </section>
 
     <!-- Monitoring -->
-    <section class="observability dashboard-section" id="monitoring">
-      <div class="panel-title"><div><p class="eyebrow">Monitoring &amp; Observability</p><h2>Designed pipeline, no collected metrics.</h2></div><span class="badge blocked">BLOCKED_RESOURCE_LIMIT</span></div>
+    <section class="observability dashboard-section" id="monitoring" aria-labelledby="monitoring-title">
+      <div class="panel-title"><div><p class="eyebrow">Monitoring &amp; Observability</p><h2 id="monitoring-title">Designed pipeline, no collected metrics.</h2></div><span class="badge blocked">BLOCKED_RESOURCE_LIMIT</span></div>
       <ol class="pipeline" aria-label="Planned telemetry pipeline">
         <li><b>Exporters / Alloy</b><small>node, cAdvisor, Postgres</small><span class="badge notrun">NOT_RUN</span></li>
         <li><b>Prometheus</b><small>metrics, retention caps</small><span class="badge notrun">NOT_RUN</span></li>
@@ -197,19 +200,19 @@
         <li><b>Alerting</b><small>receivers NOT_DEFINED</small><span class="badge notrun">NOT_RUN</span></li>
       </ol>
       <div class="obs-grid">
-        <div class="empty-chart" role="img" aria-label="No telemetry collected"><strong>No telemetry collected</strong><p>Charts appear here only after an approved SGAI-MON01 deployment produces real metrics. This portal never renders simulated graphs.</p></div>
+        <div class="empty-chart"><strong>No telemetry collected</strong><p>Charts appear here only after an approved SGAI-MON01 deployment produces real metrics. This portal never renders simulated graphs.</p></div>
         <div class="gate">
           <h3>Resource gate · Phase 21.4</h3>
-          <div class="resource-row"><span>Need</span><div class="meter"><i class="w-100"></i></div><strong>~896 MiB</strong></div>
-          <div class="resource-row"><span>Free</span><div class="meter warning"><i class="w-51"></i></div><strong>~460 MiB</strong></div>
+          <div class="resource-row"><span>Need</span><div aria-hidden="true" class="meter"><i class="w-100"></i></div><strong>~896 MiB</strong></div>
+          <div class="resource-row"><span>Free</span><div aria-hidden="true" class="meter warning"><i class="w-51"></i></div><strong>~460 MiB</strong></div>
           <p class="resource-note">Minimal Prometheus + Grafana limits vs. captured available RAM (recorded snapshot). Even with headroom, deployment stays AWAITING_APPROVAL.</p>
         </div>
       </div>
     </section>
 
     <!-- AI / ML -->
-    <section class="ai-section dashboard-section" id="ai-research">
-      <div class="arch-title"><p class="eyebrow">AI / ML infrastructure &amp; experiment environment</p><h2>Synthetic, local, reproducible.</h2><p>Phase 21.7 recorded result from <code>ai/phase-21-demo</code>. Batch evidence only — no hosted API, GPU, model download or sensitive data.</p></div>
+    <section class="ai-section dashboard-section" id="ai-research" aria-labelledby="ai-title">
+      <div class="arch-title"><p class="eyebrow">AI / ML infrastructure &amp; experiment environment</p><h2 id="ai-title">Synthetic, local, reproducible.</h2><p>Phase 21.7 recorded result from <code>ai/phase-21-demo</code>. Batch evidence only — no hosted API, GPU, model download or sensitive data.</p></div>
       <div class="ai-grid">
         <article class="ai-card">
           <header><h3>Experiment · sgai-ml-demo</h3><span class="badge healthy">HEALTHY · LOCAL TEST</span></header>
@@ -236,7 +239,7 @@
     </section>
 
     <!-- Status + resources -->
-    <section class="split-grid dashboard-section" id="lab-status">
+    <section class="split-grid dashboard-section" id="lab-status" aria-label="Operational status and resource snapshot">
       <article class="status-panel"><div class="panel-title"><div><p class="eyebrow">Operational status</p><h2>Evidence-based state</h2></div><span class="legend">Not live</span></div>
         <ul>
           <li><span class="dot healthy"></span><div><strong>HEALTHY</strong><p>SGAI-AI01 synthetic ML training + handler validation.</p></div><time>local test</time></li>
@@ -249,21 +252,21 @@
       </article>
       <article class="resources-panel"><div class="panel-title"><div><p class="eyebrow">Resource overview</p><h2>Capacity snapshot</h2></div><span class="demo-label">RECORDED SNAPSHOT</span></div>
         <p class="resource-note">Phase 21.0 audit, 2026-11-09. Recorded once — not a live agent, never refreshed by this page.</p>
-        <div class="resource-row"><span>CPU</span><div class="meter empty"></div><strong>20 logical · util NOT_RUN</strong></div>
-        <div class="resource-row"><span>RAM</span><div class="meter warning"><i class="w-97"></i></div><strong>~460 of 16,074 MiB free</strong></div>
-        <div class="resource-row"><span>Disk</span><div class="meter empty"></div><strong>155,528 MiB free</strong></div>
-        <div class="resource-row"><span>GPU</span><div class="meter empty"></div><strong>NOT_RUN</strong></div>
+        <div class="resource-row"><span>CPU</span><div aria-hidden="true" class="meter empty"></div><strong>20 logical · util NOT_RUN</strong></div>
+        <div class="resource-row"><span>RAM</span><div aria-hidden="true" class="meter warning"><i class="w-97"></i></div><strong>~460 of 16,074 MiB free</strong></div>
+        <div class="resource-row"><span>Disk</span><div aria-hidden="true" class="meter empty"></div><strong>155,528 MiB free</strong></div>
+        <div class="resource-row"><span>GPU</span><div aria-hidden="true" class="meter empty"></div><strong>NOT_RUN</strong></div>
         <dl class="budget"><dt>Docker memory budget</dt><dd>~7.6 GiB</dd><dt>Host VRAM</dt><dd>4 GB</dd><dt>Heavy profiles</dt><dd>Sequential only</dd></dl>
         <div class="resource-foot"><span>Monitoring profile</span><b>BLOCKED_RESOURCE_LIMIT</b></div>
       </article>
     </section>
 
     <!-- Phases -->
-    <section class="phases dashboard-section" id="phases">
-      <div class="panel-title"><div><p class="eyebrow">Program progress</p><h2>Phases 00–21</h2><p>Source: <code>docs/project/project-status.md</code> and the Phase 21 execution tracker. No phase is DEPLOYED.</p></div></div>
+    <section class="phases dashboard-section" id="phases" aria-labelledby="phases-title">
+      <div class="panel-title"><div><p class="eyebrow">Program progress</p><h2 id="phases-title">Phases 00–21</h2><p>Source: <code>docs/project/project-status.md</code> and the Phase 21 execution tracker. No phase is DEPLOYED.</p></div></div>
       <div class="progress-pair">
-        <div><div class="progress-label"><span>Design &amp; documentation</span><b>21 / 22 phases</b></div><div class="meter"><i class="w-95"></i></div></div>
-        <div><div class="progress-label"><span>Runtime deployment</span><b>0 services deployed</b></div><div class="meter empty"></div></div>
+        <div><div class="progress-label"><span>Design &amp; documentation</span><b>21 / 22 phases</b></div><div aria-hidden="true" class="meter"><i class="w-95"></i></div></div>
+        <div><div class="progress-label"><span>Runtime deployment</span><b>0 services deployed</b></div><div aria-hidden="true" class="meter empty"></div></div>
       </div>
       <ol class="phase-list">
         <li><b>00</b><span>Architecture baseline</span><em class="badge validated">STATIC</em></li>
@@ -303,9 +306,9 @@
       </ul>
     </section>
 
-    <section class="operations-strip dashboard-section" id="operations"><div><p class="eyebrow">Operations control plane</p><h2>Guardrails before deployment.</h2><p>Read-only audit, service registry, readiness decisions and scoped rollback instructions create the path from design to approved operation. Security operations use synthetic events — this is not a live SOC.</p></div><div class="operation-list"><span>Read-only audit</span><span>Resource gate</span><span>Approval boundary</span><span>Scoped rollback</span></div></section>
+    <section class="operations-strip dashboard-section" id="operations" aria-labelledby="operations-title"><div><p class="eyebrow">Operations control plane</p><h2 id="operations-title">Guardrails before deployment.</h2><p>Read-only audit, service registry, readiness decisions and scoped rollback instructions create the path from design to approved operation. Security operations use synthetic events — this is not a live SOC.</p></div><div class="operation-list"><span>Read-only audit</span><span>Resource gate</span><span>Approval boundary</span><span>Scoped rollback</span></div></section>
 
-    <section class="documentation dashboard-section" id="documentation"><div><p class="eyebrow">Documentation</p><h2>Repository-first technical evidence.</h2><p>These are repository paths, not public URLs.</p></div><div class="doc-grid"><code>docs/operations/phase-21-final-report.md</code><code>docs/project/phase-21-execution-tracker.md</code><code>architecture/server-inventory.md</code><code>architecture/final-enterprise-architecture.md</code><code>docs/operations/phase-21-frontend-implementation.md</code><code>docs/testing/final-integration-validation.md</code></div></section>
+    <section class="documentation dashboard-section" id="documentation" aria-labelledby="documentation-title"><div><p class="eyebrow">Documentation</p><h2 id="documentation-title">Repository-first technical evidence.</h2><p>These are repository paths, not public URLs.</p></div><div class="doc-grid"><code>docs/operations/phase-21-final-report.md</code><code>docs/project/phase-21-execution-tracker.md</code><code>architecture/server-inventory.md</code><code>architecture/final-enterprise-architecture.md</code><code>docs/operations/phase-21-frontend-implementation.md</code><code>docs/testing/final-integration-validation.md</code></div></section>
   </main>
   <footer><span>© SERUMAYGED AI Technologies</span><span>Enterprise Infrastructure &amp; AI Data Center</span><span>LAB environment · Not deployed · no production service implied</span></footer>
 </div>

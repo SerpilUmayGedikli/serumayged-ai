@@ -1,6 +1,7 @@
 /* SERUMAYGED AI static operations portal. No network calls, no live telemetry. */
 (() => {
   'use strict';
+  document.documentElement.classList.add('js');
   const sidebar = document.querySelector('#nav-links');
   const toggle = document.querySelector('.menu-toggle');
   const backdrop = document.querySelector('.nav-backdrop');
@@ -11,23 +12,45 @@
   const cards = [...document.querySelectorAll('[data-portal-card]')];
   const groups = [...document.querySelectorAll('[data-filter-group]')];
   const activeFilter = {};
+  const mobile = window.matchMedia('(max-width: 900px)');
+  let statusTimer = 0;
 
-  /* Mobile menu */
-  const setMenu = (open) => {
+  /* Mobile menu: focus moves into the drawer, Tab stays inside it, Escape returns focus */
+  const isOpen = () => Boolean(sidebar && sidebar.classList.contains('open'));
+  const focusDrawer = () => {
+    if (isOpen() && links[0] && !sidebar.contains(document.activeElement)) links[0].focus();
+  };
+  const setMenu = (open, restoreFocus = false) => {
     if (!sidebar || !toggle) return;
     sidebar.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
     if (backdrop) backdrop.hidden = !open;
+    // Try now and again shortly: the drawer is visibility:hidden until the open class has been rendered.
+    if (open) { focusDrawer(); window.setTimeout(focusDrawer, 60); }
+    if (!open && restoreFocus) toggle.focus();
   };
-  if (toggle) toggle.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
-  if (backdrop) backdrop.addEventListener('click', () => setMenu(false));
+  if (toggle) toggle.addEventListener('click', () => setMenu(!isOpen(), true));
+  if (backdrop) backdrop.addEventListener('click', () => setMenu(false, true));
+  if (mobile.addEventListener) mobile.addEventListener('change', () => { if (!mobile.matches && isOpen()) setMenu(false); });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && sidebar && sidebar.classList.contains('open')) {
-      setMenu(false);
-      toggle.focus();
+    if (event.key === 'Escape' && isOpen()) {
+      setMenu(false, true);
+      return;
+    }
+    if (event.key === 'Tab' && isOpen() && mobile.matches) {
+      const first = links[0];
+      const last = links[links.length - 1];
+      const inside = sidebar.contains(document.activeElement);
+      if (!inside || (event.shiftKey && document.activeElement === first)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-    if (event.key === '/' && !typing && search) {
+    if (event.key === '/' && !typing && search && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       search.focus();
     }
@@ -53,6 +76,12 @@
   }
 
   /* Search + status filters */
+  const announce = (message) => {
+    if (!status) return;
+    window.clearTimeout(statusTimer);
+    // Debounced so a screen reader announces the final count, not every keystroke.
+    statusTimer = window.setTimeout(() => { status.textContent = message; }, message ? 300 : 0);
+  };
   const apply = () => {
     const query = search ? search.value.trim().toLowerCase() : '';
     const terms = query.split(/\s+/).filter(Boolean);
@@ -68,11 +97,8 @@
     document.querySelectorAll('.empty-state').forEach((empty) => {
       empty.hidden = Boolean(empty.parentElement.querySelector('[data-portal-card]:not([hidden])'));
     });
-    if (status) {
-      const filtering = query || Object.values(activeFilter).some((value) => value !== 'all');
-      status.hidden = !filtering;
-      status.textContent = filtering ? `${visible} of ${cards.length} catalogue cards shown${query ? ` for “${query}”` : ''}.` : '';
-    }
+    const filtering = query || Object.values(activeFilter).some((value) => value !== 'all');
+    announce(filtering ? `${visible} of ${cards.length} catalogue cards shown${query ? ` for “${query}”` : ''}.` : '');
   };
   groups.forEach((group) => {
     const target = group.dataset.filterGroup;
@@ -92,7 +118,10 @@
   if (search) {
     search.addEventListener('input', apply);
     search.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') {
+      if (event.key === 'Escape' && search.value) {
+        search.value = '';
+        apply();
+      } else if (event.key === 'Enter') {
         const first = cards.find((card) => !card.hidden);
         if (first) first.scrollIntoView({ block: 'center' });
       }
