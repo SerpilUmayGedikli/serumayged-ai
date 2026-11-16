@@ -18,13 +18,14 @@
     {"name":"sgai-db01.ad.serumayged.test","type":"A","value":"10.30.50.10"},
     {"name":"sgai-mon01.ad.serumayged.test","type":"A","value":"10.30.20.12"},
     {"name":"sgai-ai01.ad.serumayged.test","type":"A","value":"10.30.20.13"},
-    {"name":"sgai-mlo01.ad.serumayged.test","type":"A","value":"10.30.20.14"}
+    {"name":"sgai-mlo01.ad.serumayged.test","type":"A","value":"10.30.20.14"},
+    {"name":"sgai-bkp01.ad.serumayged.test","type":"A","value":"10.30.80.10"}
   ],
   "firewall_rules": [
     {"id":"FW-001","source":"Corporate LAN","destination":"DMZ","protocol":"TCP","port":"443","action":"ALLOW","direction":"intra","justification":"Internal web access","logging":"allow"},
     {"id":"FW-002","source":"Management Network","destination":"Server Network","protocol":"TCP","port":"22,3389","action":"ALLOW","direction":"intra","justification":"Authorized administration","logging":"allow"},
     {"id":"FW-003","source":"AI & Research","destination":"Database Network","protocol":"TCP","port":"5432","action":"ALLOW","direction":"intra","justification":"Approved experiment data access","logging":"allow"},
-    {"id":"FW-004","source":"Backup Network","destination":"Server Network","protocol":"TCP","port":"22,443,8007","action":"ALLOW","direction":"intra","justification":"Backup jobs","logging":"allow"},
+    {"id":"FW-004","source":"Backup Network","destination":"Server Network","protocol":"TCP","port":"22,443","action":"ALLOW","direction":"intra","justification":"Backup jobs","logging":"allow"},
     {"id":"FW-005","source":"Management Network","destination":"Server Network","protocol":"UDP/TCP","port":"53","action":"ALLOW","direction":"intra","justification":"Internal DNS administration/use","logging":"allow"},
     {"id":"FW-999","source":"ANY","destination":"ANY","protocol":"ANY","port":"ANY","action":"DENY","direction":"any","justification":"Default deny","logging":"deny"}
   ]

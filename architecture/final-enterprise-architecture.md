@@ -8,7 +8,7 @@ Every link is represented as documented architecture, example configuration or o
 
 ## Logical identities
 
-SGAI-LNX01, SGAI-WEB01, SGAI-DB01, SGAI-MON01, SGAI-DC01, SGAI-NET01, SGAI-BKP01, SGAI-AI01, SGAI-MLO01, SGAI-CLD01 and SGAI-K8S01 retain the statuses in `docs/project/project-status.md`. SGAI-SEC01 is a logical management/documentation identity, not a deployed SOC.
+SGAI-LNX01, SGAI-WEB01, SGAI-DB01, SGAI-MON01, SGAI-DC01, SGAI-NET01, SGAI-BKP01, SGAI-AI01, SGAI-MLO01, SGAI-CLD01 and SGAI-K8S01 retain the statuses in `docs/project/project-status.md`. The inventory has 11 logical servers and 2 logical roles (ADR-P21-008): SGAI-SEC01 (security management/documentation, not a deployed SOC) and SGAI-AUTO01 (automation control node), both currently executed from SGAI-LNX01's WSL2 Ubuntu.
 
 ## Cross-cutting decisions
 

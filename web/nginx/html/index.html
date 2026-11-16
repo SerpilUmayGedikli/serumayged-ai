@@ -109,17 +109,17 @@
       <article class="server-card" data-portal-card data-status="notrun" data-search="sgai-bkp01 backup recovery restic restore planned not run vlan 80">
         <header><code>SGAI-BKP01</code><span class="badge notrun">NOT_RUN</span></header>
         <h3>Backup &amp; recovery</h3><p>PLANNED service; Phase 21 backup/restore test not run.</p>
-        <dl><dt>Zone</dt><dd>Backup VLAN 80 · 10.30.80.0/24</dd><dt>Profile</dt><dd>1–2 vCPU · 1–2 GB + storage (plan)</dd><dt>Runtime</dt><dd>No backup or restore proof</dd></dl>
+        <dl><dt>Zone</dt><dd>Backup VLAN 80 · 10.30.80.10 (PLANNED)</dd><dt>Profile</dt><dd>1–2 vCPU · 1–2 GB + storage (plan)</dd><dt>Runtime</dt><dd>No backup or restore proof</dd></dl>
       </article>
       <article class="server-card" data-portal-card data-status="healthy" data-search="sgai-ai01 ai ml training model serving healthy synthetic demo sklearn">
         <header><code>SGAI-AI01</code><span class="badge healthy">HEALTHY · LOCAL TEST</span></header>
         <h3>AI training &amp; serving</h3><p>DESIGNED server; synthetic scikit-learn demo passed batch/handler test.</p>
-        <dl><dt>Zone</dt><dd>AI compute</dd><dt>Profile</dt><dd>2–6 threads · 4–8 GB in use (plan)</dd><dt>Runtime</dt><dd>No host port bound</dd></dl>
+        <dl><dt>Zone</dt><dd>Server VLAN 20 · 10.30.20.13 (plan)</dd><dt>Profile</dt><dd>2–6 threads · 4–8 GB in use (plan)</dd><dt>Runtime</dt><dd>No host port bound</dd></dl>
       </article>
       <article class="server-card" data-portal-card data-status="designed" data-search="sgai-mlo01 mlops mlflow registry evaluation designed">
         <header><code>SGAI-MLO01</code><span class="badge designed">DESIGNED</span></header>
         <h3>MLOps metadata</h3><p>MLflow, registry and evaluation architecture.</p>
-        <dl><dt>Zone</dt><dd>AI / MLOps</dd><dt>Profile</dt><dd>1 vCPU · 1 GB (plan)</dd><dt>Runtime</dt><dd>NOT_RUN</dd></dl>
+        <dl><dt>Zone</dt><dd>Server VLAN 20 · 10.30.20.14 (plan)</dd><dt>Profile</dt><dd>1 vCPU · 1 GB (plan)</dd><dt>Runtime</dt><dd>NOT_RUN</dd></dl>
       </article>
       <article class="server-card" data-portal-card data-status="planned" data-search="sgai-cld01 cloud remote lab optional planned">
         <header><code>SGAI-CLD01</code><span class="badge planned">PLANNED</span></header>
@@ -182,10 +182,10 @@
       <div class="zone-grid">
         <div class="zone"><h3>Network edge</h3><p>SGAI-NET01 OPNsense · inbound denied</p><span class="badge planned">PLANNED</span></div>
         <div class="zone"><h3>DMZ / lab services</h3><p>SGAI-WEB01 · <code>127.0.0.1:8088</code> only</p><span class="badge approval">AWAITING_APPROVAL</span></div>
-        <div class="zone"><h3>Server VLAN 20 · 10.30.20.0/24</h3><p>SGAI-DC01 .10 · SGAI-MON01 .12</p><span class="badge designed">DESIGNED</span></div>
+        <div class="zone"><h3>Server VLAN 20 · 10.30.20.0/24</h3><p>SGAI-DC01 .10 · MON01 .12 · AI01 .13 · MLO01 .14</p><span class="badge designed">DESIGNED</span></div>
         <div class="zone"><h3>Database VLAN 50 · 10.30.50.0/24</h3><p>SGAI-DB01 .10 · private <code>sgai_db_net</code></p><span class="badge approval">AWAITING_APPROVAL</span></div>
-        <div class="zone"><h3>Backup VLAN 80 · 10.30.80.0/24</h3><p>SGAI-BKP01 · IP/DNS NOT_DEFINED</p><span class="badge notrun">NOT_RUN</span></div>
-        <div class="zone"><h3>AI compute / MLOps</h3><p>SGAI-AI01 · SGAI-MLO01 · isolated envs</p><span class="badge designed">DESIGNED</span></div>
+        <div class="zone"><h3>Backup VLAN 80 · 10.30.80.0/24</h3><p>SGAI-BKP01 · 10.30.80.10 (PLANNED)</p><span class="badge notrun">NOT_RUN</span></div>
+        <div class="zone"><h3>AI &amp; Research VLAN 40 · 10.30.40.0/24</h3><p>Research clients only (DHCP); no server</p><span class="badge designed">DESIGNED</span></div>
       </div>
     </section>
 

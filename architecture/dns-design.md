@@ -10,5 +10,10 @@ Internal zone: `ad.serumayged.test`; `.local` is deliberately not used. SGAI-DC0
 | sgai-db01.ad.serumayged.test | A | 10.30.50.10 |
 | sgai-mon01.ad.serumayged.test | A | 10.30.20.12 |
 | sgai-ai01.ad.serumayged.test | A | 10.30.20.13 |
+| sgai-mlo01.ad.serumayged.test | A | 10.30.20.14 |
+| sgai-bkp01.ad.serumayged.test | A | 10.30.80.10 |
+| web.ad.serumayged.test | CNAME | sgai-web01.ad.serumayged.test (PLANNED, ADR-P21-009) |
+
+No DNS records are planned for `health.`, `app.` or `api.ad.serumayged.test`: `health` exists only as the Host header of the container healthcheck, and `app`/`api` are 503 placeholders until backends exist (ADR-P21-009). All records are PLANNED design data; no DNS or hosts file is changed.
 
 Use restricted zone transfer, DNS logging, validation where supported, least-privilege updates and no public exposure. No DNS server or client setting is changed.

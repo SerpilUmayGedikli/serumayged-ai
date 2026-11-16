@@ -8,4 +8,6 @@ vms:
   - name: SGAI-K8S01
     role: kubernetes-lab
     status: PLANNED
-    resources: {vcpu: 4, memory_mib: 8192, disk_gib: 60}
+    # Planning profile only (ADR-P21-003, 2026-11-16): 2 vCPU, 2-4 GiB (upper bound shown), single node, run alone.
+    # No claim that this host can run a cluster; a fresh resource measurement is required before any deployment.
+    resources: {vcpu: 2, memory_mib: 4096, disk_gib: 60}
