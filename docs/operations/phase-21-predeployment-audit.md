@@ -7,7 +7,7 @@
 
 | Area | Result | State |
 |---|---|---|
-| Repository | `master`; no commits exist; all project files are untracked | observed |
+| Repository | `master`; no commits exist; all project files are untracked | observed (historical: this was true on 2026-11-09 before the first commit `278d1e3`) |
 | Windows | PowerShell 7.6.9; C: free 163,382,554,624 bytes | observed |
 | Resource monitor | 20 logical CPUs; 16,074 MiB total and about 460 MiB available RAM; 155,528 MiB free disk | observed |
 | Docker client | 28.3.2; context `desktop-linux`; Compose v2.39.1-desktop.1 | observed |

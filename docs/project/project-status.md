@@ -31,12 +31,33 @@ Windows 11 + WSL2 Ubuntu and Docker Desktop are the local lab boundary. The priv
 | 18 | platform engineering | `development/`, phase-18 report | STATICALLY_VALIDATED; no release/deploy |
 | 19 | central operations portal | `web/`, phase-19 report | STATICALLY_VALIDATED; no backend/live data |
 | 20 | final integration | final architecture/report/test | STATICALLY_VALIDATED; no runtime integration |
+| 21 | operational readiness (audit, remediation, portal) | `operations/phase-21/`, `docs/operations/phase-21*.md`, `docs/testing/phase-21*.md` | IN_PROGRESS; only the local synthetic ML demo was executed; Docker/PostgreSQL/Nginx/monitoring `NOT_RUN`; nothing DEPLOYED |
 
-No phase is DEPLOYED. The design/documentation program is complete; runtime implementation is not in progress.
+No phase or service is DEPLOYED. The design/documentation program (phases 00-20) is complete. Phase 21 (operational readiness) is in progress: read-only audits, a static operations portal, audit remediations C1/H1 (committed) and H2/H3 (committed, static only) and a local synthetic ML demo exist; every deployment step is `AWAITING_APPROVAL`, `BLOCKED_RESOURCE_LIMIT` or `NOT_RUN`.
+
+### Current service state (consolidated 2026-11-09, Phase 21.8)
+
+This is the single status table; details and evidence: `docs/project/deployment-readiness-matrix.md` and `docs/project/final-audit-report.md`. Labels: `DESIGNED`/`PLANNED` (written only), `STATICALLY_VALIDATED` (offline checks only), `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDENCY`, `NOT_READY`, `NOT_RUN` (no runtime evidence), `DEPLOYED` (none).
+
+| Server | Configuration | Deployment gate | Runtime evidence | DEPLOYED |
+|---|---|---|---|---|
+| SGAI-LNX01 | LAB_VALIDATED tools (WSL2 identity, not a server) | NOT_APPLICABLE | read-only WSL observation only | no |
+| SGAI-WEB01 | STATICALLY_VALIDATED (Nginx + portal) | READY_FOR_REVIEW | NOT_RUN | no |
+| SGAI-DB01 | STATICALLY_VALIDATED (PostgreSQL Compose, non-root) | BLOCKED_RESOURCE_LIMIT | NOT_RUN | no |
+| SGAI-MON01 | STATICALLY_VALIDATED (Prometheus + Grafana); Loki DESIGNED | BLOCKED_RESOURCE_LIMIT | NOT_RUN | no |
+| SGAI-DC01 | DESIGNED | BLOCKED_RESOURCE_LIMIT | NOT_RUN | no |
+| SGAI-NET01 | PLANNED | BLOCKED_DEPENDENCY | NOT_RUN | no |
+| SGAI-BKP01 | PLANNED | BLOCKED_DEPENDENCY | NOT_RUN (no backup or restore ever run) | no |
+| SGAI-AI01 | DESIGNED | READY_FOR_REVIEW (local, no Docker) | synthetic demo trained and handler-tested locally; serving NOT_RUN | no |
+| SGAI-MLO01 | DESIGNED | NOT_READY | NOT_RUN | no |
+| SGAI-CLD01 | PLANNED (optional) | NOT_APPLICABLE | NOT_RUN | no |
+| SGAI-K8S01 | PLANNED | BLOCKED_RESOURCE_LIMIT | NOT_RUN | no |
+
+Host facts used for the gates (measured read-only on 2026-11-09, not re-measured since): Windows 11 Home, 16 GiB RAM with 768 MiB available at the time, Docker Desktop engine not running, WSL distributions stopped.
 
 ## Logical server inventory
 
-All entries are logical identities, not separate VMs/physical servers.
+All entries are logical identities, not separate VMs/physical servers. There are 11 logical servers and 2 logical roles (SGAI-SEC01, SGAI-AUTO01; hosted on SGAI-LNX01, ADR-P21-008).
 
 | Server | Role / planned zone | Dependencies / controls | Resource profile / status |
 |---|---|---|---|
@@ -46,9 +67,9 @@ All entries are logical identities, not separate VMs/physical servers.
 | SGAI-MON01 | Server VLAN 20, planned `10.30.20.12` | private telemetry, separate monitoring identity | monitoring profile; STATICALLY_VALIDATED |
 | SGAI-DC01 | Server VLAN 20, planned `10.30.20.10` | planned DNS/AD, audit, no public exposure | Windows Server profile; DESIGNED |
 | SGAI-NET01 | network edge lab | isolated NICs/config export | later VM; PLANNED |
-| SGAI-BKP01 | backup zone | encrypted storage/restore tests | later storage; PLANNED |
-| SGAI-AI01 | AI compute | isolated environments/artifacts | AI profile; DESIGNED |
-| SGAI-MLO01 | MLOps metadata | PostgreSQL/filesystem later | AI/MLOps profile; DESIGNED |
+| SGAI-BKP01 | Backup VLAN 80, planned `10.30.80.10` | encrypted storage/restore tests; Restic primary candidate | later storage; PLANNED |
+| SGAI-AI01 | Server VLAN 20, planned `10.30.20.13` | isolated environments/artifacts | AI profile; DESIGNED |
+| SGAI-MLO01 | Server VLAN 20, planned `10.30.20.14` | PostgreSQL/filesystem later (MLOps metadata) | AI/MLOps profile; DESIGNED |
 | SGAI-CLD01 | optional free remote lab | verified availability, SSH/VPN | optional; PLANNED |
 | SGAI-K8S01 | k3s lab | isolated minimal cluster | Kubernetes profile; PLANNED |
 
@@ -63,7 +84,7 @@ All entries are logical identities, not separate VMs/physical servers.
 | Database | PostgreSQL, Psycopg | 05 | STATICALLY_VALIDATED design; runtime/packages later |
 | IAM | Samba AD candidate / Windows AD reference, SSSD | 06 | DESIGNED; isolated VM and compatibility test later |
 | Monitoring/logging | Prometheus, Grafana, Loki, Alloy, exporters | 07 | STATICALLY_VALIDATED; profile-selected deployment later |
-| Backup/storage | pg_dump, Restic/Borg, PBS/ZFS/NFS | 05 / future | PLANNED |
+| Backup/storage | pg_dump; Restic (primary candidate); Borg/PBS evaluated alternatives only; ZFS/NFS | 05 / future | PLANNED |
 | AI/ML/MLOps | PyTorch, sklearn, Transformers, Qdrant, MLflow, FastAPI | 00 | DESIGNED; isolated envs and constrained execution |
 | Automation/CI | Ansible, Git/GitHub CI/CD | 00 / future | PLANNED |
 | Security | threat model, risk register, baseline/IR/compliance mapping | 10 | STATICALLY_VALIDATED design; no scan or remediation |
@@ -83,7 +104,9 @@ All listed options have free/open-source baselines. Optional Colab/Kaggle availa
 
 No credentials, private keys, datasets, weights, dumps or local runtime data belong in Git. One Docker Engine only; never assume all services can run together. The repository is **not deployment-ready**: each future deployment needs image review, secrets, isolated/private binding, backup/retention, profile selection, change approval and rollback.
 
-## Pending roadmap
+## Pending roadmap (historical)
+
+> Historical candidate list written before Phases 08-21 were delivered; its phase numbers do not match the phase table above. Use the phase table and the service state table for current status.
 
 | Candidate phase | Prerequisites |
 |---|---|

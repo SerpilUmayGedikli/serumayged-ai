@@ -14,7 +14,7 @@ The previous session stopped mid-rewrite. The three files were syntactically val
 - No 11-server catalogue, monitoring section, AI/ML experiment section, phase progress or status filters.
 - Some labels contradicted documentation (Automation `CONFIGURED`, Linux `DESIGNED`).
 
-The repository has no commits, so `git diff` was unavailable; the review was done against the current file content and existing tests/documentation.
+At that time the repository had no commits (the first commit `278d1e3` came later), so `git diff` was unavailable; the review was done against the current file content and existing tests/documentation.
 
 ## Changed files
 

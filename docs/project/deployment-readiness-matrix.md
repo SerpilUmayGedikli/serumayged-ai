@@ -20,10 +20,10 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 
 | Service | Status | Main reason |
 |---|---|---|
-| SGAI-WEB01 | `READY_FOR_REVIEW` | smallest footprint; H1 (healthcheck Host) fixed statically and C1 (ignored files) fixed pending commit in Phase 21.5; real Nginx behaviour still unverified |
+| SGAI-WEB01 | `READY_FOR_REVIEW` | smallest footprint; H1 (healthcheck Host) fixed statically and C1 (ignored files) fixed and committed in Phase 21.5; real Nginx behaviour still unverified |
 | SGAI-DB01 | `BLOCKED_RESOURCE_LIMIT` | 1 GiB limit vs 768 MiB available; design defects H2 |
 | SGAI-MON01 | `BLOCKED_RESOURCE_LIMIT` | ~896 MiB limits vs 768 MiB available; design gaps H3 |
-| SGAI-BKP01 | `BLOCKED_DEPENDENCY` | no tool, no target, nothing to back up yet, IP/tool undecided |
+| SGAI-BKP01 | `BLOCKED_DEPENDENCY` | no tool installed, no target, nothing to back up yet; address `10.30.80.10` assigned (PLANNED) and Restic chosen as primary candidate (ADR-P21-001/002, 2026-11-16) |
 | SGAI-AI01 | `READY_FOR_REVIEW` (local, no Docker) | small demo; port bind needs approval |
 | SGAI-MLO01 | `NOT_READY` | no configuration exists; MLflow absent |
 | SGAI-DC01 | `BLOCKED_RESOURCE_LIMIT` | 3-4 GB VM; no VM host on Windows Home (also dependency-blocked) |
@@ -80,10 +80,10 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 
 | Aspect | Assessment |
 |---|---|
-| Requirements | a backup tool (Restic primary candidate; Borg/PBS also listed) - none installed; an encrypted repository location outside Git; key/secret storage (`NOT_DEFINED`); RPO/RTO (`NOT_DEFINED`) |
+| Requirements | a backup tool (Restic primary candidate; Borg and PBS are evaluated alternatives only - ADR-P21-002) - none installed; an encrypted repository location outside Git; key/secret storage (`NOT_DEFINED`); RPO/RTO (`NOT_DEFINED`) |
 | Resources | planned 1-2 vCPU, 1-2 GB + storage |
-| Ports | PBS port 8007 appears in FW-004 only if PBS is chosen |
-| Dependencies | data to protect (SGAI-DB01 not deployed); isolated restore target; IP `10.30.80.10` vs `NOT_DEFINED` (A1); tool choice (A2) |
+| Ports | PBS-only port 8007 was removed from the default FW-004 rule (ADR-P21-002); Restic needs 22/443 depending on the backend |
+| Dependencies | data to protect (SGAI-DB01 not deployed); isolated restore target; IP `10.30.80.10` assigned (PLANNED; real-network collision check still required); tool: Restic primary candidate, not installed |
 | Security risks | key management, backup access separate from admin, restore into production by mistake |
 | Rollback | n/a until a repository exists; first test must use a throw-away repository |
 | Missing validation | any backup, integrity check or restore |
@@ -133,7 +133,7 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 | Aspect | Assessment |
 |---|---|
 | Requirements | a cluster tool (k3s/kind/k3d/Minikube undecided; none installed; Docker Desktop's `kubectl` is present but cluster state unknown); a CNI that enforces NetworkPolicy |
-| Resources | 2 vCPU / 2-4 GB in most documents; 4 vCPU / 8 GiB / 60 GiB in `logical-vms.yaml` (A7); available 768 MiB |
+| Resources | 2 vCPU / 2-4 GiB planning profile in all documents (ADR-P21-003; `logical-vms.yaml` aligned); plan only, no claim that the host can run a cluster; available 768 MiB at the last measurement |
 | Ports | API server and node ports not planned |
 | Dependencies | Docker or WSL running; must not run beside DB/monitoring/AI profiles (resource policy) |
 | Security risks | quotas and default-deny policies are examples only; never applied |

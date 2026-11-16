@@ -9,7 +9,7 @@
 
 | Finding | Status | Evidence |
 |---|---|---|
-| **C1** ignored required files | **FIXED, uncommitted (effective on commit).** `.gitignore` now uses a narrow allow-list instead of `data/`; the four required files are staged (plain `git add`, no `-f`); regression test `test_repo_integrity.py` added. Clean-clone simulation of the would-be commit: 21/21 PASS (including `final_validation`, `test_frontend`, `test_operational`). A clone of the existing commit `278d1e3` still fails until the commit is made. | [phase-21.5-remediation-validation.md](../testing/phase-21.5-remediation-validation.md) |
+| **C1** ignored required files | **FIXED and committed (`a3e28ff`; a real clone of the final commit passed 15-16 test files).** `.gitignore` now uses a narrow allow-list instead of `data/`; the four required files are staged (plain `git add`, no `-f`); regression test `test_repo_integrity.py` added. Clean-clone simulation of the would-be commit: 21/21 PASS (including `final_validation`, `test_frontend`, `test_operational`). A clone of the existing commit `278d1e3` still fails until the commit is made. | [phase-21.5-remediation-validation.md](../testing/phase-21.5-remediation-validation.md) |
 | **H1** web healthcheck Host | **FIXED statically; not run on a real Nginx.** The healthcheck now sends `Host: health.ad.serumayged.test`; `default_server` still returns 444; regression test `test_nginx_healthcheck.py` added; `docker compose config --quiet` PASS. | same |
 | **H2** database `cap_drop ALL` | **FIXED statically (Phase 21.7; not run).** Evidence from the upstream entrypoint/Dockerfile: root + `cap_drop ALL` cannot chown/`gosu`; non-root `70:70` needs no capability. No capability re-added. | [../operations/phase-21.7-db-monitoring-configuration.md](../operations/phase-21.7-db-monitoring-configuration.md), [../testing/phase-21.7-db-monitoring-validation.md](../testing/phase-21.7-db-monitoring-validation.md) |
 | **H3** monitoring Compose | **FIXED statically (Phase 21.7; not run).** Rules mounted, placeholder targets removed (PLANNED list), Grafana password required from untracked `.env`, provisioning mounted, Loki command and retention fixed. | same |
@@ -25,10 +25,10 @@ The sections below are the original audit text (2026-11-09, before remediation);
 | What exists | A design/portfolio repository: 471 tracked files (194 in `docs/`, 100 in `architecture/`), Phase 00-20 designs, offline validators, a synthetic scikit-learn demo, and a static operations portal. |
 | Repository integrity | *Original audit:* not clean - a fresh clone of the only commit failed 3 tests because `.gitignore` excluded files the tests need (C1). *After Phase 21.5:* C1 fixed in the working tree and index (uncommitted); clean-clone simulation 21/21 PASS. |
 | Tests | 19 Python test/validator runs, 5 static sweeps (Python, Bash, PowerShell, YAML, JSON) and 3 Compose config validations on the working tree: all PASS, plus the secret scan. 3 of the same tests FAIL on a clean clone. |
-| Deployment | First candidate: **SGAI-WEB01**; fixes H1 and C1 are now applied (C1 pending commit); a fresh resource check and explicit approvals are still required. Four services are blocked by RAM, one by dependencies, one is not ready. |
+| Deployment | First candidate: **SGAI-WEB01**; fixes H1 and C1 are applied and committed; a fresh resource check and explicit approvals are still required. Four services are blocked by RAM, one by dependencies, one is not ready. |
 | Host now | 768 MiB available of 16,074 MiB; Docker Desktop engine **not running**; WSL distros all `Stopped`; Windows 11 **Home**. |
 
-Git state: branch `master`, one commit (`278d1e3`), **no remote** (so the two GitHub workflows have never run). Uncommitted: 6 modified files (frontend a11y work and its docs) and 1 untracked test (`tests/phase_21/test_frontend_a11y.py`). Nothing was staged, reset, or discarded.
+Git state *at the time of the original audit*: branch `master`, one commit (`278d1e3`), **no remote** (so the two GitHub workflows have never run). Uncommitted *then*: 6 modified files (frontend a11y work and its docs) and 1 untracked test (`tests/phase_21/test_frontend_a11y.py`). Nothing was staged, reset, or discarded.
 
 ## 2. Phase-by-phase completion and verification
 
@@ -106,6 +106,8 @@ None of these is caught by the existing tests (they check file presence and stri
 | A8 | Placement: WEB01 is "Lab services" in the server inventory but DMZ VLAN 60 (`10.30.60.10`) in the network plan and project-status. | inventory vs network | zone ambiguity |
 | A9 | Hypervisor: DC01, NET01 and the "separate VM host" assume Proxmox VE or Hyper-V; the host is Windows 11 Home (`EditionID` `CoreSingleLanguage`), where the Hyper-V host role is not offered (per Microsoft's edition documentation; not tested on this machine). No alternative (VirtualBox/VMware) is chosen or installed. | virtualization docs vs host | VM-based servers have no host |
 | A10 | Status vocabulary is split between two sets (`STATICALLY_VALIDATED`/`LAB_VALIDATED`/`DESIGNED`/`PLANNED` vs `AWAITING_APPROVAL`/`BLOCKED_RESOURCE_LIMIT`/`NOT_RUN`/`HEALTHY`/`CONFIGURED`); no glossary defines how they relate. | project-status vs Phase 21 | the same server reads differently in different documents |
+
+**Resolution status (2026-11-16):** A1, A2, A3 (as a design decision), A4, A5, A6, A7, A8 and A9 were decided in `architecture/architecture-decisions/architecture-decision-register.md` (ADR-P21-001...009, approved by the owner) and applied to the documents, the plan and the validator; A10 (status vocabulary) is addressed by the central status table in `docs/project/project-status.md`. Open: the real-network collision check for `10.30.80.10`, the FW-004 direction, installing/testing Restic, and any runtime verification.
 
 Consistent (checked): `10.30.0.0/16` and the nine /24 VLAN subnets match across the IP plan, VLAN design and JSON; DC01 `.10`, LNX01 `.11`, MON01 `.12`, AI01 `.13`, MLO01 `.14`, DB01 `10.30.50.10`, WEB01 `10.30.60.10`; domain `ad.serumayged.test` / NetBIOS `SERUMAYGED` in DNS, identity and AD docs; Docker network names `sgai_web_net` / `sgai_db_net` / `sgai_mon_net` and project names across Compose, registry and docs; server statuses in the portal match `project-status.md` and the Phase 21 reports.
 
@@ -195,7 +197,7 @@ Docker image pull, container, network and volume creation; Nginx (`nginx -t`, se
 
 - **Repository integrity:** working tree consistent and fully passing; **committed state is broken** for a fresh checkout (C1).
 - **Overall tests:** all PASS on the working tree; 3 FAIL on a clean clone.
-- **Critical errors:** C1 (fixed in Phase 21.5, pending commit). **Deployment blockers:** H2/H3 (database/monitoring designs), H4 (RAM, engine stopped), A9 (no VM host), missing tooling for backup/MLOps/K8s; H1 fixed statically.
+- **Critical errors:** C1 (fixed in Phase 21.5 and committed). **Deployment blockers:** H2/H3 (database/monitoring designs), H4 (RAM, engine stopped), A9 (no VM host), missing tooling for backup/MLOps/K8s; H1 fixed statically.
 - **First deployment candidate:** SGAI-WEB01, alone.
 - **Approvals needed before any deployment:** starting Docker Desktop; pulling `nginx:1.27.5-alpine`; creating `sgai_web_net` and the `sgai-web-nginx` container; publishing `127.0.0.1:8088`; repository edits for H1/C1 and the commit; any Windows/WSL memory-cap change.
 

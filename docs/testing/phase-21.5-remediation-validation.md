@@ -1,6 +1,7 @@
 # Phase 21.5 - Critical Repository and Nginx Remediation: Validation
 
 **Date:** 2026-11-09 · **Scope:** audit findings **C1** and **H1** only · **Source of findings:** [../project/final-audit-report.md](../project/final-audit-report.md)
+**Update (Phase 21.8): C1 and H1 are now committed (`a3e28ff`, `c2a4237`) and a real clone of the final commit passed; the statements below describe the state when this record was written.**
 **Result:** C1 **FIXED (uncommitted, effective on commit)** · H1 **FIXED statically (not run on a real Nginx)** · nothing deployed · nothing committed
 
 > Naming note: "21.5" here is the user-numbered remediation task. It is unrelated to the unreported backup/restore step 21.5 in the Phase 21 record (`NOT_RUN`); see the naming-collision note in the audit report.

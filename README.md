@@ -12,11 +12,24 @@ Zero-additional-budget, hybrid enterprise infrastructure and AI engineering labo
 - Logical server identities do not imply concurrently running VMs or containers.
 - Source, configurations, metrics and documentation are versioned; credentials, datasets and model weights are not.
 
+## About this project
+
+This is a **junior-level portfolio and learning project**, not a production system. It documents how an enterprise-style infrastructure and AI lab *could* be designed and operated on one constrained Windows 11 laptop. The 11 `SGAI-*` server names are **logical identities** used for planning (roles, zones, resource budgets); they are not 11 virtual machines or running servers.
+
 ## Delivery status
 
-**Phases 00–20 are complete as static, offline-validated design and portfolio artifacts.** Nothing in this repository claims a deployed VM, Kubernetes cluster, cloud resource, SOC, data platform or AI runtime. See the [final status](docs/project/final-project-status.md), [final architecture](architecture/final-enterprise-architecture.md), [master tracker](docs/project/master-execution-tracker.md) and [integration validation](docs/testing/final-integration-validation.md).
+**Phases 00–20 are complete as static, offline-validated design and portfolio artifacts. Phase 21 (operational readiness) is in progress: nothing is deployed.** The only thing ever executed for real is a small synthetic scikit-learn demo (local batch run and in-process handler test). Docker Desktop, PostgreSQL, Nginx, Prometheus, Grafana and Loki have never been started from this repository; their Compose files and configurations are `STATICALLY_VALIDATED` (parsed and checked by offline tests), which is **not** the same as tested at runtime. No VM, Kubernetes cluster, cloud resource, SOC or production AI runtime exists.
 
-Central progress, runtime status and candidate roadmap: [project status](docs/project/project-status.md).
+| Label | Meaning |
+|---|---|
+| `DESIGNED` / `PLANNED` | written down only |
+| `STATICALLY_VALIDATED` | configuration checked by offline tests, never run |
+| `READY_FOR_REVIEW` | a human can decide on a first deployment; still needs approval |
+| `BLOCKED_RESOURCE_LIMIT` | not startable on this host with the measured free RAM |
+| `NOT_RUN` | no runtime evidence |
+| `DEPLOYED` | running with evidence - **no service has this status** |
+
+Central, current status of every phase and logical server: [project status](docs/project/project-status.md). Also see the [final status](docs/project/final-project-status.md), [final architecture](architecture/final-enterprise-architecture.md), [master tracker](docs/project/master-execution-tracker.md), [final audit](docs/project/final-audit-report.md) and [deployment readiness matrix](docs/project/deployment-readiness-matrix.md).
 
 ## Repository map
 
@@ -31,7 +44,10 @@ Central progress, runtime status and candidate roadmap: [project status](docs/pr
 | `notebooks/` | Small, reproducible exploration notebooks |
 | `docker/` | Read-only Docker inventory and future Compose isolation conventions |
 | `network/` | Fictional network plan, offline validator and read-only inventory tools |
-| `web/` | Static SGAI-WEB01 Nginx configuration and read-only checks |
+| `web/` | SGAI-WEB01 Nginx configuration, read-only checks and the static operations portal (`web/nginx/html`) |
+| `monitoring/` | Prometheus, Grafana and Loki configuration, provisioning and placeholder dashboards (not running) |
+| `backup/`, `automation/` | Backup and DR design; read-only automation audits (no backup or apply has been run) |
+| `tests/` | Offline test suite (static checks; no Docker or service is started) |
 | `database/` | Planned PostgreSQL design, offline validators and examples |
 | `identity/` | Planned AD/Samba IAM model and offline validation tools |
 | `virtualization/`, `kubernetes/` | VM/cluster designs and static configuration examples |

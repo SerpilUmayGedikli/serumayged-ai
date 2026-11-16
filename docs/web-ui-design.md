@@ -1,5 +1,7 @@
 # SGAI-WEB01 Corporate Landing Page Design
 
+> **Historical (Phase 04).** This describes the original static landing page. It was superseded by the operations portal (Phases 19, 21.2 and 21.3); current behaviour, sections and tests: `docs/operations/phase-21-frontend-implementation.md` and `docs/testing/phase-21-frontend-validation.md`.
+
 ## Amaç
 
 SGAI-WEB01 için kurumsal görünümlü fakat tamamen statik bir LAB landing page tasarlamaktır. Sayfa, çalışan altyapı veya backend olduğu iddiasında bulunmaz.
