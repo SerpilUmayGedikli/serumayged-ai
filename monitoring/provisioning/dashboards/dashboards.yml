@@ -1,0 +1,13 @@
+# Grafana dashboard provider (mounted read-only at /etc/grafana/provisioning/dashboards).
+# Reads monitoring/dashboards/*.json, mounted at /var/lib/grafana/dashboards. The six files are PLANNED
+# placeholders (a title and a text panel, no queries); they show no metrics.
+apiVersion: 1
+providers:
+  - name: sgai-planned-dashboards
+    orgId: 1
+    folder: SGAI (PLANNED)
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards

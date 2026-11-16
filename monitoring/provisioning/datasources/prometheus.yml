@@ -1,0 +1,12 @@
+# Grafana datasource provisioning (mounted read-only at /etc/grafana/provisioning/datasources).
+# Only the Prometheus service of this Compose project is provisioned. A Loki datasource is PLANNED
+# (profile `logging`), see monitoring/config/planned-scrape-targets.md. No credentials are stored here.
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: sgai-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false

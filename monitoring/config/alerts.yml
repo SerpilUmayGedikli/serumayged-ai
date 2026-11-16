@@ -5,9 +5,9 @@ groups:
         expr: up == 0
         for: 5m
         labels: { severity: critical }
-        annotations: { summary: "Planned target unavailable", runbook: "architecture/alerting-strategy.md" }
+        annotations: { summary: "Scrape target down (active targets: prometheus, grafana)", runbook: "architecture/alerting-strategy.md" }
       - alert: DiskUsageCritical
         expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) < 0.10
         for: 15m
         labels: { severity: critical }
-        annotations: { summary: "Disk usage starting threshold", runbook: "architecture/alerting-strategy.md" }
+        annotations: { summary: "Disk usage threshold (inert until the PLANNED node exporter exists)", runbook: "architecture/alerting-strategy.md" }

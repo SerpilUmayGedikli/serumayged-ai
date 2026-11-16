@@ -1,21 +1,72 @@
 name: sgai-monitoring-lab
+# Profiles: `minimal` = Prometheus + Grafana, `logging` = Loki. Static design; nothing here has been started.
+# Scrape scope, secrets and prerequisites: docs/operations/phase-21.7-db-monitoring-configuration.md
 services:
   prometheus:
     image: prom/prometheus:v3.2.1
     profiles: [minimal]
     networks: [sgai_mon_net]
-    volumes: ["../../../monitoring/config/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "sgai_prometheus_data:/prometheus"]
+    # Flags repeat the image defaults (config + data path) and add the planned 3-day retention (+ a size cap).
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=3d
+      - --storage.tsdb.retention.size=512MB
+    volumes:
+      - ../../../monitoring/config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # rule_files in prometheus.yml reads /etc/prometheus/rules/*.yml; this is the file that glob matches.
+      - ../../../monitoring/config/alerts.yml:/etc/prometheus/rules/alerts.yml:ro
+      - sgai_prometheus_data:/prometheus
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
     deploy: { resources: { limits: { cpus: "0.25", memory: 512M } } }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/healthy"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
   grafana:
     image: grafana/grafana:11.5.2
     profiles: [minimal]
     networks: [sgai_mon_net]
+    environment:
+      # No default credentials: the password has no fallback and must come from a local untracked .env
+      # (or an approved secret store). It is applied only when the Grafana database is first created.
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-sgai_admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in a local untracked .env file}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ../../../monitoring/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ../../../monitoring/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ../../../monitoring/dashboards:/var/lib/grafana/dashboards:ro
+      - sgai_grafana_data:/var/lib/grafana
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
     deploy: { resources: { limits: { cpus: "0.25", memory: 384M } } }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
   loki:
     image: grafana/loki:3.4.2
     profiles: [logging]
     networks: [sgai_mon_net]
-    volumes: ["../../../monitoring/config/loki.yml:/etc/loki/config.yml:ro", "sgai_loki_data:/loki"]
+    # The image reads /etc/loki/local-config.yaml by default; without this flag the mounted file below was ignored.
+    command: ["-config.file=/etc/loki/config.yml"]
+    volumes:
+      - ../../../monitoring/config/loki.yml:/etc/loki/config.yml:ro
+      - sgai_loki_data:/loki
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
     deploy: { resources: { limits: { cpus: "0.25", memory: 512M } } }
 networks: { sgai_mon_net: { name: sgai_mon_net, internal: true } }
-volumes: { sgai_prometheus_data: { name: sgai_prometheus_data }, sgai_loki_data: { name: sgai_loki_data } }
+volumes:
+  sgai_prometheus_data: { name: sgai_prometheus_data }
+  sgai_grafana_data: { name: sgai_grafana_data }
+  sgai_loki_data: { name: sgai_loki_data }
