@@ -1,0 +1,1 @@
+{"pipeline":"synthetic-orders","mode":"batch","input_classification":"synthetic","output_format":"parquet-planned","status":"static-example"}

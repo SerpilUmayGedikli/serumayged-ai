@@ -28,9 +28,29 @@ wandb/
 *.onnx
 *.safetensors
 *.gguf
+*.joblib
+*.pkl
+*.pickle
+*.parquet
+*.npy
+*.npz
 
 # Local runtime state
-data/
+# `data/` used to be ignored wholesale, which also dropped four small, synthetic, REQUIRED files
+# (clean clones failed tests/final_validation.py, test_frontend.py and test_operational.py).
+# Now: everything named data/ stays ignored (real or runtime data), except this explicit allow-list:
+#   data/README.md, data/pipelines/synthetic-orders.json, data/quality/rules.json  (design skeleton, read by tests/final_validation.py)
+#   web/nginx/html/data/phase-21-status.json                                       (portal evidence, linked from the page, read by test_operational.py)
+# Any other file under these directories is still ignored; never use `git add -f` for them.
+**/data/*
+!/data/README.md
+!/data/pipelines/
+!/data/quality/
+/data/pipelines/*
+/data/quality/*
+!/data/pipelines/synthetic-orders.json
+!/data/quality/rules.json
+!/web/nginx/html/data/phase-21-status.json
 logs/
 backups/
 *.db

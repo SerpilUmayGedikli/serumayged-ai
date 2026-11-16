@@ -1,0 +1,1 @@
+{"rules":[{"field":"order_id","check":"non_empty"},{"field":"amount","check":"non_negative"}],"scope":"synthetic-only"}
