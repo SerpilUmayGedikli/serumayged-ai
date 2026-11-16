@@ -16,6 +16,8 @@ Zero-additional-budget, hybrid enterprise infrastructure and AI engineering labo
 
 This is a **junior-level portfolio and learning project**, not a production system. It documents how an enterprise-style infrastructure and AI lab *could* be designed and operated on one constrained Windows 11 laptop. The 11 `SGAI-*` server names are **logical identities** used for planning (roles, zones, resource budgets); they are not 11 virtual machines or running servers.
 
+Repository status: local only (not published, no remote). Release decisions are tracked in [public repository readiness](docs/project/public-repository-readiness.md).
+
 ## Delivery status
 
 **Phases 00–20 are complete as static, offline-validated design and portfolio artifacts. Phase 21 (operational readiness) is in progress: nothing is deployed.** The only thing ever executed for real is a small synthetic scikit-learn demo (local batch run and in-process handler test). Docker Desktop, PostgreSQL, Nginx, Prometheus, Grafana and Loki have never been started from this repository; their Compose files and configurations are `STATICALLY_VALIDATED` (parsed and checked by offline tests), which is **not** the same as tested at runtime. No VM, Kubernetes cluster, cloud resource, SOC or production AI runtime exists.

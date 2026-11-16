@@ -1,7 +1,7 @@
 # Faz 21.8 - Mimari Tutarlılık ve Public Repository Hazırlık Denetimi
 
 **Tarih:** 2026-11-09 · **Yöntem:** yalnızca repository dosyaları ve Git metadata'sı incelendi; yalnızca düşük riskli, kanıtlı dokümantasyon düzeltmeleri yapıldı · **Başlangıç:** `HEAD` = `6084448`, çalışma ağacı temiz, remote yok
-> **Güncelleme (2026-11-16):** F1-F5 ve F10-F12 bulguları ADR-P21-001...009 ile karara bağlandı ve uygulandı (`architecture/architecture-decisions/architecture-decision-register.md`, bölüm 12); aşağıdaki "AÇIK" ifadeleri bu kaydın yazıldığı günü anlatır.
+> **Güncelleme (2026-11-16):** F1-F5 ve F10-F12 bulguları ADR-P21-001...009 ile karara bağlandı ve uygulandı (`architecture/architecture-decisions/architecture-decision-register.md`, bölüm 12); aşağıdaki "AÇIK" ifadeleri bu kaydın yazıldığı günü anlatır. Faz 21.8 ve 21.9 değişiklikleri sonradan commit edildi; güncel durum için `docs/project/project-status.md` ve `docs/project/public-repository-readiness.md` esas alınır.
 
 Bu faz commit, `git add`, push, remote ekleme, geçmiş değişikliği, dosya silme veya servis/kaynak kod değişikliği içermez. Docker, WSL, Windows ayarları ve Supabase/fitlog'a dokunulmadı.
 

@@ -35,6 +35,10 @@ Windows 11 + WSL2 Ubuntu and Docker Desktop are the local lab boundary. The priv
 
 No phase or service is DEPLOYED. The design/documentation program (phases 00-20) is complete. Phase 21 (operational readiness) is in progress: read-only audits, a static operations portal, audit remediations C1/H1 (committed) and H2/H3 (committed, static only) and a local synthetic ML demo exist; every deployment step is `AWAITING_APPROVAL`, `BLOCKED_RESOURCE_LIMIT` or `NOT_RUN`.
 
+### Repository and release status (central pointer, Phase 21.10)
+
+The repository is local only: **no remote, nothing pushed**, public release not decided. Release decisions, the release checklist and the privacy findings: `docs/project/public-repository-readiness.md`. Architecture decisions and their status (`ADR-P21-001...009` APPROVED and applied; `ADR-P21-010` flow direction and `ADR-P21-011` Restic prerequisites awaiting the owner): `architecture/architecture-decisions/README.md`. Local deployment checklist: `docs/project/deployment-readiness-matrix.md`. Git history and test status are always read from `git log` and a fresh clone rather than copied into documents.
+
 ### Current service state (consolidated 2026-11-09, Phase 21.8)
 
 This is the single status table; details and evidence: `docs/project/deployment-readiness-matrix.md` and `docs/project/final-audit-report.md`. Labels: `DESIGNED`/`PLANNED` (written only), `STATICALLY_VALIDATED` (offline checks only), `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDENCY`, `NOT_READY`, `NOT_RUN` (no runtime evidence), `DEPLOYED` (none).
