@@ -14,7 +14,8 @@ Phases 00-10 are retained as existing work. Phase 10 validation passed on 2026-1
 | 11-20 | complete as static/offline artifacts | phase reports, architecture documents, examples and final validator |
 | 21 | **IN_PROGRESS** | `docs/project/phase-21-execution-tracker.md`, `docs/operations/phase-21-*.md`; local synthetic ML demo `HEALTHY`; web/database `AWAITING_APPROVAL`; monitoring `BLOCKED_RESOURCE_LIMIT`; backup `NOT_RUN` |
 | Final audit | done (read-only) | `docs/project/final-audit-report.md`, `docs/project/deployment-readiness-matrix.md`, `docs/testing/final-audit-validation.md` |
-| Remediation C1 + H1 ("21.5") | done, **uncommitted** | `docs/testing/phase-21.5-remediation-validation.md`; clean-clone simulation 21/21 PASS; healthcheck fix static only |
+| Remediation C1 + H1 ("21.5") | done, committed (`a3e28ff`, `c2a4237`) | `docs/testing/phase-21.5-remediation-validation.md`; real clone of the final commit passed 15 test files; healthcheck fix static only |
+| Remediation H2 + H3 ("21.7") | done statically, **uncommitted** | `docs/operations/phase-21.7-db-monitoring-configuration.md`, `docs/testing/phase-21.7-db-monitoring-validation.md`; new `tests/phase_21/test_db_monitoring_config.py` (19 mutations caught); nothing started or deployed |
 
 ## Pending work
 
@@ -52,7 +53,7 @@ Phase 21.5 remediation (2026-11-09): changed `.gitignore` (allow-list instead of
 - WSL2 is not equivalent to a VM host, Kubernetes cluster, SOC or production network; the host is Windows 11 Home (no Hyper-V host role).
 - Existing static documentation links require a future approved publication path.
 - Real capacity, compatibility and recovery evidence require a separately approved implementation window.
-- Final audit findings (details in the audit report): C1 (fixed 21.5, uncommitted) and H1 (fixed 21.5, static only); open: H2-H3 database/monitoring Compose gaps; H4 RAM (768 MiB available) and Docker engine stopped; A1-A10 documentation inconsistencies (BKP01 IP, backup tool, DNS names, firewall flows, server count, resource specs, hypervisor, status vocabulary); stale README/project-status/web-ui-design; CI never run (no remote) and covers only two checks.
+- Final audit findings (details in the audit report): C1 and H1 fixed (21.5, committed); H2 (PostgreSQL non-root/capabilities) and H3 (monitoring mounts, scrape targets, Grafana secret) fixed statically in 21.7 and **not run**; open: H4 RAM (768 MiB available on 2026-11-09, not re-measured) and Docker engine stopped; A1-A10 documentation inconsistencies; Loki config unverified and retention not enforced; no Grafana UI access path; no Alertmanager.
 - Phase numbering: "21.2/21.3/21.4" labels in session prompts overlap with Web / Database / Monitoring deployment steps (recorded in the audit report, not renamed).
 - A Phase 05 regression expectation was restored in `identity/service-account-design.md`; the full discovered Python suite then passed.
 

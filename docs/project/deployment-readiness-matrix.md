@@ -48,29 +48,33 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 
 ### SGAI-DB01 - PostgreSQL: `BLOCKED_RESOURCE_LIMIT`
 
+> Phase 21.7 update: H2 remediated **statically** (configuration `STATICALLY_VALIDATED`, runtime `NOT_RUN`, not `DEPLOYED`). The Compose file now runs as uid 70 with `cap_drop: ALL` and no added capabilities, has a TCP `pg_isready` healthcheck, `restart: "no"` and alias `sgai-db01`. The resource block is unchanged. Details: `docs/operations/phase-21.7-db-monitoring-configuration.md`.
+
 | Aspect | Assessment |
 |---|---|
 | Requirements | engine running; pull `postgres:16.6-alpine`; network `sgai_db_net` (`internal: true`); volume `sgai_db_data`; local untracked `.env` with `POSTGRES_PASSWORD` |
 | Resources | limit 0.75 CPU / 1 GiB (recommended 1.5 GiB) - exceeds the 768 MiB available |
 | Ports | none published (5432 only inside the project network) |
 | Dependencies | backup plan before persistent data (SGAI-BKP01 `NOT_RUN`); a client path (none: A3); password handling |
-| Security risks | `restart: unless-stopped` auto-starts it; no TLS; credentials only via local env (sound); `cap_drop ALL` likely prevents first init (H2) |
+| Security risks | ~~`restart: unless-stopped`~~ now `"no"`; no TLS; credentials only via local env (required, no default; visible via `docker inspect`); ~~`cap_drop ALL` with root start~~ now non-root `70:70` (H2, static only; non-root first start unverified) |
 | Rollback | recorded: `stop`. Volume persists; deleting `sgai_db_data` needs separate approval; never `-v` or prune |
-| Missing validation | container start, `pg_isready`, init, roles/schema, tuning (not mounted), backup/restore |
-| Preconditions | RAM headroom; resolve H2 and A3; define backup/restore first; create `.env` locally; approval for image, network, volume, container |
+| Missing validation | container start as uid 70 on a fresh volume, `pg_isready` over TCP, init, roles/schema, tuning (not applied), backup/restore |
+| Preconditions | RAM headroom; ~~resolve H2~~ (done statically) and A3 (client path); define backup/restore first; create `.env` locally; approval for image, network, volume, container |
 
 ### SGAI-MON01 - Prometheus / Grafana / Loki: `BLOCKED_RESOURCE_LIMIT`
 
+> Phase 21.7 update: H3 remediated **statically** (configuration `STATICALLY_VALIDATED` for Prometheus + Grafana, Loki `DESIGNED`; runtime `NOT_RUN`; not `DEPLOYED`). Rules mounted, placeholder scrape targets moved to a PLANNED list, Grafana password required from an untracked `.env`, provisioning mounted, Loki config path and 3-day retention fixed. Still no UI access path (internal network) and no Alertmanager. Details: `docs/operations/phase-21.7-db-monitoring-configuration.md`.
+
 | Aspect | Assessment |
 |---|---|
-| Requirements | engine; images `prom/prometheus:v3.2.1`, `grafana/grafana:11.5.2` (profile `minimal`), `grafana/loki:3.4.2` (profile `logging`); network `sgai_mon_net` (internal); volumes for Prometheus and Loki |
+| Requirements | engine; images `prom/prometheus:v3.2.1`, `grafana/grafana:11.5.2` (profile `minimal`), `grafana/loki:3.4.2` (profile `logging`); network `sgai_mon_net` (internal); volumes for Prometheus, Grafana and Loki |
 | Resources | limits 512 + 384 MiB (minimal) = 896 MiB, +512 MiB for Loki; available 768 MiB |
 | Ports | none published, so the Grafana UI is unreachable until a loopback port is approved |
-| Dependencies | exporters (node, cAdvisor, Postgres) do not exist; DB network not shared; rule files not mounted (H3) |
-| Security risks | Grafana default credentials, no healthchecks, no `cap_drop` (S2); retention not enforced |
+| Dependencies | exporters (node, cAdvisor, Postgres) do not exist (PLANNED targets, not scraped); DB network not shared; ~~rule files not mounted~~ mounted (H3) |
+| Security risks | ~~default credentials~~ password required from env; ~~no healthchecks / `cap_drop`~~ added for Prometheus and Grafana / all three (S2, static); Loki retention not enforced; Grafana password visible via `docker inspect` |
 | Rollback | not recorded in the service registry (only web/db/ml demo are); would be `stop`, volumes kept |
-| Missing validation | `promtool check config/rules`, Grafana dashboard import (6 JSON dashboards never loaded), alert routing |
-| Preconditions | RAM headroom (stop other workloads first); complete H3; registry entry with rollback; approvals for images/network/volumes/port |
+| Missing validation | `promtool check config/rules`, `loki -verify-config`, Grafana provisioning load (6 placeholder dashboards never loaded), healthchecks, alert routing (no Alertmanager) |
+| Preconditions | RAM headroom (stop other workloads first); ~~complete H3~~ (done statically); decide UI access path; registry entry with rollback; approvals for images/network/volumes/port |
 
 ### SGAI-BKP01 - backup and restore: `BLOCKED_DEPENDENCY`
 

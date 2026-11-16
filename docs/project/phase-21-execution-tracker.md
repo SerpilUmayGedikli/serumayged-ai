@@ -12,6 +12,8 @@ Phase 21 is **IN_PROGRESS**; independent local evidence is complete, while deplo
 - 21.8–21.9 file-level platform/security validation and portal evidence update completed.
 - Frontend: operations portal (`web/nginx/html`) completed and audited - 11-server catalogue, monitoring/AI-ML/phase sections, search and filters (committed as `278d1e3`); accessibility, contrast, responsive (375-1920 px), Firefox layout and CSP-compatibility audit done 2026-11-09. Evidence: `docs/operations/phase-21-frontend-implementation.md`, `docs/testing/phase-21-frontend-validation.md`. (This is not the 21.3 database deployment step, which stays `AWAITING_APPROVAL`.)
 
+- 21.7 (user-numbered) PostgreSQL and monitoring configuration remediation (audit H2/H3): Compose, Prometheus, Grafana provisioning and tests changed; statically validated only. See `docs/operations/phase-21.7-db-monitoring-configuration.md`.
+
 ## Service health
 
 | Service | State |
