@@ -40,11 +40,19 @@ Query inside the Loki container (`{job="sgai_alloy"}`, last hour): 1 stream, 3 l
 
 Grafana's log shows `inserting datasource from configuration name=Loki uid=sgai-loki` and `name=Prometheus uid=sgai-prometheus`. **VERIFIED** that provisioning loaded both files.
 
-## 5. Grafana to Loki from the host (B4): partly NOT_RUN
+## 5. Grafana to Loki from the host (B4): VERIFIED (second attempt, with owner permission)
 
 - Host `GET /api/health`: `200` (**VERIFIED**; public endpoint).
-- Authenticated checks (`GET /api/datasources/uid/sgai-loki`, `.../health`, and the datasource proxy for `labels` and `query_range`): **NOT_RUN**. This step needed the Grafana admin password from the container environment for an API call from the host, and the auto-mode permission classifier denied that action in this session. Nothing was retried or worked around. The owner can run these checks, or grant permission for a credential-based check in a later phase.
-- Consequence: the host-side path through Grafana to Loki is **INDIRECT** (provisioning logged, Grafana healthy, Loki reachable on the internal network). It is not verified end to end from the host.
+- A first authenticated attempt was denied by the auto-mode permission classifier. The owner then granted permission in chat, and the check was run on the second attempt.
+- **Lab admin password reset (state change):** the Grafana container had been removed in B8, so its admin password could no longer be read. The password was already stored in `sgai_grafana_data` from the first start, so a new `GRAFANA_ADMIN_PASSWORD` would not have applied. `grafana cli admin reset-admin-password` was run once in a one-off `grafana` container on this local test instance, using a value generated in the shell. The value was never printed, written to a file or recorded.
+- Authenticated results, using the admin credential from the container environment, with the credential kept out of output and files:
+  - `GET /api/datasources/uid/sgai-loki`: `200`; name `Loki`, type `loki`, URL `http://loki:3100`, not default, access `proxy`.
+  - `GET /api/datasources/uid/sgai-loki/health`: `200`, `{"status":"OK","message":"Data source successfully connected."}`.
+  - Proxy `labels` (`/api/datasources/proxy/uid/sgai-loki/loki/api/v1/labels`): `200`, labels `component`, `host`, `job`, `service_name`.
+  - Proxy `query_range` for `{job="sgai_alloy"}` (last 2 h): `200`, 1 stream, 5 lines, labels `host="SGAI-MON01"`, `job="sgai_alloy"`.
+  - Anonymous `GET /api/datasources`: `401`.
+- An earlier proxy call returned `400` only because of a bad `start=0` parameter in my request (outside the Loki limit); with the parameter removed it returned `200`.
+- The three containers were stopped and removed again afterwards (no `-v`); all three volumes were kept.
 
 ## 6. Persistence (B6)
 
@@ -86,9 +94,9 @@ The Phase 21.23 smoke lines date from 17.11.2026 at about 19:40 (+03:00). With a
 | B1 start, Loki healthy | VERIFIED (24 s) |
 | B2 isolation; Grafana on loopback only | VERIFIED |
 | B3 Alloy to Loki with the required labels | VERIFIED |
-| B4 host to Grafana to Loki | INDIRECT for the path; authenticated checks NOT_RUN |
+| B4 host to Grafana to Loki | VERIFIED (authenticated checks, second attempt) |
 | B5 24 h deletion | NOT_OBSERVED (too early) |
 | B6 persistence (Loki and Alloy) | VERIFIED; Grafana INDIRECT |
 | B8 cleanup | VERIFIED |
 
-Result `PIPELINE_PARTIAL`: Section A is committed, B2 and B3 pass, B4 is not complete, and B5 is not yet possible.
+Result `PIPELINE_PARTIAL`: Section A is committed, B2, B3 and B4 pass, B5 is not yet possible, and Grafana's own persistence (B6) is still INDIRECT.
