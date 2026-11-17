@@ -45,7 +45,7 @@ This is the single status table; details and evidence: `docs/project/deployment-
 
 | Server | Configuration | Deployment gate | Runtime evidence | DEPLOYED |
 |---|---|---|---|---|
-| SGAI-LNX01 | LAB_VALIDATED tools (WSL2 identity, not a server) | NOT_APPLICABLE | read-only WSL observation only | no |
+| SGAI-LNX01 | LAB_VALIDATED tools (WSL2 identity, not a server); Phase 21.21 admin toolkit `TESTED_WITH_FIXTURES` (`linux/SGAI-LNX01/docs/linux-admin-toolkit.md`) | NOT_APPLICABLE | read-only WSL observation only (Phase 01); the 21.21 toolkit was not run on WSL or a server | no |
 | SGAI-WEB01 | STATICALLY_VALIDATED (Nginx + portal; rollback record and health_check statically tested, Phase 21.20) | READY_FOR_REVIEW (the Phase 21.13/21.15 gate stayed `BLOCKED_DEPENDENCY`: Docker engine not running) | NOT_RUN | no |
 | SGAI-DB01 | STATICALLY_VALIDATED (PostgreSQL Compose, non-root) | BLOCKED_RESOURCE_LIMIT | NOT_RUN | no |
 | SGAI-MON01 | STATICALLY_VALIDATED (Prometheus + Grafana); Loki DESIGNED | BLOCKED_RESOURCE_LIMIT | NOT_RUN | no |
