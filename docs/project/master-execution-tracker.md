@@ -60,6 +60,7 @@ Phase 21.5 remediation (2026-11-09): changed `.gitignore` (allow-list instead of
 | Static sweeps: `py_compile`, `bash -n`, PowerShell AST, YAML, JSON, `docker compose config` | PASS | offline only |
 | Secret scan including ignored files | PASS | no hits |
 | Runtime deployment / scan / remediation / Nginx / backup / Kubernetes | NOT_RUN | prohibited without approval |
+| Loki 24h retention deletion check + Alloy fmt ("21.25") | BLOCKED: Loki not running in this session, so steps 2-4 and Alloy fmt are NOT_RUN; no deletion result claimed | docs/testing/phase-21.25-loki-retention-deletion.md; Bölüm 1 values not available in this session; 22/22 tests PASS, 6/6 validators VALID |
 
 ## Known issues and technical debt
 
