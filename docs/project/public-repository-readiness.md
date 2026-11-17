@@ -10,12 +10,12 @@ Inputs: `docs/testing/phase-21.8-consistency-privacy-audit.md` (findings P1-P8),
 | Content | about 500 tracked files (design documents, offline tests, configuration, a static portal, a small synthetic ML demo); nothing deployed; documented as a junior portfolio project; no binary, model, dataset or large file is tracked (largest file about 33 KB) |
 | Secrets, absolute paths, e-mail addresses, phone numbers, tokens | none found in the tracked files (pattern scan repeated in Phase 21.10) |
 | Local identity strings in the tree | computer name in one evidence file (`operations/phase-21/environment-inventory/resource-snapshot.json`); WSL user name in `docs/testing/phase-01-validation.md`; both are also *named* in the Phase 21.8 audit record (`docs/testing/phase-21.8-consistency-privacy-audit.md`), so a later redaction must cover that file too |
-| Commit metadata | 11 commits, one author/committer identity (real name plus a GitHub noreply address); all 11 carry a `Co-Authored-By` trailer: 10 "Claude Sonnet 5.5", 1 "Claude Opus 5.5"; no commit message contains the computer or user name |
+| Commit metadata | as of Phase 21.13 (HEAD `49d422f`): 14 commits, one author/committer identity (real name plus a GitHub noreply address); all 14 carry a `Co-Authored-By` trailer with **three different model names**: 10 "Claude Sonnet 5.5", 3 "Claude Fable 5.2" (the three Phase 21.12 commits), 1 "Claude Opus 5.5" (the first commit); no commit message contains the computer or user name. Counts change with every commit: read them from `git log`, not from this table |
 | `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` | none |
 | Remote / CI | no remote, no GitHub account or repository is referenced; the two workflows have never run |
 | Branch name | local branch is `master`; no document in the repository states a preference (the default for new GitHub repositories is `main`) |
-| Working tree | clean at the start of Phase 21.10; Phase 21.8 and 21.9 work is committed |
-| Real-clone test | a real `git clone` of the last commit of Phase 21.9 passed 17 test files and 6 validators (offline, static) |
+| Working tree | clean at the start of Phase 21.13; Phase 21.8 to 21.12 work is committed |
+| Real-clone test | a real `git clone --no-hardlinks` of `49d422f` (Phase 21.12) passed 18 test files and 6 validators (offline, static) |
 
 ## 2. Licence
 
@@ -36,8 +36,8 @@ A public repository without a licence is not "free to use": by default all right
 |---|---|---|---|
 | Computer name | `operations/phase-21/environment-inventory/resource-snapshot.json`; written by `resource-monitor.py` | low; identifies a machine, not secret | see section 6 |
 | WSL/Linux user name | `docs/testing/phase-01-validation.md` | low; no path, same as the Windows account name in practice | generalise in a later edit, or accept |
-| Author and committer name | all 11 commits | the real name becomes public with the first push | keep (portfolio use), or use a pseudonym for **future** commits via `git config` |
-| GitHub noreply address | all 11 commits | GitHub's privacy-preserving address; it embeds the numeric account id and login, which are already public on the account | acceptable; no real e-mail is exposed |
+| Author and committer name | all commits (14 as of Phase 21.13) | the real name becomes public with the first push | keep (portfolio use), or use a pseudonym for **future** commits via `git config` |
+| GitHub noreply address | all commits (14 as of Phase 21.13) | GitHub's privacy-preserving address; it embeds the numeric account id and login, which are already public on the account | acceptable; no real e-mail is exposed |
 | Names of other local projects (Supabase, fitlog) | 20 documents | names only, no data | generalise to "existing non-SERUMAYGED resources" before publishing, or accept |
 | `.claude/launch.json` | tracked | tooling metadata, harmless | keep or drop deliberately |
 
@@ -54,7 +54,7 @@ A public repository without a licence is not "free to use": by default all right
 
 ## 4. `Co-Authored-By` trailers
 
-**Current state.** All 11 commits carry `Co-Authored-By` lines naming a Claude model with `noreply@anthropic.com` (10 "Sonnet 5.5", 1 "Opus 5.5"); every new commit adds another one. They are commit-message text; they do not affect code, tests or tooling.
+**Current state (Phase 21.13).** All 14 commits carry `Co-Authored-By` lines naming a Claude model with `noreply@anthropic.com`: 10 "Sonnet 5.5", 3 "Fable 5.2", 1 "Opus 5.5". The name follows the assistant model/attribution setting that was active when each commit was made, so the history now shows three names; the three Phase 21.12 commits carry "Fable 5.2" although the earlier commit plans in this project quoted "Sonnet 5.5". This inconsistency is recorded, **not corrected**: changing it would require rewriting history, and REL-03 is still `NEEDS_USER_APPROVAL`. Every new commit adds another trailer. They are commit-message text; they do not affect code, tests or tooling.
 **Public visibility.** Hosting platforms may list co-authors on the commit and associate the address with an account if one exists *(platform behaviour, not verified here)*. The model names differ between commits (an inconsistency, not an error).
 **Portfolio effect.** Honest disclosure of AI assistance is generally seen as a strength when the owner can explain and defend the design; hiding it can backfire if asked, and a README that claims sole authorship next to visible trailers would look inconsistent. Technically, removing the trailers is only possible through a history rewrite or a clean new history (section 3).
 

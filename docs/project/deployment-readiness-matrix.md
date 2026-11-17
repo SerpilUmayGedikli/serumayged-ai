@@ -15,6 +15,7 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 | Host edition | Windows 11 Home (Hyper-V host role not offered on Home; not tested here) |
 | Ports | 8088, 8080, 5432, 9090, 3000, 3100, 5000, 8000 not listening |
 | Missing tools | nginx, psql, restic, borg, ansible, k3s, helm, kind, mlflow, VirtualBox/VMware |
+| Re-measurement 2026-11-16 19:50 (+03:00, Phase 21.13) | RAM available **2,640 MiB**, disk free 138,013 MiB, engine still **not running**, WSL distros `Stopped`, no listener on 8088/8080/5432/9090/3000/3100. The values above are the 2026-11-09 assessment; per-service statuses below were **not** re-evaluated, except the SGAI-WEB01 gate (`BLOCKED_DEPENDENCY`, see `docs/testing/phase-21.13-post-commit-resource-deployment-gate.md`) |
 
 ## Summary
 

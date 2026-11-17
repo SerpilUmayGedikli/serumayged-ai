@@ -57,7 +57,9 @@ This is the single status table; details and evidence: `docs/project/deployment-
 | SGAI-CLD01 | PLANNED (optional) | NOT_APPLICABLE | NOT_RUN | no |
 | SGAI-K8S01 | PLANNED | BLOCKED_RESOURCE_LIMIT | NOT_RUN | no |
 
-Host facts used for the gates (measured read-only on 2026-11-09, not re-measured since): Windows 11 Home, 16 GiB RAM with 768 MiB available at the time, Docker Desktop engine not running, WSL distributions stopped.
+Re-measurement 2026-11-16 19:50 (+03:00, Phase 21.13, read-only): 2,640 MiB RAM available of 16,074 MiB, 138,013 MiB disk free, Docker Desktop engine **not running**, all WSL distributions stopped, ports 8088/8080/5432/9090/3000/3100 not listening (`operations/phase-21/environment-inventory/phase-21.13-resource-snapshot.json`). SGAI-WEB01 deployment gate result: `BLOCKED_DEPENDENCY` (engine not running; `docs/testing/phase-21.13-post-commit-resource-deployment-gate.md`). The `BLOCKED_RESOURCE_LIMIT` labels in the table above were assigned with the 2026-11-09 measurement and have not been re-evaluated service by service; RAM varies with open applications and Docker's own overhead is unmeasured.
+
+Earlier host facts used for the gates (measured read-only on 2026-11-09): Windows 11 Home, 16 GiB RAM with 768 MiB available at the time, Docker Desktop engine not running, WSL distributions stopped.
 
 ## Logical server inventory
 

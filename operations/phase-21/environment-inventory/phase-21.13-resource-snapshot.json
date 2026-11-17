@@ -1,0 +1,53 @@
+{
+  "snapshot": {
+    "cpu_count": 20,
+    "disk_free_mib": 138013,
+    "disk_total_mib": 975168,
+    "hostname": "REDACTED (REL-04 pending; the monitor script output was masked for this record)",
+    "memory_available_mib": 2640,
+    "memory_total_mib": 16074,
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "docker_client_version": "28.3.2",
+  "scope": "read-only",
+  "captured_at": "2026-11-16T19:50:30+03:00",
+  "phase": "21.13",
+  "source": "operations/phase-21/resource-monitor.py (same fields as resource-snapshot.json) plus read-only PowerShell/CLI queries listed under observations",
+  "observations": {
+    "measurement_window": "2026-11-16 19:50:13 to 19:50:41 +03:00",
+    "os": "Windows 11 Home Single Language, version 10.0.26300 (26H2), EditionID CoreSingleLanguage",
+    "cpu": "Intel Core i7-12700H, 14 cores, 20 logical processors, about 13% load at sample time",
+    "memory_free_physical_mib_cim": [2675, 2611],
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB VRAM, 3962 MiB free (nvidia-smi); Intel Iris Xe (integrated)",
+    "disk": "one NVMe SSD, C: 952.3 GiB total, 134.8 GiB free, health reported Healthy",
+    "virtualization": {
+      "hypervisor_present": true,
+      "note": "a hypervisor is running under Windows (expected with WSL2); this does not mean the Hyper-V host role is available on Home",
+      "firmware_flags_via_wmi": "reported False while a hypervisor is present; not a reliable indicator in that state",
+      "optional_features_query": "BLOCKED (needs elevation; not attempted with elevation)"
+    },
+    "wsl": {
+      "wsl_version": "2.4.13.0",
+      "kernel": "5.15.167.4-1",
+      "default_version": 2,
+      "distributions": {"Ubuntu": "Stopped", "Ubuntu-24.04": "Stopped", "docker-desktop": "Stopped"},
+      "wslconfig_present": false,
+      "vm_process_running": false,
+      "distributions_started_by_this_check": false
+    },
+    "docker": {
+      "client": "28.3.2",
+      "compose": "v2.39.1-desktop.1",
+      "context": "desktop-linux",
+      "engine_reachable": false,
+      "engine_note": "named pipe dockerDesktopLinuxEngine absent; Docker Desktop was not started by this check; docker info and docker ps were not run",
+      "server_inventory": "NOT_RUN"
+    },
+    "ports_listening": {
+      "8088": false, "8080": false, "5432": false, "9090": false, "3000": false, "3100": false,
+      "54321": false, "54322": false, "54323": false, "54324": false, "54327": false
+    },
+    "port_8088_reserved_by_windows_exclusion_range": false,
+    "limits": "values vary with open applications; Docker Desktop engine/VM overhead was not measured because the engine is not running"
+  }
+}
