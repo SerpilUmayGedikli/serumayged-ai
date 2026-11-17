@@ -27,7 +27,7 @@
 | ADR-P21-009 | Nginx DNS names | Keep the separate concepts; plan one CNAME `web` -> `sgai-web01`; no DNS for `health`, `app`, `api` | **APPROVED 2026-11-16** (applied 2026-11-16) |
 | ADR-P21-010 | Backup flow direction (FW-004) | No recommendation is final: the documents conflict (pull in FW-004, push in the database diagram); push with write-only credentials is the likely fit for Restic | NEEDS_USER_APPROVAL |
 | ADR-P21-011 | Restic adoption prerequisites | Adopt only after disk/repository target, key management and a restore test are defined; nothing is installed | NEEDS_USER_APPROVAL |
-| ADR-P21-012 | SGAI-MON01 logging pipeline (Alloy agent, Loki access through Grafana only) | Log agent Grafana Alloy `v1.22.0` self-logs only; Loki internal; Grafana the only host port (`127.0.0.1:3000`); no Docker socket; Promtail not used | NEEDS_USER_APPROVAL |
+| ADR-P21-012 | SGAI-MON01 logging pipeline (Alloy agent, Loki access through Grafana only) | Log agent Grafana Alloy `v1.22.0` self-logs only; Loki internal; Grafana the only host port (`127.0.0.1:3000`); no Docker socket; Promtail not used | **APPROVED 2026-11-18** |
 
 ## 2. ADR-P21-001 - SGAI-BKP01 IP address
 
@@ -250,7 +250,7 @@ The direction is therefore **not decided by the evidence**: two documents say pu
 
 ## 15. ADR-P21-012 - SGAI-MON01 logging pipeline: Alloy, Loki access and Grafana edge
 
-**Status: NEEDS_USER_APPROVAL.** Drafted in Phase 21.24. It is a proposal; the owner has not approved it, and nothing here is implemented beyond the static configuration listed in section 5.
+**Status: APPROVED by the owner on 2026-11-18** (approval given in chat, recorded in Phase 21.26). Drafted in Phase 21.24 as NEEDS_USER_APPROVAL. Approval records the decision only; the runtime checks in `docs/testing/phase-21.24-logging-pipeline-runtime.md` remain as they were recorded, and nothing has been deployed.
 
 **Date:** 2026-11-18 · **Scope:** SGAI-MON01 (`docker/compose/monitoring/docker-compose.yml`, profile `logging`).
 
