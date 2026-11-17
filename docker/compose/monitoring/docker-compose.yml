@@ -28,8 +28,18 @@ services:
       start_period: 20s
   grafana:
     image: grafana/grafana:11.5.2
-    profiles: [minimal]
-    networks: [sgai_mon_net]
+    # Phase 21.24: profile `logging` added so Grafana can show Loki; it is the only service with a host port.
+    profiles: [minimal, logging]
+    # Two networks: sgai_mon_net (internal, reaches Prometheus and Loki) and sgai_mon_edge (not internal, host side).
+    networks: [sgai_mon_net, sgai_mon_edge]
+    # Host access only through the loopback address. Never an all-interfaces bind or any other interface.
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      loki:
+        condition: service_healthy
+        # Optional: with profile `minimal` alone Loki is not started, so the dependency must not fail the start.
+        required: false
     environment:
       # No default credentials: the password has no fallback and must come from a local untracked .env
       # (or an approved secret store). It is applied only when the Grafana database is first created.
@@ -59,14 +69,42 @@ services:
     networks: [sgai_mon_net]
     # The image reads /etc/loki/local-config.yaml by default; without this flag the mounted file below was ignored.
     command: ["-config.file=/etc/loki/config.yml"]
+    # Phase 21.24: readiness probe with the image's BusyBox wget. Runtime start took about 3 minutes in Phase 21.23,
+    # hence start_period 240s. No host port is published; the probe runs inside the container.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3100/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 240s
     volumes:
       - ../../../monitoring/config/loki.yml:/etc/loki/config.yml:ro
       - sgai_loki_data:/loki
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
     deploy: { resources: { limits: { cpus: "0.25", memory: 512M } } }
-networks: { sgai_mon_net: { name: sgai_mon_net, internal: true } }
+  alloy:
+    # Pinned stable release (GitHub latest stable v1.22.0, Docker Hub tag verified). Never `latest`.
+    image: grafana/alloy:v1.22.0
+    profiles: [logging]
+    networks: [sgai_mon_net]
+    # Non-root uid of the image's `alloy` user (ARG UID=473 in the v1.22.0 Dockerfile). No docker.sock, no host log mounts.
+    user: "473:473"
+    command: ["run", "/etc/alloy/config.alloy", "--storage.path=/var/lib/alloy/data"]
+    depends_on:
+      loki:
+        condition: service_healthy
+    volumes:
+      - ../../../monitoring/config/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - sgai_alloy_data:/var/lib/alloy
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    deploy: { resources: { limits: { cpus: "0.25", memory: 256M } } }
+networks:
+  sgai_mon_net: { name: sgai_mon_net, internal: true }
+  sgai_mon_edge: { name: sgai_mon_edge }
 volumes:
   sgai_prometheus_data: { name: sgai_prometheus_data }
   sgai_grafana_data: { name: sgai_grafana_data }
   sgai_loki_data: { name: sgai_loki_data }
+  sgai_alloy_data: { name: sgai_alloy_data }

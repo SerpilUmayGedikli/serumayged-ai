@@ -37,5 +37,6 @@ Last reviewed: Phase 21.10. This directory holds every architecture decision rec
 | ADR-P21-009 | Nginx names versus DNS | APPROVED 2026-11-16 | register |
 | ADR-P21-010 | Direction of the backup flow (FW-004) | NEEDS_USER_APPROVAL | register |
 | ADR-P21-011 | Restic adoption prerequisites | NEEDS_USER_APPROVAL | register |
+| ADR-P21-012 | SGAI-MON01 logging pipeline (Alloy, Loki access, Grafana edge) | NEEDS_USER_APPROVAL | register, section 15 |
 
 Release and publication decisions (licence, history, trailers, personal data, branch name, supporting documents) are not architecture decisions; they are tracked as `REL-01` ... `REL-07` in `docs/project/public-repository-readiness.md`.

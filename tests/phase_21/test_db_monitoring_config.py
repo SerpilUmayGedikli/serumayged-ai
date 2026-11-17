@@ -87,12 +87,19 @@ assert pg["deploy"]["resources"]["limits"] == {"cpus": "0.75", "memory": "1G"}
 # H3 - Monitoring
 # ---------------------------------------------------------------------------------------------------------
 services = mon["services"]
-assert set(services) == {"prometheus", "grafana", "loki"}
+# Phase 21.24: alloy added; grafana is the only service with a host port (127.0.0.1:3000) and the only one on sgai_mon_edge.
+assert set(services) == {"prometheus", "grafana", "loki", "alloy"}
 mon_net = mon["networks"]["sgai_mon_net"]
 assert mon_net["internal"] is True
+assert mon["networks"]["sgai_mon_edge"].get("internal") is not True
 for name, svc in services.items():
-    assert svc["networks"] == ["sgai_mon_net"], name
-    assert ":latest" not in svc["image"] and "ports" not in svc, f"{name}: pinned image, no host publishing"
+    expected_nets = ["sgai_mon_net", "sgai_mon_edge"] if name == "grafana" else ["sgai_mon_net"]
+    assert svc["networks"] == expected_nets, name
+    assert ":latest" not in svc["image"], name
+    if name == "grafana":
+        assert svc.get("ports") == ["127.0.0.1:3000:3000"], "grafana may publish only on loopback"
+    else:
+        assert "ports" not in svc, f"{name}: no host publishing"
     assert svc.get("cap_drop") == ["ALL"] and "cap_add" not in svc and "no-new-privileges:true" in svc.get("security_opt", []), name
     assert svc["deploy"]["resources"]["limits"]["memory"], name
     for vol in svc.get("volumes", []):
@@ -153,9 +160,14 @@ mon_text = (ROOT / MON_FILE).read_text(encoding="utf-8") + (ROOT / "monitoring/p
 assert not re.search(r"(?i)(admin_password|password)\s*[:=]\s*['\"]?(admin|grafana|password|changeme|secret)\b", mon_text), "default or literal credentials found"
 gmounts = {host_path(MON_FILE, v)[1]: host_path(MON_FILE, v)[0] for v in graf["volumes"] if v.startswith(".")}
 assert set(gmounts) == {"/etc/grafana/provisioning/datasources", "/etc/grafana/provisioning/dashboards", "/var/lib/grafana/dashboards"}
-ds = yaml.safe_load(next(gmounts["/etc/grafana/provisioning/datasources"].glob("*.yml")).read_text(encoding="utf-8"))
-assert ds["apiVersion"] == 1 and [d["name"] for d in ds["datasources"]] == ["Prometheus"]
-assert ds["datasources"][0]["url"] == "http://prometheus:9090" and "prometheus" in services and "basicAuthPassword" not in ds["datasources"][0] and "secureJsonData" not in ds["datasources"][0]
+# Phase 21.24: the datasources directory now holds prometheus.yml and loki.yml (Loki details are checked in test_logging_pipeline_config.py).
+ds_docs = [yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted(gmounts["/etc/grafana/provisioning/datasources"].glob("*.yml"))]
+assert all(doc["apiVersion"] == 1 for doc in ds_docs)
+ds_list = [d for doc in ds_docs for d in doc["datasources"]]
+assert sorted(d["name"] for d in ds_list) == ["Loki", "Prometheus"]
+prom = next(d for d in ds_list if d["name"] == "Prometheus")
+assert prom["url"] == "http://prometheus:9090" and "prometheus" in services
+assert all("basicAuthPassword" not in d and "secureJsonData" not in d for d in ds_list)
 prov = yaml.safe_load(next(gmounts["/etc/grafana/provisioning/dashboards"].glob("*.yml")).read_text(encoding="utf-8"))
 assert prov["providers"][0]["options"]["path"] == "/var/lib/grafana/dashboards", "dashboard provider path must equal the dashboards mount"
 dashboards = sorted(gmounts["/var/lib/grafana/dashboards"].glob("*.json"))
@@ -170,6 +182,7 @@ loki = services["loki"]
 assert loki["command"] == ["-config.file=/etc/loki/config.yml"]
 assert any(host_path(MON_FILE, v)[1] == "/etc/loki/config.yml" for v in loki["volumes"] if v.startswith("."))
 assert services["loki"]["profiles"] == ["logging"]
+assert services["alloy"]["profiles"] == ["logging"]
 
 # ---------------------------------------------------------------------------------------------------------
 # Secrets and ignore rules for both stacks

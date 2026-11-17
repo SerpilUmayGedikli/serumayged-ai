@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 registry = json.loads((ROOT / "operations/phase-21/service-registry.json").read_text(encoding="utf-8"))
-assert {service["id"] for service in registry["services"]} == {"sgai-web-nginx", "sgai-db-postgres", "sgai-ml-demo"}
+assert {service["id"] for service in registry["services"]} == {"sgai-web-nginx", "sgai-db-postgres", "sgai-monitoring-logging", "sgai-ml-demo"}  # Phase 21.24 adds the MON01 logging entry
 assert all("fitlog" not in json.dumps(service).lower() for service in registry["services"])
 
 status = json.loads((ROOT / "web/nginx/html/data/phase-21-status.json").read_text(encoding="utf-8"))

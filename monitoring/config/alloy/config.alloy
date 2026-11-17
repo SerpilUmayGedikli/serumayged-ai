@@ -1,0 +1,20 @@
+// Phase 21.24 - Grafana Alloy configuration for SGAI-MON01 (image grafana/alloy:v1.22.0). Static design; not started by this file.
+// Scope: Alloy sends its OWN logs to Loki. Deliberately absent: discovery.docker, loki.source.docker and any Docker
+// socket mount (no container-log discovery), and any host log directory mount or file source.
+// A future file source for SGAI-WEB01 Nginx logs (local.file_match + loki.source.file) is documented in
+// docs/operations/phase-21.24-logging-pipeline.md and is NOT enabled here.
+logging {
+  level    = "info"
+  format   = "logfmt"
+  write_to = [loki.write.sgai_loki.receiver]
+}
+
+loki.write "sgai_loki" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+  external_labels = {
+    job  = "sgai_alloy",
+    host = "SGAI-MON01",
+  }
+}

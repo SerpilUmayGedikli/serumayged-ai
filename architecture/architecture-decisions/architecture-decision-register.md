@@ -27,6 +27,7 @@
 | ADR-P21-009 | Nginx DNS names | Keep the separate concepts; plan one CNAME `web` -> `sgai-web01`; no DNS for `health`, `app`, `api` | **APPROVED 2026-11-16** (applied 2026-11-16) |
 | ADR-P21-010 | Backup flow direction (FW-004) | No recommendation is final: the documents conflict (pull in FW-004, push in the database diagram); push with write-only credentials is the likely fit for Restic | NEEDS_USER_APPROVAL |
 | ADR-P21-011 | Restic adoption prerequisites | Adopt only after disk/repository target, key management and a restore test are defined; nothing is installed | NEEDS_USER_APPROVAL |
+| ADR-P21-012 | SGAI-MON01 logging pipeline (Alloy agent, Loki access through Grafana only) | Log agent Grafana Alloy `v1.22.0` self-logs only; Loki internal; Grafana the only host port (`127.0.0.1:3000`); no Docker socket; Promtail not used | NEEDS_USER_APPROVAL |
 
 ## 2. ADR-P21-001 - SGAI-BKP01 IP address
 
@@ -246,3 +247,52 @@ The direction is therefore **not decided by the evidence**: two documents say pu
 | Retention | map the retention table (7 daily/4 weekly/3 monthly for PostgreSQL metadata, others `NOT_DEFINED`) to Restic forget/prune rules after the restore test | `NOT_DEFINED` |
 
 **Recommendation:** approve Restic *adoption planning* only after the owner has chosen a repository medium and a key-custody method; keep "candidate" wording everywhere until the first successful, recorded restore test. **Owner approval required: yes** (adoption and each prerequisite).
+
+## 15. ADR-P21-012 - SGAI-MON01 logging pipeline: Alloy, Loki access and Grafana edge
+
+**Status: NEEDS_USER_APPROVAL.** Drafted in Phase 21.24. It is a proposal; the owner has not approved it, and nothing here is implemented beyond the static configuration listed in section 5.
+
+**Date:** 2026-11-18 · **Scope:** SGAI-MON01 (`docker/compose/monitoring/docker-compose.yml`, profile `logging`).
+
+### 15.1 Context
+
+- Phase 21.23 ran `grafana/loki:3.4.2` with the repository configuration. Loki started, the compactor ran and push/query worked, but the run was `RUNTIME_PARTIAL`: no host access path existed and nothing sent logs to Loki.
+- Loki stays on the internal network `sgai_mon_net`, which has `internal: true`.
+- The first architecture (Module 8) names "Promtail or compatible agents". Promtail reached end of life on 2 March 2026 (Grafana documentation, `https://grafana.com/docs/loki/latest/send-data/promtail/`); Grafana Alloy is the supported path.
+- Host access is needed for the owner to view logs, through Grafana only.
+
+### 15.2 Decision
+
+| Component | Networks | Host port | Notes |
+|---|---|---|---|
+| `loki` | `sgai_mon_net` (internal) | none | readiness healthcheck inside the container, `start_period` 240 s |
+| `alloy` | `sgai_mon_net` | none | pinned `grafana/alloy:v1.22.0`, uid 473, self-logs only |
+| `grafana` | `sgai_mon_net` + `sgai_mon_edge` (not internal) | `127.0.0.1:3000:3000` | the only host-facing service; anonymous access off |
+
+- **Log agent:** Grafana Alloy, sending its own logs to Loki (`logging { write_to }` → `loki.write`). Labels `job="sgai_alloy"` and `host="SGAI-MON01"`.
+- **Forbidden in Phase 21.24:** Docker socket mounts, `discovery.docker`, `loki.source.docker`, host log mounts, file sources. A future Nginx file source for SGAI-WEB01 is documented only (phase document section 4).
+- **Datasource:** Loki provisioned by file (`uid: sgai-loki`, `url: http://loki:3100`, not default; Prometheus remains the default).
+
+### 15.3 Options considered and rejected
+
+1. **Publish Loki on the host** (`127.0.0.1:3100`). Rejected: it exposes the log store and its unauthenticated push API to host processes. Access is through Grafana instead.
+2. **Remove `internal: true` from `sgai_mon_net`.** Rejected: it would give Prometheus, Alloy and Loki an outbound route; only Grafana needs one.
+3. **Promtail.** Rejected: end of life since 2 March 2026.
+4. **Docker socket with container log discovery.** Rejected: mounting the socket gives a container root-equivalent control of the Docker engine that is shared with the Supabase/fitlog projects. Discovery was not needed for the first pipeline.
+
+### 15.4 Consequences and risks
+
+- Grafana gains an outbound-capable network (`sgai_mon_edge`). Mitigation: no other service joins it; anonymous access is off; the admin password is required from the environment.
+- A host-facing Grafana port exists only when the `logging` or `minimal` profile is started deliberately.
+- Alloy is the only log agent in this design; Nginx and PostgreSQL logs are not collected yet (planned).
+- Loki startup takes about three minutes (Phase 21.23 observation); the healthcheck `start_period` is 240 s, and Alloy and Grafana wait for `service_healthy`. Grafana's wait is `required: false` so that profile `minimal` alone still starts.
+- The Alloy configuration is validated only by a bounded static parser in the test and by `alloy fmt`/`run` if a runtime phase is approved. Neither has run.
+
+### 15.5 Implementation status (static only)
+
+- `monitoring/config/alloy/config.alloy`, `monitoring/provisioning/datasources/loki.yml`, the compose changes, a `sgai-monitoring-logging` registry entry, `tests/phase_21/test_logging_pipeline_config.py`.
+- Loki configuration `monitoring/config/loki.yml` was not changed.
+
+### 15.6 Owner decision required
+
+Approve, amend or reject this ADR. Until then the logging services stay `DESIGNED`/`STATICALLY_VALIDATED`, and no deployment or runtime claim depends on it.
