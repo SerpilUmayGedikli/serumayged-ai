@@ -1,5 +1,28 @@
+# Loki for profile `logging` (image grafana/loki:3.4.2). Static design; nothing has been started.
+# Keys were checked against the v3.4.2 sources: pkg/compactor/compactor.go, pkg/loki/common/common.go,
+# pkg/loki/config_wrapper.go and the image's own cmd/loki/loki-docker-config.yaml. Not checked with `loki -verify-config`.
+# All paths below are under /loki, which is the named volume `sgai_loki_data` (docker/compose/monitoring/docker-compose.yml).
+# The image runs as uid 10001 and its Dockerfile chowns /loki to that user; the sub-directories are created by Loki itself.
 auth_enabled: false
 server: { http_listen_port: 3100 }
-common: { path_prefix: /loki, replication_factor: 1, ring: { kvstore: { store: inmemory } } }
+common:
+  path_prefix: /loki
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+  replication_factor: 1
+  ring: { kvstore: { store: inmemory } }
 schema_config: { configs: [{ from: "2025-01-01", store: tsdb, object_store: filesystem, schema: v13, index: { prefix: index_, period: 24h } }] }
+# Retention is applied only by the compactor. `retention_enabled` must be true, and Loki 3.x refuses to start
+# with retention enabled but no `delete_request_store` ("compactor.delete-request-store should be configured
+# when retention is enabled"). `filesystem` is the object store already used by schema_config above.
+# Retention needs the 24h index period. Data is deleted some time after 24h: plus up to one compaction
+# interval and the 2h delete delay.
+compactor:
+  working_directory: /loki/compactor
+  compaction_interval: 10m
+  retention_enabled: true
+  retention_delete_delay: 2h
+  delete_request_store: filesystem
 limits_config: { retention_period: 24h }

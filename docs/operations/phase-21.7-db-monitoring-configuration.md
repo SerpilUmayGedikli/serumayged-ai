@@ -94,7 +94,7 @@ Evidence (read from the upstream sources, because pulling the image is not allow
 |---|---|---|---|
 | PostgreSQL | 0.75 CPU, 1 GiB (registry recommends 1.5 GiB) | volume `sgai_db_data`, size not capped | |
 | Monitoring `minimal` | Prometheus 0.25 CPU / 512 MiB + Grafana 0.25 CPU / 384 MiB = 896 MiB | Prometheus capped at 512 MB retention size; Grafana volume small | |
-| Monitoring `logging` | + Loki 0.25 CPU / 512 MiB | retention intent 24 h, **not enforced** (see section 6) | |
+| Monitoring `logging` | + Loki 0.25 CPU / 512 MiB | retention intent 24 h, **not enforced** (see section 6); Phase 21.17: compactor retention configured, static only | |
 | Docker Desktop VM | not measured | | |
 
 Last measured available RAM: 768 MiB on 2026-11-09 (earlier 460 MiB). No new measurement was taken in this phase and it must not be assumed current; deployment stays `BLOCKED_RESOURCE_LIMIT` until a fresh check shows headroom. Per the resource policy, the database and monitoring profiles do not run together with AI workloads.
@@ -113,7 +113,7 @@ Last measured available RAM: 768 MiB on 2026-11-09 (earlier 460 MiB). No new mea
 - No container was started: whether PostgreSQL starts as uid 70 under `cap_drop: ALL` on a fresh named volume, whether the three healthchecks work (BusyBox `wget` in the Prometheus image, `curl` in Grafana, `pg_isready` in the Postgres image), whether Prometheus accepts the config and rule file, and whether Grafana loads the provisioning and shows the dashboards are all `NOT_RUN`.
 - Evidence limits: the PostgreSQL entrypoint/Dockerfile were read from `docker-library/postgres` `master` (Alpine 3.23 variant), not from the exact `16.6-alpine` image; the relevant lines (uid 70, 1777 data directory, root-only chown/gosu) have been stable for years but this is an assumption until run. Prometheus 3.2.1, Grafana 11.5.2 and Loki 3.4.2 Dockerfiles were read at their tags.
 - Static checks cannot replace `promtool check config/rules`, `loki -verify-config`, `pg_isready`, or a Grafana provisioning load; none of those tools was run.
-- Loki: `limits_config.retention_period: 24h` has no effect without compactor retention (`retention_enabled`, `delete_request_store`); no `common.storage` filesystem block is set; not changed because it cannot be verified here.
+- Loki: `limits_config.retention_period: 24h` has no effect without compactor retention (`retention_enabled`, `delete_request_store`); no `common.storage` filesystem block is set; not changed because it cannot be verified here. **Phase 21.17 update (static only):** `monitoring/config/loki.yml` now sets `common.storage.filesystem` (`/loki/chunks`, `/loki/rules`) and a `compactor` block (`working_directory: /loki/compactor`, `retention_enabled: true`, `delete_request_store: filesystem`); keys checked against the Loki v3.4.2 source. `loki -verify-config` and actual deletion are still `NOT_RUN`.
 - `DiskUsageCritical` is inert; there is no Alertmanager and no alert delivery; the six dashboards show nothing.
 - PostgreSQL tuning values, `read_only`, TLS, audit logging, backup and monitoring of the database are not implemented.
 - Images are pinned by tag, not by digest; no vulnerability scan.

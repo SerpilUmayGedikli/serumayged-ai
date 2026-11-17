@@ -43,7 +43,7 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 | Ports | `127.0.0.1:8088 -> 8080` only; currently free |
 | Dependencies | none at runtime (static content) |
 | Security risks | loopback only, read-only FS, `cap_drop ALL`, `no-new-privileges`: good. Open: real header delivery unverified (S1); no TLS (acceptable on loopback); bind mount serves the live working tree including uncommitted edits; unknown `Host` returns 444 **by design** (documented in `web/nginx/README.md`; H1 resolved by sending the right Host in the healthcheck) |
-| Rollback | recorded: `docker compose -f docker/compose/web/docker-compose.yml stop` (leaves container and network). Full removal would be `down` without `-v`, which is not recorded and needs approval |
+| Rollback | recorded: `docker compose -f docker/compose/web/docker-compose.yml stop nginx` (leaves container and network). ~~Full removal would be `down` without `-v`, which is not recorded~~ Phase 21.17: full procedure recorded in `docs/operations/phase-21-rollback-guide.md` (logs saved outside the repository, `stop nginx`, port checks, `down` without `-v` only with separate approval, image kept, removal and post-rollback checks, Git revert only after review); written only, never run |
 | Missing validation | `nginx -t`; real `Content-Security-Policy`/`X-Frame-Options` headers; **the new healthcheck against a real container (BusyBox `wget --header` in the pinned image is expected, not run)**; `/healthz`; 405 for non-GET; 444 for unknown Host; log output |
 | Preconditions | 1) ~~fix H1~~ **done (healthcheck sends `Host: health.ad.serumayged.test`; static only)**; 2) ~~fix C1~~ **done in the working tree/index; commit still pending, needed if deploying from a clone**; 3) fresh RAM/port/Docker inventory immediately before; 4) explicit approval for pull, network, container and port; 5) document how the portal is reached (Host header or name mapping - a hosts/DNS change is outside this repo's approvals) |
 
@@ -72,7 +72,7 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 | Resources | limits 512 + 384 MiB (minimal) = 896 MiB, +512 MiB for Loki; available 768 MiB |
 | Ports | none published, so the Grafana UI is unreachable until a loopback port is approved |
 | Dependencies | exporters (node, cAdvisor, Postgres) do not exist (PLANNED targets, not scraped); DB network not shared; ~~rule files not mounted~~ mounted (H3) |
-| Security risks | ~~default credentials~~ password required from env; ~~no healthchecks / `cap_drop`~~ added for Prometheus and Grafana / all three (S2, static); Loki retention not enforced; Grafana password visible via `docker inspect` |
+| Security risks | ~~default credentials~~ password required from env; ~~no healthchecks / `cap_drop`~~ added for Prometheus and Grafana / all three (S2, static); ~~Loki retention not enforced~~ Loki compactor retention (24h, `delete_request_store: filesystem`) configured in Phase 21.17, static only, `loki -verify-config` not run; Grafana password visible via `docker inspect` |
 | Rollback | not recorded in the service registry (only web/db/ml demo are); would be `stop`, volumes kept |
 | Missing validation | `promtool check config/rules`, `loki -verify-config`, Grafana provisioning load (6 placeholder dashboards never loaded), healthchecks, alert routing (no Alertmanager) |
 | Preconditions | RAM headroom (stop other workloads first); ~~complete H3~~ (done statically); decide UI access path; registry entry with rollback; approvals for images/network/volumes/port |
