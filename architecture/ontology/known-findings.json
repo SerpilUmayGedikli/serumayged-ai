@@ -1,12 +1,1 @@
-[
-  {
-    "focus": "sgai:service/database/postgres",
-    "shape": "ServiceShape",
-    "note": "service-registry.json'daki sgai-db-postgres kaydının start ve stop komutlarında 'postgres' servis adı geçmiyor, bu yüzden hostedOn yazılmadı."
-  },
-  {
-    "focus": "sgai:service/monitoring/prometheus",
-    "shape": "ServiceShape",
-    "note": "service-registry.json'da prometheus servisi için ayrı bir kayıt yok, bu yüzden hostedOn yazılmadı."
-  }
-]
+[]
