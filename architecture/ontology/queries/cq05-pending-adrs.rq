@@ -1,0 +1,10 @@
+# CQ5: Durumu APPROVED olmayan ADR'ler hangileri?
+PREFIX sgai: <https://ontology.serumayged.test/sgai#>
+SELECT ?adr ?status
+WHERE {
+  ?a a sgai:ArchitectureDecision ;
+     sgai:adrId ?adr ;
+     sgai:adrStatus ?status .
+  FILTER(STR(?status) != "APPROVED")
+}
+ORDER BY ?adr

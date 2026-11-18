@@ -25,8 +25,8 @@ STATUSES = {"PROPOSED", "NEEDS_USER_APPROVAL", "APPROVED", "REJECTED", "SUPERSED
 legacy = sorted(p.name for p in ADR_DIR.glob("ADR-0*.md"))
 assert legacy == ["ADR-006-zero-budget-deployment.md", "ADR-007-hybrid-ai-compute.md"], legacy
 ids = re.findall(r"^\| (ADR-P21-\d{3}) \|", register.split("## 2.")[0], re.M)
-# Phase 21.24 adds ADR-P21-012 (logging pipeline); ids must stay sequential without reuse.
-assert ids == [f"ADR-P21-{n:03d}" for n in range(1, 13)], f"ids must be sequential 001..012 without reuse: {ids}"
+# Phase 21.24 adds ADR-P21-012 (logging pipeline); Phase 21.27 adds ADR-P21-013 (ontology); ids must stay sequential without reuse.
+assert ids == [f"ADR-P21-{n:03d}" for n in range(1, 14)], f"ids must be sequential 001..013 without reuse: {ids}"
 for adr in ids:
     assert re.search(rf"^## \d+\. {adr} - ", register, re.M), f"{adr} has no section heading in the register"
 

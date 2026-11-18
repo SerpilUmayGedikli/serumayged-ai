@@ -1,0 +1,71 @@
+@prefix sgai: <https://ontology.serumayged.test/sgai#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Phase 21.27 - SHACL rules. Exactly six shapes. Literals are typed xsd:string so they match the extracted data.
+# A violation is recorded in known-findings.json only; data and rules are never changed to make a check pass.
+
+sgai:ServiceShape a sh:NodeShape ;
+    sh:targetClass sgai:Service ;
+    sh:property [
+        sh:path sgai:hostedOn ;
+        sh:class sgai:LogicalServer ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path sgai:serviceName ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] .
+
+sgai:LogicalServerShape a sh:NodeShape ;
+    sh:targetClass sgai:LogicalServer ;
+    sh:property [
+        sh:path sgai:serverId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^SGAI-[A-Z0-9]+$"
+    ] .
+
+sgai:ImageShape a sh:NodeShape ;
+    sh:targetClass sgai:ContainerImage ;
+    sh:property [
+        sh:path sgai:imageTag ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path sgai:imageTag ;
+        sh:not [ sh:hasValue "latest"^^xsd:string ]
+    ] .
+
+sgai:PortBindingShape a sh:NodeShape ;
+    sh:targetClass sgai:PortBinding ;
+    sh:property [
+        sh:path sgai:hostIp ;
+        sh:minCount 1 ;
+        sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path sgai:hostIp ;
+        sh:in ( "127.0.0.1"^^xsd:string )
+    ] .
+
+sgai:NetworkShape a sh:NodeShape ;
+    sh:targetClass sgai:Network ;
+    sh:property [
+        sh:path sgai:isInternal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] .
+
+sgai:AdrShape a sh:NodeShape ;
+    sh:targetClass sgai:ArchitectureDecision ;
+    sh:property [
+        sh:path sgai:adrStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "PROPOSED"^^xsd:string "NEEDS_USER_APPROVAL"^^xsd:string "APPROVED"^^xsd:string "REJECTED"^^xsd:string "SUPERSEDED"^^xsd:string )
+    ] .

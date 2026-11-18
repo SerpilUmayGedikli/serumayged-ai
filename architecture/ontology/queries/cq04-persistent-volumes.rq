@@ -1,0 +1,10 @@
+# CQ4: Hangi servis hangi adlandırılmış volume'u bağlıyor?
+PREFIX sgai: <https://ontology.serumayged.test/sgai#>
+SELECT ?service ?volume
+WHERE {
+  ?s a sgai:Service ;
+     sgai:serviceName ?service ;
+     sgai:mountsVolume ?v .
+  ?v sgai:volumeName ?volume .
+}
+ORDER BY ?service ?volume

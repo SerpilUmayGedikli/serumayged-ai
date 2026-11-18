@@ -1,0 +1,11 @@
+# CQ6: Hangi servis hangi imajı ve etiketi kullanıyor?
+PREFIX sgai: <https://ontology.serumayged.test/sgai#>
+SELECT ?service ?imageRef ?imageTag
+WHERE {
+  ?s a sgai:Service ;
+     sgai:serviceName ?service ;
+     sgai:usesImage ?i .
+  ?i sgai:imageRef ?imageRef ;
+     sgai:imageTag ?imageTag .
+}
+ORDER BY ?service ?imageRef

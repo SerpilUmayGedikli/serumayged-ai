@@ -1,0 +1,13 @@
+# CQ3: Hangi servisler internal bir ağa bağlı? Birden fazla ağa bağlı olanlar netCount ile görünür.
+PREFIX sgai: <https://ontology.serumayged.test/sgai#>
+SELECT ?service ?network ?internal (COUNT(DISTINCT ?other) AS ?netCount)
+WHERE {
+  ?s a sgai:Service ;
+     sgai:serviceName ?service ;
+     sgai:attachedTo ?n .
+  ?n sgai:networkName ?network ;
+     sgai:isInternal ?internal .
+  ?s sgai:attachedTo ?other .
+}
+GROUP BY ?service ?network ?internal
+ORDER BY ?service ?network

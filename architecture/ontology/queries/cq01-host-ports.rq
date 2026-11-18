@@ -1,0 +1,12 @@
+# CQ1: Hangi servisler host'a port açıyor? Hangi IP ve portta?
+PREFIX sgai: <https://ontology.serumayged.test/sgai#>
+SELECT ?service ?hostIp ?hostPort ?containerPort
+WHERE {
+  ?s a sgai:Service ;
+     sgai:serviceName ?service ;
+     sgai:hasPortBinding ?p .
+  ?p sgai:hostIp ?hostIp ;
+     sgai:hostPort ?hostPort ;
+     sgai:containerPort ?containerPort .
+}
+ORDER BY ?service ?hostIp ?hostPort

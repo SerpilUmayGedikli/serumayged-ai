@@ -28,6 +28,7 @@
 | ADR-P21-010 | Backup flow direction (FW-004) | No recommendation is final: the documents conflict (pull in FW-004, push in the database diagram); push with write-only credentials is the likely fit for Restic | NEEDS_USER_APPROVAL |
 | ADR-P21-011 | Restic adoption prerequisites | Adopt only after disk/repository target, key management and a restore test are defined; nothing is installed | NEEDS_USER_APPROVAL |
 | ADR-P21-012 | SGAI-MON01 logging pipeline (Alloy agent, Loki access through Grafana only) | Log agent Grafana Alloy `v1.22.0` self-logs only; Loki internal; Grafana the only host port (`127.0.0.1:3000`); no Docker socket; Promtail not used | **APPROVED 2026-11-18** |
+| ADR-P21-013 | Agent-assisted infrastructure ontology (RDF/SHACL, deterministic agents) | Schema, SHACL rules and competency queries in `architecture/ontology/`; extraction is deterministic stdlib code with no LLM; the two SHACL findings are recorded as a baseline; no runtime or deployment effect | NEEDS_USER_APPROVAL |
 
 ## 2. ADR-P21-001 - SGAI-BKP01 IP address
 
@@ -296,3 +297,42 @@ The direction is therefore **not decided by the evidence**: two documents say pu
 ### 15.6 Owner decision required
 
 Approve, amend or reject this ADR. Until then the logging services stay `DESIGNED`/`STATICALLY_VALIDATED`, and no deployment or runtime claim depends on it.
+
+## 16. ADR-P21-013 - Agent-assisted infrastructure ontology (RDF/SHACL, deterministic agents)
+
+**Status: NEEDS_USER_APPROVAL.** Drafted in Phase 21.27. No owner approval exists; the schema is not in force until the owner approves this record.
+
+**Date:** 2026-11-18 · **Scope:** `architecture/ontology/` (schema, six SHACL shapes, six competency queries, three agents, generated graph, known findings) and `tests/phase_21/test_ontology.py`.
+
+### 16.1 Context
+
+- The repository holds the lab's architecture as many documents and Compose files. Questions such as "which services publish host ports" were answered by reading files by hand.
+- The status audit (Phase 21.26 request) needed a repeatable answer. A machine-checked graph is one way to give it.
+
+### 16.2 Decision
+
+- Extraction (`agents/extract.py`) is deterministic: it reads four tracked sources only (Compose files, `operations/phase-21/service-registry.json`, the first table of `architecture/server-inventory.md`, the summary table of this register), uses only the standard library, calls no LLM and no network, and writes sorted N-Triples.
+- Validation (`agents/validate.py`) applies six SHACL node shapes with pySHACL. The violation set is compared with `known-findings.json`; a difference fails.
+- Competency questions (`agents/query.py`, `queries/cq01`–`cq06`) run SPARQL over the same graph.
+- The schema changes only through an ADR. A service's host is taken only from the service registry; where the registry does not name a Compose service, no `hostedOn` triple is written and the gap is recorded as a finding.
+- The rdflib and pyshacl packages are installed only in a virtual environment outside the repository.
+
+### 16.3 Options rejected
+
+- LLM-based extraction: rejected. Output would not be reproducible and could invent facts.
+- A graph database service: rejected. It would need a container, memory and a port; the zero-budget and one-engine rules forbid it for this scope.
+- Adding PyYAML: rejected. The package list is limited to rdflib and pyshacl; the extractor carries a small YAML subset reader instead.
+
+### 16.4 Consequences and risks
+
+- The Markdown table and the Compose subset are parsed by fixed rules; a format change can make rows be skipped. Skipped rows are printed on stderr and are not guessed.
+- Blocked findings are recorded, not fixed by editing data or rules: `postgres` and `prometheus` have no `hostedOn` because the registry does not name them.
+- The graph does not model runtime state or verification labels. A green SHACL result says nothing about deployment.
+
+### 16.5 Implementation status (static only)
+
+- Schema, shapes, queries, agents, generated N-Triples and `known-findings.json` are in `architecture/ontology/`; `tests/phase_21/test_ontology.py` runs them; no container, network or service was started.
+
+### 16.6 Owner decision required
+
+Approve, amend or reject this ADR. Until approval, the ontology is a repository artefact only and no document may cite it as evidence of deployment.

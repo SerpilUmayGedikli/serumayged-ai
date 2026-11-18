@@ -1,0 +1,12 @@
+# CQ2: Her mantıksal sunucuda hangi servisler var? hostedOn kaydı olmayan servisler boş (-) görünür.
+PREFIX sgai: <https://ontology.serumayged.test/sgai#>
+SELECT ?server ?service
+WHERE {
+  ?s a sgai:Service ;
+     sgai:serviceName ?service .
+  OPTIONAL {
+    ?s sgai:hostedOn ?srv .
+    ?srv sgai:serverId ?server .
+  }
+}
+ORDER BY ?server ?service
