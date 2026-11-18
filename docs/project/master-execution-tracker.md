@@ -62,6 +62,7 @@ Phase 21.5 remediation (2026-11-09): changed `.gitignore` (allow-list instead of
 | Runtime deployment / scan / remediation / Nginx / backup / Kubernetes | NOT_RUN | prohibited without approval |
 | Loki 24h retention deletion check + Alloy fmt ("21.25") | BLOCKED: Loki not running in this session, so steps 2-4 and Alloy fmt are NOT_RUN; no deletion result claimed | docs/testing/phase-21.25-loki-retention-deletion.md; Bölüm 1 values not available in this session; 22/22 tests PASS, 6/6 validators VALID |
 | Infrastructure ontology + SHACL + competency queries ("21.27") | IMPLEMENTED, STATICALLY_VALIDATED; 2 known SHACL findings recorded as baseline (postgres, prometheus: no hostedOn in service-registry.json); 6 competency queries run; no runtime | architecture/ontology/README.md; tests/phase_21/test_ontology.py (venv run: PASS; system Python: SKIP); ADR-P21-013 NEEDS_USER_APPROVAL (register section 16) |
+| SGAI-DB01 DR drill: pg_dump + Restic backup, disk loss, restore ("21.28") | DRILL_PASS; observed RPO about 7.4 s and RTO about 21.3 s (single lab run, not a target; RPO/RTO NOT_DEFINED) | docs/testing/phase-21.28-dr-drill-db01.md; lab only, ADR-P21-010/011 pending |
 
 ## Known issues and technical debt
 
