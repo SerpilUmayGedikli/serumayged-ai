@@ -18,6 +18,7 @@
   <nav class="side-nav" aria-label="Primary navigation">
     <p class="nav-group">Overview</p>
     <a class="active" href="#overview"><i aria-hidden="true">⌘</i>Dashboard</a>
+    <a href="#identity"><i aria-hidden="true">◎</i>Kurumsal kimlik</a>
     <a href="#systems"><i aria-hidden="true">▣</i>Servers</a>
     <a href="#portal"><i aria-hidden="true">▦</i>Service catalogue</a>
     <p class="nav-group">Infrastructure</p>
@@ -25,6 +26,7 @@
     <a href="#monitoring"><i aria-hidden="true">◍</i>Monitoring</a>
     <a href="#ai-research"><i aria-hidden="true">✦</i>AI / ML platform</a>
     <a href="#lab-status"><i aria-hidden="true">▤</i>Resources &amp; status</a>
+    <a href="#lab-evidence"><i aria-hidden="true">✓</i>Laboratuvar kanıtı</a>
     <p class="nav-group">Program</p>
     <a href="#phases"><i aria-hidden="true">◫</i>Phases 00–21</a>
     <a href="#operations"><i aria-hidden="true">⟲</i>Operations</a>
@@ -50,6 +52,15 @@
         <div class="hero-actions"><a class="primary-button" href="#systems">Browse 11 logical servers <b aria-hidden="true">→</b></a><a class="ghost-button" href="#lab-status">View operational status</a></div>
       </div>
       <div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="node n1"></div><div class="node n2"></div><div class="node n3"></div><div class="node n4"></div><div class="line l1"></div><div class="line l2"></div><div class="line l3"></div><div class="visual-card"><small>OPERATING MODE</small><strong>Static evidence</strong><em>No live telemetry · Not deployed</em></div></div>
+    </section>
+
+    <section class="section-heading dashboard-section" id="identity" aria-labelledby="identity-title">
+      <div>
+        <p class="eyebrow">Kurumsal kimlik</p>
+        <h2 id="identity-title">SERUMAYGED AI Technologies</h2>
+        <p><strong>Sınırların Ötesinde Zekâ</strong> <span>(Intelligence Beyond Boundaries)</span></p>
+        <p class="demo-label">Kurgusal eğitim laboratuvarı: şirket, merkez, kullanıcılar ve departmanlar kurgusaldır; gerçek bir kuruluşu veya kişiyi temsil etmez.</p>
+      </div>
     </section>
 
     <section class="summary-grid dashboard-section" aria-label="Project summary">
@@ -262,6 +273,45 @@
     </section>
 
     <!-- Phases -->
+    <section class="section-heading dashboard-section" id="lab-evidence" aria-labelledby="lab-evidence-title">
+      <div>
+        <p class="eyebrow">Laboratuvar kanıtı</p>
+        <h2 id="lab-evidence-title">Laboratuvar durumları</h2>
+        <p>Kaynak: <code>web/nginx/html/data/phase-21-status.json</code> (<code>labs</code>). Bu bölüm laboratuvar kanıtıdır; üretim doğrulaması değildir. Active Directory tasarımı <code>DESIGNED</code> olarak kalır; laboratuvarlar AD'nin yerine geçmez. OPNsense ve pfSense tasarımı <code>DESIGNED</code> olarak kalır.</p>
+        <table class="lab-table">
+          <caption>Faz 21.28 - 21.32 laboratuvar durumları</caption>
+          <thead>
+            <tr><th scope="col">Faz</th><th scope="col">Laboratuvar</th><th scope="col">Durum</th><th scope="col">Not</th><th scope="col">Kanıt belgesi</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">21.28</th><td>SGAI-DB01 felaket kurtarma tatbikatı (pg_dump + Restic)</td><td>LAB_VERIFIED</td><td>Tatbikat geçti; tek lab çalıştırmasında ölçülen RPO yaklaşık 7,4 s, RTO yaklaşık 21,3 s. Hedef değildir; RPO/RTO hedefleri tanımlı değil. Laboratuvar kanıtıdır; üretim doğrulaması değildir.</td><td><code>docs/testing/phase-21.28-dr-drill-db01.md</code></td></tr>
+            <tr><th scope="row">21.30</th><td>dc01-identity (OpenLDAP + FreeRADIUS)</td><td>Bölüm A: STATICALLY_VALIDATED<br>Bölüm B: NOT_RUN</td><td>Bölüm B RAM kapısı bekliyor. Laboratuvar kanıtıdır; üretim doğrulaması değildir.</td><td>kanıt belgesi yok</td></tr>
+            <tr><th scope="row">21.31</th><td>mon01-alerting (Prometheus, Alertmanager, Mailpit)</td><td>Bölüm A: STATICALLY_VALIDATED<br>Bölüm B: NOT_RUN</td><td>Bölüm B RAM kapısı bekliyor. Laboratuvar kanıtıdır; üretim doğrulaması değildir.</td><td>kanıt belgesi yok</td></tr>
+            <tr><th scope="row">21.32</th><td>net01-vpn (WireGuard + nftables)</td><td>Bölüm A: STATICALLY_VALIDATED<br>Bölüm B: NOT_RUN</td><td>Bölüm B RAM kapısı bekliyor; WireGuard çekirdek kontrolü de Bölüm B'de. Laboratuvar kanıtıdır; üretim doğrulaması değildir.</td><td>kanıt belgesi yok</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-heading dashboard-section" id="glossary" aria-labelledby="glossary-title">
+      <div>
+        <p class="eyebrow">Durum açıklamaları</p>
+        <h2 id="glossary-title">Etiket sözlüğü</h2>
+        <p>Bu sayfada yalnızca aşağıdaki etiketler kullanılır.</p>
+        <dl>
+          <dt>DESIGNED / PLANNED</dt><dd>Yalnızca yazılı.</dd>
+          <dt>IMPLEMENTED</dt><dd>Dosyalar üretildi, çalıştırılmadı.</dd>
+          <dt>STATICALLY_VALIDATED</dt><dd>Offline testlerle kontrol edildi, çalıştırılmadı.</dd>
+          <dt>TESTED_WITH_FIXTURES</dt><dd>Sabit örneklerle test edildi, gerçek sistemde değil.</dd>
+          <dt>LAB_VERIFIED</dt><dd>Laboratuvarda çalıştırıldı, kanıt belgesi var. Laboratuvar sonucu üretim doğrulaması değildir.</dd>
+          <dt>RUNTIME_PARTIAL / PIPELINE_PARTIAL / LAB_PARTIAL</dt><dd>Kısmi çalıştırma; eksikler açıkça yazılır.</dd>
+          <dt>NOT_RUN / NOT_VERIFIED</dt><dd>Çalıştırılmadı veya doğrulanmadı; nedeni yazılır.</dd>
+          <dt>BLOCKED / BLOCKED_RESOURCE_LIMIT / BLOCKED_DEPENDENCY</dt><dd>Çalıştırılamadı; nedeni yazılır (kaynak sınırı veya bağımlılık).</dd>
+        </dl>
+        <p>Bu portalda kullanılmayan etiketler listelenmez; tam liste <code>CLAUDE.md</code> bölüm 7'dedir. Bu sayfa hiçbir servisi yayında veya runtime doğrulanmış olarak göstermez.</p>
+      </div>
+    </section>
+
     <section class="phases dashboard-section" id="phases" aria-labelledby="phases-title">
       <div class="panel-title"><div><p class="eyebrow">Program progress</p><h2 id="phases-title">Phases 00–21</h2><p>Source: <code>docs/project/project-status.md</code> and the Phase 21 execution tracker. No phase is DEPLOYED.</p></div></div>
       <div class="progress-pair">
@@ -309,6 +359,25 @@
     <section class="operations-strip dashboard-section" id="operations" aria-labelledby="operations-title"><div><p class="eyebrow">Operations control plane</p><h2 id="operations-title">Guardrails before deployment.</h2><p>Read-only audit, service registry, readiness decisions and scoped rollback instructions create the path from design to approved operation. Security operations use synthetic events — this is not a live SOC.</p></div><div class="operation-list"><span>Read-only audit</span><span>Resource gate</span><span>Approval boundary</span><span>Scoped rollback</span></div></section>
 
     <section class="documentation dashboard-section" id="documentation" aria-labelledby="documentation-title"><div><p class="eyebrow">Documentation</p><h2 id="documentation-title">Repository-first technical evidence.</h2><p>These are repository paths, not public URLs.</p></div><div class="doc-grid"><code>docs/operations/phase-21-final-report.md</code><code>docs/project/phase-21-execution-tracker.md</code><code>architecture/server-inventory.md</code><code>architecture/final-enterprise-architecture.md</code><code>docs/operations/phase-21-frontend-implementation.md</code><code>docs/testing/final-integration-validation.md</code></div></section>
+    <section class="section-heading dashboard-section" id="identity-footer" aria-labelledby="identity-footer-title">
+      <div>
+        <p class="eyebrow">Proje künyesi</p>
+        <h2 id="identity-footer-title">Proje sahibi ve kurgusal merkez</h2>
+        <ul>
+          <li>Proje sahibi: Serpil Umay Gedikli</li>
+          <li>Kurgusal merkez: Ankara, Türkiye</li>
+          <li>Kurgusal çalışan modeli: 30 çalışan</li>
+        </ul>
+        <p>Departmanlar (kurgusal)</p>
+        <ul>
+          <li>AI Research &amp; Development</li>
+          <li>Infrastructure &amp; Systems</li>
+          <li>Network &amp; Cybersecurity</li>
+          <li>DevOps &amp; Cloud Engineering</li>
+          <li>Data &amp; Database Engineering</li>
+        </ul>
+      </div>
+    </section>
   </main>
   <footer><span>© SERUMAYGED AI Technologies</span><span>Enterprise Infrastructure &amp; AI Data Center</span><span>LAB environment · Not deployed · no production service implied</span></footer>
 </div>
