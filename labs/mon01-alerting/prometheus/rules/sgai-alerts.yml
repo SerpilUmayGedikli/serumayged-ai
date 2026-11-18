@@ -1,0 +1,35 @@
+# Grup: sgai-lab-alerts. Metrik adları exporter sürümünde Bölüm B'de /metrics çıktısından doğrulanacak.
+groups:
+  - name: sgai-lab-alerts
+    rules:
+      - alert: SgaiPostgresDown
+        expr: pg_up == 0
+        for: 15s
+        labels:
+          severity: critical
+          sgai_server: SGAI-DB01
+        annotations:
+          summary: PostgreSQL is not responding
+          description: pg_up is 0 for {{ $labels.instance }}
+          runbook: NOT_DEFINED
+
+      - alert: SgaiTargetDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: A monitoring target is unreachable
+          description: "{{ $labels.job }} target {{ $labels.instance }} is down"
+          runbook: NOT_DEFINED
+
+      - alert: SgaiPostgresConnectionsHigh
+        expr: sum(pg_stat_activity_count) > 50
+        for: 1m
+        labels:
+          severity: warning
+          sgai_server: SGAI-DB01
+        annotations:
+          summary: PostgreSQL connection count is high
+          description: More than 50 PostgreSQL connections for longer than 1 minute
+          runbook: NOT_DEFINED

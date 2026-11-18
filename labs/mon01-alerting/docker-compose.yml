@@ -1,0 +1,86 @@
+name: sgai-lab-mon01-alerting
+# SGAI-MON01 alarm zinciri laboratuvarı: postgres -> postgres-exporter -> prometheus -> alertmanager -> mailpit.
+# Port yayını yok. Gizli değerler ${SGAI_LAB_SECRET_DIR} altında (run.ps1 üretir); depoda yok.
+# Görüntü etiketleri Docker Hub'da doğrulandı (bkz. labs/mon01-alerting/README.md, sapmalar).
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    x-sgai-server: SGAI-DB01
+    mem_limit: 512m
+    cpus: "0.5"
+    env_file:
+      - ${SGAI_LAB_SECRET_DIR}/postgres_password.env
+    environment:
+      POSTGRES_DB: sgai_lab
+      POSTGRES_USER: postgres
+    volumes:
+      - sgai_lab_mon01_alerting_pgdata:/var/lib/postgresql/data
+    networks:
+      - sgai_lab_mon01_alerting_net
+    restart: "no"
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.20.1
+    x-sgai-server: SGAI-MON01
+    mem_limit: 128m
+    cpus: "0.25"
+    env_file:
+      - ${SGAI_LAB_SECRET_DIR}/pg_exporter_dsn.env
+    depends_on:
+      - postgres
+    networks:
+      - sgai_lab_mon01_alerting_net
+    restart: "no"
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    x-sgai-server: SGAI-MON01
+    mem_limit: 512m
+    cpus: "0.25"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules/sgai-alerts.yml:/etc/prometheus/rules/sgai-alerts.yml:ro
+    depends_on:
+      - postgres-exporter
+      - alertmanager
+    networks:
+      - sgai_lab_mon01_alerting_net
+    restart: "no"
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.0
+    x-sgai-server: SGAI-MON01
+    mem_limit: 128m
+    cpus: "0.25"
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+    volumes:
+      - ${SGAI_LAB_SECRET_DIR}/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    depends_on:
+      - mailpit
+    networks:
+      - sgai_lab_mon01_alerting_net
+    restart: "no"
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    # Posta rolü tanımlı bir sunucu yok; laboratuvar SMTP alıcısı için WEB01 kimliği kullanılır (README: sapmalar).
+    x-sgai-server: SGAI-WEB01
+    mem_limit: 128m
+    cpus: "0.25"
+    networks:
+      - sgai_lab_mon01_alerting_net
+    restart: "no"
+
+networks:
+  sgai_lab_mon01_alerting_net:
+    name: sgai_lab_mon01_alerting_net
+    internal: true
+
+volumes:
+  sgai_lab_mon01_alerting_pgdata:
+    name: sgai_lab_mon01_alerting_pgdata

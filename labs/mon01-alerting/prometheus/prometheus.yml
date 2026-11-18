@@ -1,0 +1,31 @@
+# Laboratuvar Prometheus yapılandırması. Scrape ve değerlendirme 5 sn; alarm kuralları rules/sgai-alerts.yml içinde.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - rules/sgai-alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+        labels:
+          sgai_server: SGAI-DB01
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["prometheus:9090"]
+        labels:
+          sgai_server: SGAI-MON01
+
+  - job_name: alertmanager
+    static_configs:
+      - targets: ["alertmanager:9093"]
+        labels:
+          sgai_server: SGAI-MON01

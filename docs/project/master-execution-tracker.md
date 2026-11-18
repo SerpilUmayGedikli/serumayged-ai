@@ -65,6 +65,7 @@ Phase 21.5 remediation (2026-11-09): changed `.gitignore` (allow-list instead of
 | SGAI-DB01 DR drill: pg_dump + Restic backup, disk loss, restore ("21.28") | DRILL_PASS; observed RPO about 7.4 s and RTO about 21.3 s (single lab run, not a target; RPO/RTO NOT_DEFINED) | docs/testing/phase-21.28-dr-drill-db01.md; lab only, ADR-P21-010/011 pending |
 | SGAI-DB01/MON01 registry hostedOn fix, SHACL baseline closed ("21.29") | IMPLEMENTED, STATICALLY_VALIDATED; known findings postgres/prometheus closed; baseline [] | operations/phase-21/service-registry.json; architecture/ontology/known-findings.json |
 | SGAI lab standard + SGAI-DC01 identity lab (OpenLDAP/FreeRADIUS) ("21.30"), Bölüm A | IMPLEMENTED, STATICALLY_VALIDATED (labs/README.md, labs/_common/lab-common.ps1, labs/dc01-identity/); Bölüm B (runtime) not run; LAB_VERIFIED not claimed | labs/dc01-identity/README.md; tests/phase_21/test_labs_standard.py; tests/phase_21/test_lab_dc01_identity.py; ADR-P21-013 unchanged (NEEDS_USER_APPROVAL) |
+| SGAI-MON01 alerting chain lab (postgres-exporter, Prometheus rules, Alertmanager, Mailpit) ("21.31"), Bölüm A | IMPLEMENTED, STATICALLY_VALIDATED (labs/mon01-alerting/); Bölüm B (RAM gate, promtool/amtool, runtime) not run; image sources Docker Hub (quay.io not verified); Mailpit is not a mail server, Postfix/Dovecot remain DESIGNED | labs/mon01-alerting/README.md; tests/phase_21/test_lab_mon01_alerting.py; tests/phase_21/test_labs_standard.py |
 
 ## Known issues and technical debt
 

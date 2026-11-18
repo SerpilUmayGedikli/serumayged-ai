@@ -29,6 +29,7 @@ Laboratuvarlar yalnızca yerel, tek seferlik kanıt içindir. Bir laboratuvarın
 | Lab ID | Sunucu | Konu | Durum |
 | --- | --- | --- | --- |
 | `dc01-identity` | SGAI-DC01 | OpenLDAP (dizin) + FreeRADIUS (merkezi kimlik doğrulama), grup tabanlı VPN yetkisi, işten ayrılma süreci | Bölüm A statik; Bölüm B bekliyor |
+| `mon01-alerting` | SGAI-MON01 | PostgreSQL alarm zinciri: postgres-exporter, Prometheus kuralları, Alertmanager yönlendirme, Mailpit SMTP alıcısı | 21.31 Bölüm A statik; Bölüm B bekliyor (RAM kapısı) |
 
 ## Ortak yardımcılar
 
