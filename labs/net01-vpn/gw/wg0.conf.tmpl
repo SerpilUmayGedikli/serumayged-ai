@@ -1,0 +1,10 @@
+# WireGuard sunucu yapılandırması (şablon). run.ps1 yer tutucuları çalışma anında doldurur; depoda gerçek anahtar yok.
+[Interface]
+Address = 10.200.0.1/24
+ListenPort = 51820
+PrivateKey = __GW_PRIVATE_KEY__
+
+[Peer]
+# remote istemcisi
+PublicKey = __REMOTE_PUBLIC_KEY__
+AllowedIPs = 10.200.0.2/32

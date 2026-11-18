@@ -1,0 +1,45 @@
+#!/usr/sbin/nft -f
+# SGAI-NET01 laboratuvar güvenlik duvarı. Varsayılan red; yalnızca tanımlı akışlar.
+# Adresler docker-compose.yml içindeki sabit IP'lerle eşleşir: gw wan 198.18.10.2, db 198.18.20.10, web 198.18.20.20.
+# Tünel alt ağı 10.200.0.0/24 (wg0). Bu dosyada politika gevşetilmez; yalnızca sıkılaştırılabilir.
+
+flush ruleset
+
+table inet sgai_lab {
+    chain forward {
+        # Varsayılan: yönlendirilen her trafik reddedilir.
+        type filter hook forward priority 0; policy drop;
+
+        # Dönüş trafiği (kurulmuş bağlantılar) kabul edilir.
+        ct state established,related accept
+
+        # Yalnızca tünel istemcisinden PostgreSQL'e (5432/tcp) izin. Başka hedef veya port yok.
+        iifname "wg0" ip saddr 10.200.0.0/24 ip daddr 198.18.20.10 tcp dport 5432 accept
+
+        # Diğer her yönlendirilmiş trafik sayılır ve günlüğe yazılır, sonra düşürülür.
+        counter log prefix "SGAI-FWD-DROP " drop
+    }
+
+    chain input {
+        # Varsayılan: gw'ye giden her trafik reddedilir.
+        type filter hook input priority 0; policy drop;
+
+        # Yerel arayüz (loopback) serbest.
+        iifname "lo" accept
+
+        # Kurulmuş bağlantılar (yanıtlar) kabul edilir.
+        ct state established,related accept
+
+        # WireGuard dinleyicisi yalnızca WAN adresinde ve yalnızca UDP 51820.
+        ip daddr 198.18.10.2 udp dport 51820 accept
+
+        # Geri kalan her giriş sayılır ve düşürülür.
+        counter drop
+    }
+
+    chain postrouting {
+        # Tünel istemcisinden srv ağına çıkan trafik gw'nin srv adresi arkasına NAT'lenir.
+        type nat hook postrouting priority 100; policy accept;
+        ip saddr 10.200.0.0/24 ip daddr 198.18.20.0/24 masquerade
+    }
+}

@@ -1,0 +1,11 @@
+# WireGuard istemci yapılandırması (şablon, split tunnel). Yalnızca PostgreSQL hedef IP'si tünelden geçer.
+[Interface]
+Address = 10.200.0.2/24
+PrivateKey = __REMOTE_PRIVATE_KEY__
+
+[Peer]
+# gw
+PublicKey = __GW_PUBLIC_KEY__
+Endpoint = 198.18.10.2:51820
+AllowedIPs = 198.18.20.10/32
+PersistentKeepalive = 5

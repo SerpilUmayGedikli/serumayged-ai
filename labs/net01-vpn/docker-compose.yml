@@ -1,0 +1,102 @@
+name: sgai-lab-net01-vpn
+# SGAI-NET01 VPN + firewall laboratuvarı. Topoloji: remote -(wan)-> gw (WireGuard + nftables) -(srv)-> db / web.
+# WireGuard tüneli (10.200.0.0/24) ağ değil, gw ve remote içindeki wg0 arayüzüdür.
+# Host'a port yok. Anahtarlar depoda yok; run.ps1 çalışma anında üretir ve ${SGAI_LAB_SECRET_DIR} altına yazar.
+# Alt ağlar network/config/network-plan.json (10.30.0.0/16) ile çakışmaz; kaynak: docs/project ve network/ IP planı.
+
+services:
+  gw:
+    # Etiket run.ps1 tarafından Dockerfile SHA-256 ile doğrulanır (bkz. README).
+    image: sgai-lab/net01-vpn-tools:3a78b1c4a975
+    x-sgai-server: SGAI-NET01
+    mem_limit: 256m
+    cpus: "0.5"
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=1
+    volumes:
+      - ${SGAI_LAB_SECRET_DIR}/gw-wg0.conf:/etc/wireguard/wg0.conf:ro
+      - ${SGAI_LAB_SECRET_DIR}/sgai.nft:/etc/nftables/sgai.nft:ro
+    networks:
+      sgai_lab_net01_vpn_wan:
+        ipv4_address: 198.18.10.2
+      sgai_lab_net01_vpn_srv:
+        ipv4_address: 198.18.20.2
+    restart: "no"
+
+  remote:
+    image: sgai-lab/net01-vpn-tools:3a78b1c4a975
+    # Uzaktaki mühendis: yalnızca WAN'da; srv ağında arayüzü yok.
+    x-sgai-role: external-client
+    mem_limit: 128m
+    cpus: "0.25"
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ${SGAI_LAB_SECRET_DIR}/remote-wg0.conf:/etc/wireguard/wg0.conf:ro
+    networks:
+      sgai_lab_net01_vpn_wan:
+        ipv4_address: 198.18.10.3
+    restart: "no"
+
+  db:
+    image: postgres:16.6-alpine
+    x-sgai-server: SGAI-DB01
+    mem_limit: 512m
+    cpus: "0.5"
+    env_file:
+      - ${SGAI_LAB_SECRET_DIR}/postgres_password.env
+    environment:
+      POSTGRES_DB: sgai_lab
+      POSTGRES_USER: postgres
+    volumes:
+      - sgai_lab_net01_vpn_pgdata:/var/lib/postgresql/data
+    networks:
+      sgai_lab_net01_vpn_srv:
+        ipv4_address: 198.18.20.10
+    restart: "no"
+
+  web:
+    image: sgai-lab/net01-vpn-tools:3a78b1c4a975
+    # Test HTTP hedefi (busybox httpd). VPN kullanıcısının erişmemesi gereken hedef.
+    x-sgai-server: SGAI-WEB01
+    mem_limit: 64m
+    cpus: "0.25"
+    cap_drop:
+      - ALL
+    volumes:
+      - ./web:/srv/www:ro
+    command:
+      - httpd
+      - -f
+      - -p
+      - "8080"
+      - -h
+      - /srv/www
+    networks:
+      sgai_lab_net01_vpn_srv:
+        ipv4_address: 198.18.20.20
+    restart: "no"
+
+networks:
+  sgai_lab_net01_vpn_wan:
+    name: sgai_lab_net01_vpn_wan
+    internal: true
+    ipam:
+      config:
+        - subnet: 198.18.10.0/24
+  sgai_lab_net01_vpn_srv:
+    name: sgai_lab_net01_vpn_srv
+    internal: true
+    ipam:
+      config:
+        - subnet: 198.18.20.0/24
+
+volumes:
+  sgai_lab_net01_vpn_pgdata:
+    name: sgai_lab_net01_vpn_pgdata

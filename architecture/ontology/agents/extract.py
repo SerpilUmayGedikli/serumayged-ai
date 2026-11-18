@@ -178,8 +178,12 @@ def _parse_seq(lines: list[tuple[int, str]], pos: int, indent: int) -> tuple[lis
             else:
                 result.append(None)
             continue
-        if re.match(r"^[^\"'\[{][^:]*: ", item):
-            raise YamlSubsetError("sequence of mappings is outside the supported subset")
+        if re.match(r"^[^\"'\[{][^:]*: ", item) or item.endswith(":"):
+            # sequence item that is a mapping ("- subnet: 10.0.0.0/24" plus deeper continuation keys)
+            lines[pos - 1] = (indent + 2, item)
+            value, pos = _parse_map(lines, pos - 1, indent + 2)
+            result.append(value)
+            continue
         result.append(_inline(item))
     return result, pos
 

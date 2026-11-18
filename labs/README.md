@@ -30,6 +30,7 @@ Laboratuvarlar yalnızca yerel, tek seferlik kanıt içindir. Bir laboratuvarın
 | --- | --- | --- | --- |
 | `dc01-identity` | SGAI-DC01 | OpenLDAP (dizin) + FreeRADIUS (merkezi kimlik doğrulama), grup tabanlı VPN yetkisi, işten ayrılma süreci | Bölüm A statik; Bölüm B bekliyor |
 | `mon01-alerting` | SGAI-MON01 | PostgreSQL alarm zinciri: postgres-exporter, Prometheus kuralları, Alertmanager yönlendirme, Mailpit SMTP alıcısı | 21.31 Bölüm A statik; Bölüm B bekliyor (RAM kapısı) |
+| `net01-vpn` | SGAI-NET01 | WireGuard tüneli + nftables varsayılan red; tünelden yalnızca PostgreSQL 5432; kısıtlı rol; peer iptali | 21.32 Bölüm A statik; Bölüm B bekliyor (RAM kapısı, WireGuard çekirdek kontrolü) |
 
 ## Ortak yardımcılar
 
