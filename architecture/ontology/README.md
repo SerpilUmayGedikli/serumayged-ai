@@ -20,6 +20,7 @@ Bu klasör, depodaki gerçek dosyalardan üretilen bir bilgi grafiğini, bu graf
 
 Kaynaklar:
 - `docker/compose/**/docker-compose.yml` (izlenen dosyalar)
+- `labs/*/docker-compose.yml` (izlenen dosyalar; laboratuvar servisleri IRI `sgai:service/labs/<lab-id>/<servis>` ile eklenir; `hostedOn` değeri servisteki `x-sgai-server` alanından alınır; `x-sgai-role: external-client` servisleri ontolojiye eklenmez)
 - `operations/phase-21/service-registry.json`
 - `architecture/server-inventory.md` (ilk tablo)
 - `architecture/architecture-decisions/architecture-decision-register.md` (bölüm 1 özet tablosu)
@@ -70,7 +71,8 @@ Bir bulgu kapatılacaksa: kaynak dosya (ör. `service-registry.json`) ayrı bir 
 
 ## 6. Sınırlar
 
-- Yalnızca yukarıdaki dört kaynak okunur; diğer dosyalar graf dışında kalır.
+- Yalnızca yukarıdaki dört kaynak türü okunur (Compose dosyaları dahil); diğer dosyalar graf dışında kalır. Laboratuvar betikleri (`run.ps1`, `leaver.ps1`), LDIF ve FreeRADIUS dosyaları okunmaz.
+- Laboratuvar `hostedOn` ilişkisi registry'den değil, `x-sgai-server` alanından gelir; bu alan laboratuvar standardının (`labs/README.md`) parçasıdır.
 - Markdown tablo ve Compose alt kümesi ayrıştırması sabit kurallara dayanır; biçim değişirse satır atlanır ve stderr'de bildirilir. Tahmin yapılmaz.
 - Sunucu → modül eşlemesi, envanterde açıkça yazılmadığı için üretilmez; modül bireyleri (`sgai:M1` … `sgai:AI`) tanımlıdır, ama hiçbir sunucuya bağlı değildir.
 - Çalışma zamanı, sağlık, doğrulama etiketi ve gerçek ağ kontrolleri bu grafiğin kapsamı dışındadır.

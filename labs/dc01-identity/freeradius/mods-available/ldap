@@ -1,0 +1,40 @@
+# OpenLDAP modülü (laboratuvar). Bağlama hesabı salt okuma için tasarlandı; parola ortam değişkeninden gelir.
+# TLS: osixia imajının kendi laboratuvar sertifikası; doğrulama kapalı (require_cert = allow). Bu bir sınırdır.
+
+ldap {
+    server = 'openldap'
+    port = 389
+    identity = 'uid=svc-radius,ou=ServiceAccounts,dc=ad,dc=serumayged,dc=test'
+    password = $ENV{SGAI_LDAP_BIND_PW}
+    base_dn = 'ou=Users,dc=ad,dc=serumayged,dc=test'
+    filter = '(uid=%{%{Stripped-User-Name}:-%{User-Name}})'
+    base_filter = '(objectclass=inetOrgPerson)'
+    start_tls = yes
+
+    tls {
+        require_cert = 'allow'
+    }
+
+    group {
+        base_dn = 'ou=Groups,dc=ad,dc=serumayged,dc=test'
+        filter = '(objectClass=groupOfNames)'
+        name_attribute = 'cn'
+        membership_attribute = 'member'
+        membership_filter = '(member=%{control:Ldap-UserDn})'
+    }
+
+    user {
+        base_dn = '${..base_dn}'
+    }
+
+    options {
+        chase_referrals = yes
+        rebind = yes
+        res_timeout = 10
+        srv_timelimit = 3
+        idle = 60
+        probe_interval = 30
+        timeout = 4
+        net_timeout = 1
+    }
+}

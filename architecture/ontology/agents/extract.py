@@ -240,10 +240,10 @@ class Graph:
 
 def tracked_compose_files() -> list[str]:
     out = subprocess.run(
-        ["git", "-C", str(ROOT), "ls-files", "docker/compose"],
+        ["git", "-C", str(ROOT), "ls-files", "docker/compose", "labs"],
         capture_output=True, text=True, check=True,
     ).stdout.splitlines()
-    return sorted(p for p in out if re.match(r"^docker/compose/[^/]+/docker-compose\.yml$", p))
+    return sorted(p for p in out if re.match(r"^(docker/compose/[^/]+|labs/[^/]+)/docker-compose\.yml$", p))
 
 
 def port_parts(raw: str) -> tuple[str, str, str] | None:
@@ -271,7 +271,10 @@ def registry_match(entries: list[dict], compose_rel: str, service: str) -> list[
 
 def add_compose(g: Graph, rel: str, text: str, entries: list[dict], skipped: list[str]) -> None:
     doc = parse_compose_subset(text)
-    directory = rel.split("/")[2]
+    # docker/compose/<dir>/... -> <dir>; labs/<lab-id>/... -> labs/<lab-id> (service IRI: sgai:service/labs/<lab-id>/<svc>)
+    is_lab = rel.startswith("labs/")
+    directory = rel.split("/")[1] if is_lab else rel.split("/")[2]
+    svc_path = f"labs/{directory}" if is_lab else directory
     services = doc.get("services") or {}
     top_networks = doc.get("networks") or {}
     top_volumes = doc.get("volumes") or {}
@@ -293,7 +296,10 @@ def add_compose(g: Graph, rel: str, text: str, entries: list[dict], skipped: lis
 
     for svc, sdef in services.items():
         sdef = sdef or {}
-        svc_iri = iri(f"service/{directory}/{svc}")
+        if sdef.get("x-sgai-role") == "external-client":
+            # external test clients are not infrastructure: no ontology node
+            continue
+        svc_iri = iri(f"service/{svc_path}/{svc}")
         g.typed(svc_iri, "Service", rel)
         g.add(svc_iri, iri("serviceName"), lit(svc))
 
@@ -346,7 +352,16 @@ def add_compose(g: Graph, rel: str, text: str, entries: list[dict], skipped: lis
         # depends_on
         for target in (sdef.get("depends_on") or {}):
             if target in services:
-                g.add(svc_iri, iri("dependsOn"), iri(f"service/{directory}/{target}"))
+                g.add(svc_iri, iri("dependsOn"), iri(f"service/{svc_path}/{target}"))
+
+        if is_lab:
+            # labs: hostedOn comes from the x-sgai-server field of the lab compose file (no registry for labs)
+            server = sdef.get("x-sgai-server")
+            if server:
+                g.add(svc_iri, iri("hostedOn"), iri(f"server/{server}"))
+            else:
+                skipped.append(f"{rel}: service '{svc}' has no x-sgai-server; hostedOn not written")
+            continue
 
         # hostedOn: only from the service registry; no match means no triple (a finding, not a guess)
         matches = registry_match(entries, rel, svc)

@@ -64,6 +64,7 @@ Phase 21.5 remediation (2026-11-09): changed `.gitignore` (allow-list instead of
 | Infrastructure ontology + SHACL + competency queries ("21.27") | IMPLEMENTED, STATICALLY_VALIDATED; 2 known SHACL findings recorded as baseline (postgres, prometheus: no hostedOn in service-registry.json); 6 competency queries run; no runtime | architecture/ontology/README.md; tests/phase_21/test_ontology.py (venv run: PASS; system Python: SKIP); ADR-P21-013 NEEDS_USER_APPROVAL (register section 16) |
 | SGAI-DB01 DR drill: pg_dump + Restic backup, disk loss, restore ("21.28") | DRILL_PASS; observed RPO about 7.4 s and RTO about 21.3 s (single lab run, not a target; RPO/RTO NOT_DEFINED) | docs/testing/phase-21.28-dr-drill-db01.md; lab only, ADR-P21-010/011 pending |
 | SGAI-DB01/MON01 registry hostedOn fix, SHACL baseline closed ("21.29") | IMPLEMENTED, STATICALLY_VALIDATED; known findings postgres/prometheus closed; baseline [] | operations/phase-21/service-registry.json; architecture/ontology/known-findings.json |
+| SGAI lab standard + SGAI-DC01 identity lab (OpenLDAP/FreeRADIUS) ("21.30"), Bölüm A | IMPLEMENTED, STATICALLY_VALIDATED (labs/README.md, labs/_common/lab-common.ps1, labs/dc01-identity/); Bölüm B (runtime) not run; LAB_VERIFIED not claimed | labs/dc01-identity/README.md; tests/phase_21/test_labs_standard.py; tests/phase_21/test_lab_dc01_identity.py; ADR-P21-013 unchanged (NEEDS_USER_APPROVAL) |
 
 ## Known issues and technical debt
 

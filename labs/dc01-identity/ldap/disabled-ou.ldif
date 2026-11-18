@@ -1,0 +1,6 @@
+# İşten ayrılan hesapların taşındığı OU (identity/organizational-units.md: DisabledAccounts).
+# leaver.ps1 bu OU'ya modrdn ile taşır; önce bu dosya ile OU oluşturulur.
+
+dn: ou=DisabledAccounts,dc=ad,dc=serumayged,dc=test
+objectClass: organizationalUnit
+ou: DisabledAccounts

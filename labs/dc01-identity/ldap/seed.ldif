@@ -1,0 +1,91 @@
+# Laboratuvar dizin tohumu. Base DN (dc=ad,dc=serumayged,dc=test) osixia imajı tarafından LDAP_DOMAIN'den oluşturulur.
+# userPassword bu dosyada YOKTUR; parolalar run.ps1 tarafından ldappasswd ile atanır.
+# OU adları identity/organizational-units.md tasarımından alınmıştır: Users, Groups, ServiceAccounts, DisabledAccounts.
+
+dn: ou=Users,dc=ad,dc=serumayged,dc=test
+objectClass: organizationalUnit
+ou: Users
+
+dn: ou=Groups,dc=ad,dc=serumayged,dc=test
+objectClass: organizationalUnit
+ou: Groups
+
+dn: ou=ServiceAccounts,dc=ad,dc=serumayged,dc=test
+objectClass: organizationalUnit
+ou: ServiceAccounts
+
+dn: uid=svc-radius,ou=ServiceAccounts,dc=ad,dc=serumayged,dc=test
+objectClass: inetOrgPerson
+cn: svc-radius
+sn: RADIUS Bind
+uid: svc-radius
+mail: svc-radius@ad.serumayged.test
+description: Laboratuvar LDAP bağlama hesabı (salt okuma beklenir)
+
+dn: uid=admin,ou=Users,dc=ad,dc=serumayged,dc=test
+objectClass: inetOrgPerson
+cn: Lab Admin
+sn: Admin
+uid: admin
+mail: admin@ad.serumayged.test
+
+dn: uid=ai.engineer,ou=Users,dc=ad,dc=serumayged,dc=test
+objectClass: inetOrgPerson
+cn: Lab AI Engineer
+sn: Engineer
+uid: ai.engineer
+mail: ai.engineer@ad.serumayged.test
+
+dn: uid=devops,ou=Users,dc=ad,dc=serumayged,dc=test
+objectClass: inetOrgPerson
+cn: Lab DevOps
+sn: DevOps
+uid: devops
+mail: devops@ad.serumayged.test
+
+dn: uid=developer,ou=Users,dc=ad,dc=serumayged,dc=test
+objectClass: inetOrgPerson
+cn: Lab Developer
+sn: Developer
+uid: developer
+mail: developer@ad.serumayged.test
+
+dn: uid=intern,ou=Users,dc=ad,dc=serumayged,dc=test
+objectClass: inetOrgPerson
+cn: Lab Intern
+sn: Intern
+uid: intern
+mail: intern@ad.serumayged.test
+
+dn: cn=sgai-admins,ou=Groups,dc=ad,dc=serumayged,dc=test
+objectClass: groupOfNames
+cn: sgai-admins
+member: uid=admin,ou=Users,dc=ad,dc=serumayged,dc=test
+
+dn: cn=sgai-ai-engineers,ou=Groups,dc=ad,dc=serumayged,dc=test
+objectClass: groupOfNames
+cn: sgai-ai-engineers
+member: uid=ai.engineer,ou=Users,dc=ad,dc=serumayged,dc=test
+
+dn: cn=sgai-devops,ou=Groups,dc=ad,dc=serumayged,dc=test
+objectClass: groupOfNames
+cn: sgai-devops
+member: uid=devops,ou=Users,dc=ad,dc=serumayged,dc=test
+
+dn: cn=sgai-developers,ou=Groups,dc=ad,dc=serumayged,dc=test
+objectClass: groupOfNames
+cn: sgai-developers
+member: uid=developer,ou=Users,dc=ad,dc=serumayged,dc=test
+
+dn: cn=sgai-interns,ou=Groups,dc=ad,dc=serumayged,dc=test
+objectClass: groupOfNames
+cn: sgai-interns
+member: uid=intern,ou=Users,dc=ad,dc=serumayged,dc=test
+
+dn: cn=sgai-vpn-users,ou=Groups,dc=ad,dc=serumayged,dc=test
+objectClass: groupOfNames
+cn: sgai-vpn-users
+member: uid=admin,ou=Users,dc=ad,dc=serumayged,dc=test
+member: uid=ai.engineer,ou=Users,dc=ad,dc=serumayged,dc=test
+member: uid=devops,ou=Users,dc=ad,dc=serumayged,dc=test
+member: uid=developer,ou=Users,dc=ad,dc=serumayged,dc=test

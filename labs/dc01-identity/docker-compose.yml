@@ -1,0 +1,53 @@
+name: sgai-lab-dc01-identity
+# SGAI-DC01 kimlik laboratuvarı: OpenLDAP (dizin) + FreeRADIUS (merkezi kimlik doğrulama).
+# Port yayını yok: yalnızca laboratuvar ağı içinden erişilir. Gizli değerler depoda yok;
+# run.ps1 bunları ${SGAI_LAB_SECRET_DIR} altında üretir (bkz. labs/README.md).
+
+services:
+  openldap:
+    image: osixia/openldap:1.5.0
+    x-sgai-server: SGAI-DC01
+    mem_limit: 512m
+    cpus: "0.5"
+    env_file:
+      - ${SGAI_LAB_SECRET_DIR}/ldap_admin_password.env
+    environment:
+      LDAP_ORGANISATION: SERUMAYGED Lab
+      LDAP_DOMAIN: ad.serumayged.test
+      LDAP_TLS: "true"
+      LDAP_TLS_VERIFY_CLIENT: never
+    volumes:
+      - sgai_lab_dc01_identity_ldap_data:/var/lib/ldap
+      - sgai_lab_dc01_identity_ldap_config:/etc/ldap/slapd.d
+    networks:
+      - sgai_lab_dc01_identity_net
+    restart: "no"
+
+  freeradius:
+    image: freeradius/freeradius-server:3.2.10
+    x-sgai-server: SGAI-DC01
+    mem_limit: 256m
+    cpus: "0.25"
+    depends_on:
+      - openldap
+    env_file:
+      - ${SGAI_LAB_SECRET_DIR}/sgai_ldap_bind_pw.env
+      - ${SGAI_LAB_SECRET_DIR}/sgai_radius_client_secret.env
+    volumes:
+      - ./freeradius/clients.conf:/etc/raddb/clients.conf:ro
+      - ./freeradius/mods-available/ldap:/etc/raddb/mods-available/ldap:ro
+      - ./freeradius/sites-available/default:/etc/raddb/sites-available/default:ro
+    networks:
+      - sgai_lab_dc01_identity_net
+    restart: "no"
+
+networks:
+  sgai_lab_dc01_identity_net:
+    name: sgai_lab_dc01_identity_net
+    internal: true
+
+volumes:
+  sgai_lab_dc01_identity_ldap_data:
+    name: sgai_lab_dc01_identity_ldap_data
+  sgai_lab_dc01_identity_ldap_config:
+    name: sgai_lab_dc01_identity_ldap_config

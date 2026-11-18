@@ -1,0 +1,36 @@
+# Laboratuvar RADIUS sitesi. Politika: yalnızca sgai-vpn-users grubunun üyeleri kabul edilir.
+# Kimlik doğrulama: LDAP bind (Auth-Type LDAP). Bu dosyadaki grup denetimi sözdizimi, Bölüm B senaryolarında doğrulanacaktır.
+
+server default {
+    authorize {
+        ldap
+        if (notfound) {
+            reject
+        }
+        if (ok) {
+            if (control:LDAP-Group == 'sgai-vpn-users') {
+                update control {
+                    Auth-Type := ldap
+                }
+            }
+            else {
+                reject
+            }
+        }
+        else {
+            reject
+        }
+    }
+
+    authenticate {
+        Auth-Type LDAP {
+            ldap
+        }
+    }
+
+    post-auth {
+        Post-Auth-Type REJECT {
+            ldap
+        }
+    }
+}
