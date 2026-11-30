@@ -33,10 +33,22 @@ services:
     env_file:
       - ${SGAI_LAB_SECRET_DIR}/sgai_ldap_bind_pw.env
       - ${SGAI_LAB_SECRET_DIR}/sgai_radius_client_secret.env
+    # Docker Desktop (Windows) bind mount dosyalarını herkese yazılabilir izinle gösterir; FreeRADIUS böyle bir
+    # yapılandırmayla başlamayı reddeder ("globally writable"). Dosyalar salt okunur bir hazırlık dizinine bağlanır,
+    # başlangıçta /etc/freeradius altına 0640 root:freerad izinle kopyalanır ve ldap modülü etkinleştirilir;
+    # ardından imajın kendi giriş noktası (freeradius -f) çalışır. (Faz 21.30 Bölüm B)
     volumes:
-      - ./freeradius/clients.conf:/etc/raddb/clients.conf:ro
-      - ./freeradius/mods-available/ldap:/etc/raddb/mods-available/ldap:ro
-      - ./freeradius/sites-available/default:/etc/raddb/sites-available/default:ro
+      - ./freeradius:/sgai-raddb-src:ro
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        install -m 0640 -o root -g freerad /sgai-raddb-src/clients.conf /etc/freeradius/clients.conf
+        install -m 0640 -o root -g freerad /sgai-raddb-src/mods-available/ldap /etc/freeradius/mods-available/ldap
+        install -m 0640 -o root -g freerad /sgai-raddb-src/sites-available/default /etc/freeradius/sites-available/default
+        ln -sf ../mods-available/ldap /etc/freeradius/mods-enabled/ldap
+        exec /docker-entrypoint.sh freeradius
     networks:
       - sgai_lab_dc01_identity_net
     restart: "no"

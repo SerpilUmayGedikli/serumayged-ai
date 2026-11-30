@@ -2,13 +2,22 @@
 # Kimlik doğrulama: LDAP bind (Auth-Type LDAP). Bu dosyadaki grup denetimi sözdizimi, Bölüm B senaryolarında doğrulanacaktır.
 
 server default {
+    # Yalnızca konteyner içi istemci (radtest -> 127.0.0.1:1812). Host'a port yayını yok. (Faz 21.30 Bölüm B:
+    # bu bölüm olmadan sunucu yalnızca inner-tunnel'ın 127.0.0.1:18120 portunu dinliyordu.)
+    listen {
+        type = auth
+        ipaddr = 127.0.0.1
+        port = 1812
+    }
+
     authorize {
         ldap
         if (notfound) {
             reject
         }
         if (ok) {
-            if (control:LDAP-Group == 'sgai-vpn-users') {
+            # LDAP-Group karşılaştırması isteğin kendi listesinde yapılır (control: öneki olmadan).
+            if (LDAP-Group == 'sgai-vpn-users') {
                 update control {
                     Auth-Type := ldap
                 }

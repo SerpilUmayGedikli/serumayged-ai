@@ -1,18 +1,41 @@
 ﻿#requires -Version 5.1
 # SGAI laboratuvar ortak yardımcıları (PowerShell 5.1 uyumlu).
 # Kural: gizli değerler asla ekrana, rapora, loga veya depoya yazılmaz.
-# Bu dosya yalnızca fonksiyon tanımlar; doğrudan bir işlem yapmaz.
+# Bu dosya fonksiyon tanımlar; yüklenirken yalnızca bu PowerShell sürecinin boru kodlamasını ayarlar (aşağıda).
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $script:SgaiProjectPrefix = 'sgai-lab-'
 $script:SgaiSecretRootName = 'sgai-lab'
+# Bu dosyanın dizini (labs/_common), dosya dot-source edilirken saklanır. Fonksiyon içinde
+# $MyInvocation.MyCommand bir FunctionInfo'dur ve Path özelliği yoktur (StrictMode'da hata verir).
+$script:SgaiCommonDir = $PSScriptRoot
+
+# Windows PowerShell 5.1, yerel programlara (docker exec -i) boru ile gönderilen metnin başına
+# [Console]::InputEncoding önsözünü (UTF-8 konsolda BOM: EF BB BF) yazar ve varsayılan $OutputEncoding
+# us-ascii olduğu için ASCII dışı karakterleri '?' yapar. Bu, LDIF'in ilk satırını bozuyordu (Faz 21.30 Bölüm B).
+# Ayar yalnızca laboratuvar betiğini çalıştıran PowerShell sürecini etkiler. Sondaki CRLF kalır; konteyner
+# tarafındaki betikler gelen metindeki CR karakterini kendileri temizler: tr -d '\015'. PowerShell 5.1,
+# yerel programa giden argümanlardaki çift tırnakları sildiği için sekizlik kod tek tırnak içinde verilir.
+$script:SgaiUtf8NoBom = New-Object System.Text.UTF8Encoding $false
+$global:OutputEncoding = $script:SgaiUtf8NoBom
+try { [Console]::InputEncoding = $script:SgaiUtf8NoBom } catch { Write-Warning "Console.InputEncoding ayarlanamadı: $($_.Exception.Message)" }
+
+function ConvertTo-SgaiNativeArgument {
+    # Windows PowerShell 5.1, yerel programa (docker.exe) giden argümandaki çift tırnakları kaçışlamadan iletir;
+    # program tarafında tırnaklar kaybolur ("(uid=x)" kabukta sözdizimi hatası olur, "\r" -> r). Burada her çift
+    # tırnak ve hemen önündeki ters eğik çizgiler Windows komut satırı kurallarına göre kaçışlanır.
+    # PowerShell 7.3+ 'Standard' argüman aktarımında bu gerekmez; değer değiştirilmeden döner.
+    param([Parameter(Mandatory)][AllowEmptyString()][string]$Value)
+    $standard = (Get-Variable -Name PSNativeCommandArgumentPassing -ValueOnly -ErrorAction SilentlyContinue) -eq 'Standard'
+    if ($standard) { return $Value }
+    return ($Value -replace '(\\*)"', '$1$1\"')
+}
 
 function Get-SgaiRepoRoot {
     # Bu dosya labs/_common/ altında; depo kökü iki üst dizin.
-    $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-    return (Resolve-Path (Join-Path $here '..\..')).Path
+    return (Resolve-Path (Join-Path $script:SgaiCommonDir '..\..')).Path
 }
 
 function Get-SgaiLabDirectory {
@@ -90,7 +113,8 @@ function Remove-SgaiLabSecrets {
     Remove-Item Env:SGAI_LAB_SECRET_DIR -ErrorAction SilentlyContinue
 }
 
-function Assert-SgaiNoLabResidue {
+function Get-SgaiLabResidue {
+    # Bu laboratuvar projesinin etiketini taşıyan konteyner, volume ve network adları (salt okunur sorgu).
     param([Parameter(Mandatory)][string]$LabId)
     $project = Get-SgaiProjectName -LabId $LabId
     $label = "com.docker.compose.project=$project"
@@ -98,9 +122,14 @@ function Assert-SgaiNoLabResidue {
     $found += @(docker ps -a --filter "label=$label" --format '{{.Names}}')
     $found += @(docker volume ls --filter "label=$label" --format '{{.Name}}')
     $found += @(docker network ls --filter "label=$label" --format '{{.Name}}')
-    $found = @($found | Where-Object { $_ })
+    return @($found | Where-Object { $_ })
+}
+
+function Assert-SgaiNoLabResidue {
+    param([Parameter(Mandatory)][string]$LabId)
+    $found = @(Get-SgaiLabResidue -LabId $LabId)
     if ($found.Count -gt 0) {
-        throw "Önceki laboratuvar kalıntısı var ($project): $($found -join ', ')"
+        throw "Önceki laboratuvar kalıntısı var ($(Get-SgaiProjectName -LabId $LabId)): $($found -join ', ')"
     }
 }
 
@@ -119,6 +148,12 @@ function Invoke-SgaiLabDown {
     # Bu fonksiyon, standartta tanımlı tek izinli temizlik komutudur.
     param([Parameter(Mandatory)][string]$LabId)
     try {
+        # Laboratuvar hiç kurulmadıysa (ör. RAM kapısında durduysa) silinecek kaynak yoktur; compose down,
+        # henüz üretilmemiş env_file dosyalarını arayıp hata verir ve asıl hatayı gizler. Bu durumda atlanır.
+        if (@(Get-SgaiLabResidue -LabId $LabId).Count -eq 0) {
+            Write-Output "down: no resources of $(Get-SgaiProjectName -LabId $LabId); compose down skipped"
+            return
+        }
         Invoke-SgaiLabCompose -LabId $LabId -Args @('down', '-v', '--remove-orphans')
     }
     finally {

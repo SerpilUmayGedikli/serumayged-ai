@@ -52,10 +52,10 @@ function Invoke-LabContainer {
     $ErrorActionPreference = 'Continue'
     try {
         if ($StdinText -ne '') {
-            $out = $StdinText | & docker exec -i $ContainerId sh -c $Script 2>&1
+            $out = $StdinText | & docker exec -i $ContainerId sh -c (ConvertTo-SgaiNativeArgument $Script) 2>&1
         }
         else {
-            $out = & docker exec $ContainerId sh -c $Script 2>&1
+            $out = & docker exec $ContainerId sh -c (ConvertTo-SgaiNativeArgument $Script) 2>&1
         }
         $code = $LASTEXITCODE
     }
@@ -78,14 +78,14 @@ function Expand-Template {
 
 function Test-LdapBind {
     param([string]$ContainerId, [string]$Dn, [string]$Password)
-    $script = Expand-Template 'read -r PW; ldapwhoami -x -H ldap://localhost -D "{DN}" -w "$PW"'
+    $script = Expand-Template 'read -r PW; PW=$(printf %s "$PW" | tr -d ''\015''); ldapwhoami -x -H ldap://localhost -D "{DN}" -w "$PW"'
     $script = $script.Replace('{DN}', $Dn)
     return Invoke-LabContainer -ContainerId $ContainerId -Script $script -StdinText $Password
 }
 
 function Invoke-RadiusAuth {
     param([string]$ContainerId, [string]$User, [string]$Password)
-    $script = 'read -r PW; radtest "{USER}" "$PW" 127.0.0.1 0 "$SGAI_RADIUS_CLIENT_SECRET"'.Replace('{USER}', $User)
+    $script = 'read -r PW; PW=$(printf %s "$PW" | tr -d ''\015''); radtest "{USER}" "$PW" 127.0.0.1 0 "$SGAI_RADIUS_CLIENT_SECRET"'.Replace('{USER}', $User)
     return Invoke-LabContainer -ContainerId $ContainerId -Script $script -StdinText $Password
 }
 
@@ -112,16 +112,23 @@ function Start-LabUp {
         (Invoke-LabContainer -ContainerId $ldap -Script $probe).Code -eq 0
     }
 
-    $seedScript = 'ldapadd -x -c -H ldap://localhost -D "{ADMIN}" -w "$LDAP_ADMIN_PASSWORD" -f /dev/stdin'.Replace('{ADMIN}', $AdminDn)
+    $seedScript = 'tr -d ''\015'' | ldapadd -x -c -H ldap://localhost -D "{ADMIN}" -w "$LDAP_ADMIN_PASSWORD" -f /dev/stdin'.Replace('{ADMIN}', $AdminDn)
     $seed = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'ldap\seed.ldif')
     $r1 = Invoke-LabContainer -ContainerId $ldap -Script $seedScript -StdinText $seed
-    if ($r1.Code -ne 0) { throw "seed.ldif yüklenemedi (rc=$($r1.Code))" }
+    if ($r1.Code -ne 0) {
+        # ldapadd çıktısı yalnızca DN ve hata metni içerir; parola içermez.
+        ($r1.Output -split "`n" | Select-Object -First 20) | ForEach-Object { Write-Output "ldapadd: $_" }
+        throw "seed.ldif yüklenemedi (rc=$($r1.Code))"
+    }
     $disabled = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'ldap\disabled-ou.ldif')
     $r2 = Invoke-LabContainer -ContainerId $ldap -Script $seedScript -StdinText $disabled
-    if ($r2.Code -ne 0) { throw "disabled-ou.ldif yüklenemedi (rc=$($r2.Code))" }
+    if ($r2.Code -ne 0) {
+        ($r2.Output -split "`n" | Select-Object -First 20) | ForEach-Object { Write-Output "ldapadd: $_" }
+        throw "disabled-ou.ldif yüklenemedi (rc=$($r2.Code))"
+    }
     Write-Output "seed loaded"
 
-    $setPw = 'read -r PW; ldappasswd -x -H ldap://localhost -D "{ADMIN}" -w "$LDAP_ADMIN_PASSWORD" -s "$PW" "{DN}"'
+    $setPw = 'read -r PW; PW=$(printf %s "$PW" | tr -d ''\015''); ldappasswd -x -H ldap://localhost -D "{ADMIN}" -w "$LDAP_ADMIN_PASSWORD" -s "$PW" "{DN}"'
     $targets = @(@{ Dn = $SvcDn; Secret = 'SGAI_LDAP_BIND_PW' })
     foreach ($user in $UserDn.Keys) { $targets += @{ Dn = $UserDn[$user]; Secret = $UserSecret[$user] } }
     foreach ($t in $targets) {
@@ -163,7 +170,7 @@ function Invoke-LabTests {
 
     # S5 svc-radius salt okunur: başka bir kullanıcıyı değiştirme denemesi reddedilmeli
     $svcPw = Get-SgaiLabSecret -LabId $LabId -Name 'SGAI_LDAP_BIND_PW'
-    $writeScript = Expand-Template 'read -r PW; printf "dn: {DN}\nchangetype: modify\nreplace: description\ndescription: svc-write-test\n" | ldapmodify -x -H ldap://localhost -D "{SVC}" -w "$PW"'
+    $writeScript = Expand-Template 'read -r PW; PW=$(printf %s "$PW" | tr -d ''\015''); printf "dn: {DN}\nchangetype: modify\nreplace: description\ndescription: svc-write-test\n" | ldapmodify -x -H ldap://localhost -D "{SVC}" -w "$PW"'
     $writeScript = $writeScript.Replace('{DN}', $UserDn['intern'])
     $r = Invoke-LabContainer -ContainerId $ldap -Script $writeScript -StdinText $svcPw
     Write-SgaiLabResult -Scenario 'S5-svc-readonly' -Pass ($r.Code -ne 0) -Detail "rc=$($r.Code) (yazma reddedilmeli)"

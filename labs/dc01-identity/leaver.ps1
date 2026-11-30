@@ -41,8 +41,8 @@ function Invoke-LdapInContainer {
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        if ($StdinText -ne '') { $out = $StdinText | & docker exec -i $ContainerId sh -c $Script 2>&1 }
-        else { $out = & docker exec $ContainerId sh -c $Script 2>&1 }
+        if ($StdinText -ne '') { $out = $StdinText | & docker exec -i $ContainerId sh -c (ConvertTo-SgaiNativeArgument $Script) 2>&1 }
+        else { $out = & docker exec $ContainerId sh -c (ConvertTo-SgaiNativeArgument $Script) 2>&1 }
         $code = $LASTEXITCODE
     }
     finally { $ErrorActionPreference = $previous }
@@ -72,7 +72,7 @@ $groupDns = Get-DnValues $groupsOut.Output
 $groupsOk = ($groupsOut.Code -eq 0)
 foreach ($group in $groupDns) {
     $ldif = "dn: $group`nchangetype: modify`ndelete: member`nmember: $UserDn`n"
-    $mod = Invoke-LdapInContainer -ContainerId $ldap -Script ('ldapmodify ' + $adminAuth + ' -f /dev/stdin') -StdinText $ldif
+    $mod = Invoke-LdapInContainer -ContainerId $ldap -Script ('tr -d ''\015'' | ldapmodify ' + $adminAuth + ' -f /dev/stdin') -StdinText $ldif
     if ($mod.Code -ne 0) { $groupsOk = $false; break }
 }
 Write-Audit -Step 'remove-groups' -Ok $groupsOk
@@ -80,7 +80,7 @@ if (-not $groupsOk) { exit 1 }
 
 # Adım 2: parolayı rastgele, kaydedilmeyen bir değere çevir
 $newPw = [guid]::NewGuid().ToString('N')
-$pwOut = Invoke-LdapInContainer -ContainerId $ldap -Script ('read -r PW; ldappasswd -x -H ldap://localhost -D "' + $AdminDn + '" -w "$LDAP_ADMIN_PASSWORD" -s "$PW" "' + $UserDn + '"') -StdinText $newPw
+$pwOut = Invoke-LdapInContainer -ContainerId $ldap -Script ('read -r PW; PW=$(printf %s "$PW" | tr -d ''\015''); ldappasswd -x -H ldap://localhost -D "' + $AdminDn + '" -w "$LDAP_ADMIN_PASSWORD" -s "$PW" "' + $UserDn + '"') -StdinText $newPw
 $newPw = $null
 Write-Audit -Step 'rotate-password' -Ok ($pwOut.Code -eq 0)
 if ($pwOut.Code -ne 0) { exit 1 }
