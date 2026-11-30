@@ -16,11 +16,11 @@ Zero-additional-budget, hybrid enterprise infrastructure and AI engineering labo
 
 This is a **junior-level portfolio and learning project**, not a production system. It documents how an enterprise-style infrastructure and AI lab *could* be designed and operated on one constrained Windows 11 laptop. The 11 `SGAI-*` server names are **logical identities** used for planning (roles, zones, resource budgets); they are not 11 virtual machines or running servers.
 
-Repository status: local only (not published, no remote). Release decisions are tracked in [public repository readiness](docs/project/public-repository-readiness.md).
+Repository status: pushed to a **private** GitHub repository on 2026-12-01 (default branch `main`); there is no public release, and until that date the repository was local only. Release decisions are tracked in [public repository readiness](docs/project/public-repository-readiness.md).
 
 ## Delivery status
 
-**Phases 00–20 are complete as static, offline-validated design and portfolio artifacts. Phase 21 (operational readiness) is in progress: nothing is deployed.** The only thing ever executed for real is a small synthetic scikit-learn demo (local batch run and in-process handler test). Docker Desktop, PostgreSQL, Nginx, Prometheus, Grafana and Loki have never been started from this repository; their Compose files and configurations are `STATICALLY_VALIDATED` (parsed and checked by offline tests), which is **not** the same as tested at runtime. No VM, Kubernetes cluster, cloud resource, SOC or production AI runtime exists.
+**Phases 00–20 are complete as static, offline-validated design and portfolio artifacts. Phase 21 (operational readiness) is in progress: nothing is deployed.** The runs so far are local lab runs, not deployments: a small synthetic scikit-learn demo (local batch run and in-process handler test); Loki on Docker Desktop (Phase 21.23, `RUNTIME_PARTIAL`); the Alloy, Loki and Grafana log pipeline (Phase 21.24, `PIPELINE_PARTIAL`); and a PostgreSQL + Restic disaster-recovery drill (Phase 21.28, `DRILL_PASS`, lab only). Nginx (SGAI-WEB01), a Prometheus scrape run and the identity, alerting and VPN labs have not been run; their Compose files and configurations are `STATICALLY_VALIDATED` (parsed and checked by offline tests), which is **not** the same as tested at runtime. Current status per phase: the [master tracker](docs/project/master-execution-tracker.md). No VM, Kubernetes cluster, cloud resource, SOC or production AI runtime exists.
 
 | Label | Meaning |
 |---|---|
