@@ -10,7 +10,7 @@ Phase 01 created repository-local scripts, documentation and isolated tests only
 | --- | --- |
 | Repository / branch | Current workspace; `master`; Phase 00 files were uncommitted before this phase |
 | WSL distribution | Ubuntu 24.04.3 LTS, WSL version 2 |
-| User / privilege | `srplg` (UID 1000); member of `sudo`, but no privileged command was executed |
+| User / privilege | regular WSL user (UID 1000; name masked under REL-04 on 2026-12-01); member of `sudo`, but no privileged command was executed |
 | systemd | Present and PID 1; `systemctl is-system-running` returned `running` |
 | OpenSSH | Client installed (OpenSSH 9.6p1); `sshd` server binary absent |
 | Root disk / memory at inspection | 1007G filesystem, 1% used; 7.6 GiB visible WSL memory, 4.1 GiB available |

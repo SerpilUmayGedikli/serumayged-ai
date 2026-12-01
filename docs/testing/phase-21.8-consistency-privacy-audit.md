@@ -11,7 +11,7 @@ Bu faz commit, `git add`, push, remote ekleme, geçmiş değişikliği, dosya si
 |---|---|
 | Mimari tutarlılık | Temel yapı tutarlı: `10.30.0.0/16`, 9 VLAN, DNS/IP planı, domain, NetBIOS, Docker ağ adları (37 otomatik kontrol PASS). 6 kanıtlı küçük çelişki düzeltildi; 9 çelişki **karar gerektirdiği için açık bırakıldı**. |
 | Dokümantasyon | README ve merkezi durum belgeleri güncellendi; eski "uncommitted" ifadeleri düzeltildi; hiçbir servis `DEPLOYED` değil. |
-| Gizlilik | Gizli bilgi, mutlak yol, e-posta, telefon, token yok. İki yerde yerel kimlik bilgisi (`srplg`, bilgisayar adı) ve commit metadata'sında ad + GitHub noreply adresi var; kullanıcı kararı gerektiriyor. |
+| Gizlilik | Gizli bilgi, mutlak yol, e-posta, telefon, token yok. İki yerde yerel kimlik bilgisi (WSL kullanıcı adı, bilgisayar adı; değerler 2026-12-01'de REL-04 kararıyla bu belgeden de maskelendi) ve commit metadata'sında ad + GitHub noreply adresi var; kullanıcı kararı gerektiriyor. |
 | Testler | İstenen 6 test ve tüm diğer testler PASS (çalışma ağacında). |
 | Git | Hiçbir commit/stage yapılmadı; 14 dosya değiştirildi (tracker dahil), 1 dosya oluşturuldu (bu rapor). |
 | Public paylaşım | **Henüz hazır değil:** lisans yok, birkaç karar açık (aşağıda). Teknik olarak engelleyici gizli bilgi yok. |
@@ -89,7 +89,7 @@ Gerçek bir gizli değer bulunmadı; aşağıda yalnızca dosya yolu ve risk tü
 | P8 | INFORMATIONAL | özel ağ adresi | `docs/testing/phase-02-validation.md` | `192.168.65.254` Docker Desktop iç ağ geçidi (RFC1918); `10.30.x.x` kurgusal. Gerçek/halka açık IP yok. |
 
 Temiz çıkan taramalar: mutlak Windows/WSL/kullanıcı dizin yolları (0), e-posta adresleri (0), telefon numaraları (0), API anahtarı/token/parola/özel anahtar desenleri (0; 490 dosya), takip edilen `.env` veya anahtar dosyası (0), uzun karma/token benzeri dizgiler (0), gerçek parola içeren `.env.example` (0). Gerçek `.env` dosyaları Git tarafından ignore ediliyor.
-Geçmiş notu: `srplg` ve bilgisayar adı geçmiş commit'lerde bulunduğundan, dosyaları bugün düzenlemek geçmişten kaldırmaz. Gizlilik önemliyse seçenekler: kabul etmek, ya da yayın için temiz bir geçmişle yeni repo başlatmak (ayrı bir karar; bu fazda yapılmadı).
+Geçmiş notu: WSL kullanıcı adı ve bilgisayar adı geçmiş commit'lerde bulunduğundan, dosyaları bugün düzenlemek geçmişten kaldırmaz. Gizlilik önemliyse seçenekler: kabul etmek, ya da yayın için temiz bir geçmişle yeni repo başlatmak (ayrı bir karar; bu fazda yapılmadı).
 
 ## 9. Dokümantasyon düzeltmeleri (yapılanlar)
 

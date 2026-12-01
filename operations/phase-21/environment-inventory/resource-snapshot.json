@@ -3,7 +3,7 @@
     "cpu_count": 20,
     "disk_free_mib": 155528,
     "disk_total_mib": 975168,
-    "hostname": "Sumayy",
+    "hostname": "REDACTED (REL-04, 2026-12-01: masked in the working tree; the original value remains in Git history)",
     "memory_available_mib": 460,
     "memory_total_mib": 16074,
     "platform": "Windows-11-10.0.26300-SP0"

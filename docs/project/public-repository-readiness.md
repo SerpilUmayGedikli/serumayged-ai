@@ -1,6 +1,8 @@
 # Public Repository Readiness and Release Decision Gate (Phase 21.9, updated Phase 21.10)
 
-**Status: NOT READY for a public push - the owner decisions REL-01 ... REL-07 below are open.** This is a governance document: it contains options, trade-offs and recommendations, **not decisions**. No `LICENSE`, `SECURITY.md` or `CONTRIBUTING.md` exists or was created; no file was anonymised; no remote was added; nothing was pushed; the commit history was not touched. It is not legal advice.
+**Status (2026-12-01): NOT READY for a public switch.** The repository is on a **private** GitHub remote (branch `main`). The owner decided REL-01, REL-02, REL-03, REL-04, REL-05 and REL-07 (recorded in section 10); REL-06 is decided only for `LICENSE` - `SECURITY.md` and `CONTRIBUTING.md` are still open - and the final public-switch approval (checklist row 16) is not given. Sections 1-9 below are the Phase 21.9/21.10/21.13 analysis, kept as written; where they say "no decision", "no `LICENSE`" or "no remote", section 10 supersedes them.
+
+Original status line (Phase 21.10): **NOT READY for a public push - the owner decisions REL-01 ... REL-07 below are open.** This is a governance document: it contains options, trade-offs and recommendations, **not decisions**. No `LICENSE`, `SECURITY.md` or `CONTRIBUTING.md` exists or was created; no file was anonymised; no remote was added; nothing was pushed; the commit history was not touched. It is not legal advice.
 Inputs: `docs/testing/phase-21.8-consistency-privacy-audit.md` (findings P1-P8), `architecture/architecture-decisions/architecture-decision-register.md`. This checklist covers **publishing the repository only**; local infrastructure deployment has its own checklist in `docs/project/deployment-readiness-matrix.md` and the two must not be mixed.
 
 ## 1. Where the repository stands
@@ -96,24 +98,24 @@ Labels: `PASS` (verified, with evidence), `FAIL`, `PENDING` (needs an owner deci
 
 | # | Category | Status | Evidence / what is missing |
 |---|---|---|---|
-| 1 | Licence decision | PENDING | no `LICENSE`; REL-01 |
+| 1 | Licence decision | PASS | REL-01 decided 2026-12-01: MIT; `LICENSE` added |
 | 2 | Privacy scan (secrets, absolute paths, e-mail, phone numbers) | PASS | tracked files scanned; 0 hits |
-| 3 | Personal identifiers (computer name, WSL user name, author metadata, other local project names) | PENDING | present in the tree and history; REL-04 |
-| 4 | Git history policy | PENDING | REL-02 |
-| 5 | `Co-Authored-By` policy and AI-assistance statement | PENDING | REL-03 |
+| 3 | Personal identifiers (computer name, WSL user name, author metadata, other local project names) | PASS | REL-04 decided 2026-12-01: computer name and WSL user name masked in the working tree, `resource-monitor.py` writes a fixed label; old values remain in history (accepted under REL-02); author name and other local project names kept as they are |
+| 4 | Git history policy | PASS | REL-02 decided 2026-12-01: history kept as is, no rewrite |
+| 5 | `Co-Authored-By` policy and AI-assistance statement | PASS | REL-03 decided 2026-12-01: trailers kept; README "AI assistance" section added |
 | 6 | README accuracy | PASS | states junior portfolio, logical servers, static vs runtime validation and current phase; re-check after any decision that changes it (for example an AI-assistance statement) |
 | 7 | Architecture decision status | PENDING | `ADR-P21-001...009` APPROVED and applied; `ADR-P21-010` (backup flow direction) and `ADR-P21-011` (Restic prerequisites) `NEEDS_USER_APPROVAL`; the real-network collision check for `10.30.80.10` is not done and nothing claims the address is free |
 | 8 | Tests pass in a clean clone | PASS | real clone of the last Phase 21.9 commit: 17 test files, 6 validators; repeat on the final commit before publishing |
 | 9 | CI readiness | PENDING | plan only (`docs/project/ci-readiness-plan.md`); CI itself `NOT_RUN` (no remote) |
 | 10 | Secret scan | PASS | same scan as row 2; repeat on the final commit |
 | 11 | Source code and artifact check | PASS | no binaries, model weights, datasets or databases tracked; local artifacts (`ai/phase-21-demo/artifacts/`) are ignored; no real `.env` tracked |
-| 12 | Supporting documents (`SECURITY.md`, `CONTRIBUTING.md`) | PENDING | REL-06 |
-| 13 | Repository branch name | PENDING | REL-05 |
-| 14 | GitHub remote (private first) | PENDING | none exists; REL-07; no account or repository is assumed |
-| 15 | Hosting-side features (secret scanning, push protection, branch protection) | NOT_APPLICABLE until a remote exists | review after creation |
+| 12 | Supporting documents (`SECURITY.md`, `CONTRIBUTING.md`) | PENDING | REL-06: `LICENSE` done; `SECURITY.md` and `CONTRIBUTING.md` not decided |
+| 13 | Repository branch name | PASS | REL-05 decided 2026-11-30: `main` |
+| 14 | GitHub remote (private first) | PASS | REL-07 decided 2026-11-30: private remote created and pushed on 2026-12-01 |
+| 15 | Hosting-side features (secret scanning, push protection, branch protection) | PENDING | the remote exists; these settings have not been reviewed |
 | 16 | Final owner approval before the first push | PENDING | explicit approval required |
 
-Overall: **not ready** - 10 of 16 rows are `PENDING`, 5 `PASS`, 1 `NOT_APPLICABLE`, none `FAIL`; the technical content is clean, the open items are owner decisions.
+Overall (2026-12-01): **not ready for a public switch** - 5 of 16 rows are `PENDING` (7 architecture decisions, 9 CI, 12 supporting documents, 15 hosting-side features, 16 final approval), 11 `PASS`, none `FAIL`. Phase 21.10 count, kept for reference: 10 `PENDING`, 5 `PASS`, 1 `NOT_APPLICABLE`.
 
 ## 8. Verification commands to repeat just before publishing (read-only)
 
@@ -121,7 +123,7 @@ Working-tree status and `git diff --check`; the full offline test loop in a fres
 
 ## 9. Decisions requested from the owner (REL-01 ... REL-07)
 
-All are `NEEDS_USER_APPROVAL`; none has been taken on the owner's behalf.
+The table below is the original request (Phase 21.10). The owner's answers are in section 10; none was taken on the owner's behalf.
 
 | Id | Decision | Options (section) | Recommendation | Effect if undecided |
 |---|---|---|---|---|
@@ -134,3 +136,17 @@ All are `NEEDS_USER_APPROVAL`; none has been taken on the owner's behalf.
 | REL-07 | Remote and visibility sequence | private first then public / public directly | private first, run section 8, then decide | no remote |
 
 Sequence once all are decided: apply decisions in separate reviewed changes -> repeat section 8 on the final commit -> create the remote as private -> push -> check rendering and CI -> switch to public only with explicit approval.
+
+## 10. Owner decisions (recorded 2026-11-30 and 2026-12-01)
+
+The owner chose each option below in the session; the agent applied them and did not decide anything on the owner's behalf.
+
+| Id | Decision | Applied as | Still open |
+|---|---|---|---|
+| **REL-01** | MIT; copyright line "Serpil Umay Gedikli" (the project owner named in `CLAUDE.md` and the portal) | `LICENSE` added; README "License" section | separate content licence for `docs/training/` not chosen (optional) |
+| **REL-02** | keep the history as is; no rewrite, no clean-history repository | nothing to change | - |
+| **REL-03** | keep the `Co-Authored-By` trailers and add a README statement | README "AI assistance" section (agent draft; the owner may reword it) | - |
+| **REL-04** | mask the local identifiers in the working tree | computer name in `operations/phase-21/environment-inventory/resource-snapshot.json` replaced by a REDACTED note; `resource-monitor.py` writes `lab-host` unless `--show-hostname` is passed; WSL user name masked in `docs/testing/phase-01-validation.md` and in the Phase 21.8 audit record; test `tests/phase_21/test_release_decisions.py` | the old values stay in Git history (accepted under REL-02); the Git author name and the names of other local projects were not part of this decision and are unchanged |
+| **REL-05** | `main` (2026-11-30) | branch pushed as `main` | - |
+| **REL-06** | `LICENSE` only | `LICENSE` added | `SECURITY.md`, `CONTRIBUTING.md` |
+| **REL-07** | private remote first (2026-11-30) | private GitHub repository, pushed 2026-12-01 | public switch only with a separate, explicit approval |

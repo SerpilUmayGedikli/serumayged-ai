@@ -1,4 +1,8 @@
-"""Read-only, dependency-free local resource snapshot for Phase 21."""
+"""Read-only, dependency-free local resource snapshot for Phase 21.
+
+Privacy (REL-04, 2026-12-01): the real computer name is not recorded by default; the snapshot carries the fixed
+label HOST_LABEL instead. Pass --show-hostname to record the real name for a local, uncommitted check.
+"""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +16,8 @@ import subprocess
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
+
+HOST_LABEL = "lab-host"
 
 
 @dataclass(frozen=True)
@@ -50,18 +56,20 @@ def docker_client_version() -> str | None:
     return result.stdout.strip() or None
 
 
-def capture(path: Path) -> dict[str, Any]:
+def capture(path: Path, show_hostname: bool = False) -> dict[str, Any]:
     usage = shutil.disk_usage(path.anchor)
     available, total = windows_memory()
-    snapshot = Snapshot(os.cpu_count() or 0, usage.free // 1024**2, usage.total // 1024**2, socket.gethostname(), available, total, platform.platform())
+    host = socket.gethostname() if show_hostname else HOST_LABEL
+    snapshot = Snapshot(os.cpu_count() or 0, usage.free // 1024**2, usage.total // 1024**2, host, available, total, platform.platform())
     return {"snapshot": asdict(snapshot), "docker_client_version": docker_client_version(), "scope": "read-only"}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Capture read-only local resource facts.")
     parser.add_argument("--output", type=Path, help="Optional repository-local JSON evidence path")
+    parser.add_argument("--show-hostname", action="store_true", help=f"Record the real computer name instead of '{HOST_LABEL}' (do not commit such output)")
     args = parser.parse_args()
-    report = capture(Path.cwd())
+    report = capture(Path.cwd(), show_hostname=args.show_hostname)
     encoded = json.dumps(report, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

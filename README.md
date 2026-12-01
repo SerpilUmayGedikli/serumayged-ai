@@ -68,3 +68,11 @@ Server names follow `SGAI-<UPPERCASE-ALPHANUMERIC-ROLE><two-digit-number>` (for 
 ## Safe next implementation step
 
 After review, select one approved, low-resource runtime profile and apply the relevant deployment roadmap with an owner, change window, rollback plan, secrets management, private connectivity, monitoring and backup/restore evidence. Do not start implementation automatically.
+
+## AI assistance
+
+This project was built with the help of AI coding assistants (Claude models by Anthropic). The owner set the goals, scope and architecture rules, reviewed the results and made every decision; the assistants drafted documents, configurations, scripts and tests. The `Co-Authored-By` lines in the commit history record which assistant model was used for each commit. All runtime claims in this repository rest on recorded evidence, not on the assistants' statements.
+
+## License
+
+[MIT](LICENSE). The licence covers the repository content; it does not change the status of any service (nothing is deployed).
