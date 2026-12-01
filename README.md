@@ -16,7 +16,7 @@ Zero-additional-budget, hybrid enterprise infrastructure and AI engineering labo
 
 This is a **junior-level portfolio and learning project**, not a production system. It documents how an enterprise-style infrastructure and AI lab *could* be designed and operated on one constrained Windows 11 laptop. The 11 `SGAI-*` server names are **logical identities** used for planning (roles, zones, resource budgets); they are not 11 virtual machines or running servers.
 
-Repository status: pushed to a **private** GitHub repository on 2026-12-01 (default branch `main`); there is no public release, and until that date the repository was local only. Release decisions are tracked in [public repository readiness](docs/project/public-repository-readiness.md).
+Repository status: visible on GitHub as a **public** repository since 2026-12-01 (default branch `main`; pushed privately first the same day); there is no tagged release, and until that date the repository was local only. Release decisions are tracked in [public repository readiness](docs/project/public-repository-readiness.md).
 
 ## Delivery status
 

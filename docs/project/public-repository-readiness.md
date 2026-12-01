@@ -1,6 +1,6 @@
 # Public Repository Readiness and Release Decision Gate (Phase 21.9, updated Phase 21.10)
 
-**Status (2026-12-01): all owner decisions REL-01 ... REL-07 are taken and applied (section 10); the owner approved the public switch in chat on 2026-12-01, to be done after the section 8 checks on the final commit.** Until that switch the GitHub remote (branch `main`) is private. Sections 1-9 below are the Phase 21.9/21.10/21.13 analysis, kept as written; where they say "no decision", "no `LICENSE`" or "no remote", section 10 supersedes them.
+**Status (2026-12-01): public.** All owner decisions REL-01 ... REL-07 are taken and applied (section 10). After the section 8 checks passed on commit `57a61bf` (clean clone: 28 test files and `tests/final_validation.py` PASS; secret scan of the tracked tree and of every commit in history: 0 hits), the owner switched the GitHub repository from private to public on 2026-12-01 (approved in chat; the owner confirmed the GitHub password prompt). Hosting-side settings enabled the same day: private vulnerability reporting, secret scanning, push protection, and the branch ruleset `protect-main` on the default branch (restrict deletions, block force pushes; no pull-request requirement, so direct pushes still work). Sections 1-9 below are the Phase 21.9/21.10/21.13 analysis, kept as written; where they say "no decision", "no `LICENSE`" or "no remote", section 10 supersedes them.
 
 Original status line (Phase 21.10): **NOT READY for a public push - the owner decisions REL-01 ... REL-07 below are open.** This is a governance document: it contains options, trade-offs and recommendations, **not decisions**. No `LICENSE`, `SECURITY.md` or `CONTRIBUTING.md` exists or was created; no file was anonymised; no remote was added; nothing was pushed; the commit history was not touched. It is not legal advice.
 Inputs: `docs/testing/phase-21.8-consistency-privacy-audit.md` (findings P1-P8), `architecture/architecture-decisions/architecture-decision-register.md`. This checklist covers **publishing the repository only**; local infrastructure deployment has its own checklist in `docs/project/deployment-readiness-matrix.md` and the two must not be mixed.
@@ -106,16 +106,16 @@ Labels: `PASS` (verified, with evidence), `FAIL`, `PENDING` (needs an owner deci
 | 6 | README accuracy | PASS | states junior portfolio, logical servers, static vs runtime validation and current phase; re-check after any decision that changes it (for example an AI-assistance statement) |
 | 7 | Architecture decision status | PASS | ADR-P21-010 and ADR-P21-011 APPROVED by the owner on 2026-12-01 (planning only), after `ADR-P21-001...009` (APPROVED and applied 2026-11-16); still true: the real-network collision check for `10.30.80.10` is not done and nothing claims the address is free |
 | 8 | Tests pass in a clean clone | PASS | real clone of the last Phase 21.9 commit: 17 test files, 6 validators; repeat on the final commit before publishing |
-| 9 | CI readiness | PENDING | plan only (`docs/project/ci-readiness-plan.md`); CI itself `NOT_RUN` (no remote) |
+| 9 | CI readiness | PASS | both workflows (`offline-validation`, `automation-validation`) ran on GitHub for every push since 2026-12-01 and passed, last on `57a61bf` (runs #4); earlier state: plan only, `NOT_RUN` |
 | 10 | Secret scan | PASS | same scan as row 2; repeat on the final commit |
 | 11 | Source code and artifact check | PASS | no binaries, model weights, datasets or databases tracked; local artifacts (`ai/phase-21-demo/artifacts/`) are ignored; no real `.env` tracked |
 | 12 | Supporting documents (`SECURITY.md`, `CONTRIBUTING.md`) | PASS | REL-06 decided 2026-12-01: both added |
 | 13 | Repository branch name | PASS | REL-05 decided 2026-11-30: `main` |
 | 14 | GitHub remote (private first) | PASS | REL-07 decided 2026-11-30: private remote created and pushed on 2026-12-01 |
-| 15 | Hosting-side features (secret scanning, push protection, branch protection) | PENDING | the remote exists; these settings have not been reviewed |
-| 16 | Final owner approval before the first push | PENDING | explicit approval required |
+| 15 | Hosting-side features (secret scanning, push protection, branch protection) | PASS | enabled 2026-12-01: private vulnerability reporting, secret scanning, push protection, ruleset `protect-main` (no deletion, no force push on `main`); Dependabot and CodeQL left off (no dependency manifest; static repository) |
+| 16 | Final owner approval before the first push | PASS | private push approved 2026-11-30; public switch approved in chat and done on 2026-12-01 |
 
-Overall (2026-12-01, before the public switch): 3 of 16 rows are `PENDING` (9 CI, 15 hosting-side features, 16 final approval), 13 `PASS`, none `FAIL`; the owner approved the public switch in chat on 2026-12-01, subject to the section 8 checks on the final commit. Phase 21.10 count, kept for reference: 10 `PENDING`, 5 `PASS`, 1 `NOT_APPLICABLE`.
+Overall (2026-12-01, after the public switch): 16 of 16 rows `PASS`, none `FAIL`. Phase 21.10 count, kept for reference: 10 `PENDING`, 5 `PASS`, 1 `NOT_APPLICABLE`.
 
 ## 8. Verification commands to repeat just before publishing (read-only)
 

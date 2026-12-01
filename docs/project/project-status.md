@@ -37,7 +37,7 @@ No phase or service is DEPLOYED. The design/documentation program (phases 00-20)
 
 ### Repository and release status (central pointer, Phase 21.10)
 
-The repository is local only: **no remote, nothing pushed**, public release not decided. Release decisions, the release checklist and the privacy findings: `docs/project/public-repository-readiness.md`. Architecture decisions and their status (`ADR-P21-001...009` APPROVED and applied; `ADR-P21-010` flow direction and `ADR-P21-011` Restic prerequisites awaiting the owner): `architecture/architecture-decisions/README.md`. Local deployment checklist: `docs/project/deployment-readiness-matrix.md`. Git history and test status are always read from `git log` and a fresh clone rather than copied into documents.
+Repository: public on GitHub since 2026-12-01 (pushed privately first the same day; before that it was local only, with no remote); all release decisions REL-01 ... REL-07 are taken. Release decisions, the release checklist and the privacy findings: `docs/project/public-repository-readiness.md`. Architecture decisions and their status (`ADR-P21-001...009` APPROVED and applied; `ADR-P21-010` flow direction and `ADR-P21-011` Restic planning prerequisites APPROVED on 2026-12-01, nothing installed): `architecture/architecture-decisions/README.md`. Local deployment checklist: `docs/project/deployment-readiness-matrix.md`. Git history and test status are always read from `git log` and a fresh clone rather than copied into documents.
 
 ### Current service state (consolidated 2026-11-09, Phase 21.8)
 
