@@ -194,16 +194,49 @@ def _parse_node(lines: list[tuple[int, str]], pos: int, indent: int) -> tuple[ob
     return _parse_map(lines, pos, indent)
 
 
+_BLOCK_HEADER = re.compile(r"(?:-|.*?:)\s+([|>])([-+]?)")
+
+
+def _block_scalar(raw_lines: list[str], start: int, indent: int, style: str, chomp: str) -> tuple[str, int]:
+    """Collect a literal (|) or folded (>) block scalar that follows a header line; returns (text, next index)."""
+    body: list[str] = []
+    pos = start
+    while pos < len(raw_lines):
+        raw = raw_lines[pos]
+        if raw.strip() and len(raw) - len(raw.lstrip(" ")) <= indent:
+            break
+        body.append(raw.rstrip())
+        pos += 1
+    while body and not body[-1]:
+        body.pop()
+    if not body:
+        return "", pos
+    cut = min(len(b) - len(b.lstrip(" ")) for b in body if b)
+    body = [b[cut:] for b in body]
+    text = "\n".join(body) if style == "|" else " ".join(b for b in body if b)
+    return (text if chomp == "-" else text + "\n"), pos
+
+
 def parse_compose_subset(text: str) -> dict:
     lines: list[tuple[int, str]] = []
-    for raw in text.splitlines():
+    raw_lines = text.splitlines()
+    pos = 0
+    while pos < len(raw_lines):
+        raw = raw_lines[pos]
+        pos += 1
         cleaned = _strip_comment(raw)
         if not cleaned.strip() or cleaned.strip() == "---":
             continue
         indent = len(cleaned) - len(cleaned.lstrip(" "))
         if "\t" in cleaned[:indent]:
             raise YamlSubsetError("tab indentation is not supported")
-        lines.append((indent, cleaned.strip()))
+        content = cleaned.strip()
+        header = _BLOCK_HEADER.fullmatch(content)
+        if header:
+            # "key: |", "- |", "key: >-": the block body is kept verbatim (no comment stripping) as one quoted scalar
+            value, pos = _block_scalar(raw_lines, pos, indent, header.group(1), header.group(2))
+            content = content[:header.start(1)] + '"' + value + '"'
+        lines.append((indent, content))
     if not lines:
         return {}
     node, pos = _parse_node(lines, 0, lines[0][0])
