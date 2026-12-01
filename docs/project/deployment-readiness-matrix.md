@@ -24,7 +24,7 @@ Allowed statuses: `READY_FOR_REVIEW`, `BLOCKED_RESOURCE_LIMIT`, `BLOCKED_DEPENDE
 | SGAI-WEB01 | `READY_FOR_REVIEW` | smallest footprint; H1 (healthcheck Host) fixed statically and C1 (ignored files) fixed and committed in Phase 21.5; real Nginx behaviour still unverified |
 | SGAI-DB01 | `BLOCKED_RESOURCE_LIMIT` | 1 GiB limit vs 768 MiB available; design defects H2 |
 | SGAI-MON01 | `BLOCKED_RESOURCE_LIMIT` | ~896 MiB limits vs 768 MiB available; design gaps H3 |
-| SGAI-BKP01 | `BLOCKED_DEPENDENCY` | no tool installed, no target, nothing to back up yet; address `10.30.80.10` assigned (PLANNED; not checked on any real network) and Restic is the primary *candidate*, not selected or installed (ADR-P21-001/002, 2026-11-16; open: ADR-P21-010 flow direction, ADR-P21-011 prerequisites) |
+| SGAI-BKP01 | `BLOCKED_DEPENDENCY` | no tool installed, no target, nothing to back up yet; address `10.30.80.10` assigned (PLANNED; not checked on any real network) and Restic is the primary *candidate*, not selected or installed (ADR-P21-001/002, 2026-11-16; ADR-P21-010 flow direction and ADR-P21-011 planning prerequisites approved 2026-12-01: no cross-zone rule on one laptop, external drive as target, password manager plus offline copy for the key; the drive is not available yet and nothing is installed) |
 | SGAI-AI01 | `READY_FOR_REVIEW` (local, no Docker) | small demo; port bind needs approval |
 | SGAI-MLO01 | `NOT_READY` | no configuration exists; MLflow absent |
 | SGAI-DC01 | `BLOCKED_RESOURCE_LIMIT` | 3-4 GB VM; no VM host on Windows Home (also dependency-blocked) |
@@ -169,7 +169,7 @@ This is the checklist for starting **any** service on this laptop. It is separat
 | 3 | One service at a time (heavy profiles are sequential; first candidate SGAI-WEB01) | PENDING | order in "Sequencing recommendation" |
 | 4 | Explicit owner approval per service and per action (image pull, network, volume, container, published port) | PENDING | no approval has been given |
 | 5 | Local `.env` files and secrets outside Git (`POSTGRES_PASSWORD`, `GRAFANA_ADMIN_PASSWORD`; no secret in Compose or docs) | PENDING | only `.env.example` placeholders exist; real `.env` files are ignored by Git |
-| 6 | Backup and restore plan before any persistent data (database) | PENDING | tool not selected (ADR-P21-011), flow direction undecided (ADR-P21-010), no restore ever run |
+| 6 | Backup and restore plan before any persistent data (database) | PENDING | flow direction and Restic planning prerequisites approved 2026-12-01 (ADR-P21-010, ADR-P21-011); Restic not installed on the host, external drive not available, no restore outside the Phase 21.28 lab drill |
 | 7 | Rollback plan: `stop` first; `down` without `-v` only on approval; volumes never deleted or pruned without separate approval | PENDING | recorded per service above; registry covers web, database and the ML demo only; the SGAI-WEB01 record is statically tested since Phase 21.20 (`tests/phase_21/test_web01_rollback_config.py`), never executed |
 | 8 | Runtime healthcheck verified (WEB01 Host header, `pg_isready` over TCP, Prometheus/Grafana endpoints) | NOT_RUN | healthchecks exist only as static configuration |
 | 9 | Existing non-SERUMAYGED resources (Supabase/fitlog) left untouched; no prune | PENDING | applies to every step |

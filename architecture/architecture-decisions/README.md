@@ -35,8 +35,8 @@ Last reviewed: Phase 21.10. This directory holds every architecture decision rec
 | ADR-P21-007 | Database access versus Compose | APPROVED 2026-11-16 | register |
 | ADR-P21-008 | SEC01 / AUTO01 | APPROVED 2026-11-16 | register |
 | ADR-P21-009 | Nginx names versus DNS | APPROVED 2026-11-16 | register |
-| ADR-P21-010 | Direction of the backup flow (FW-004) | NEEDS_USER_APPROVAL | register |
-| ADR-P21-011 | Restic adoption prerequisites | NEEDS_USER_APPROVAL | register |
+| ADR-P21-010 | Direction of the backup flow (FW-004) | APPROVED 2026-12-01 | register |
+| ADR-P21-011 | Restic adoption prerequisites | APPROVED 2026-12-01 (planning only) | register |
 | ADR-P21-012 | SGAI-MON01 logging pipeline (Alloy, Loki access, Grafana edge) | APPROVED 2026-11-18 | register, section 15 |
 | ADR-P21-013 | Agent-assisted infrastructure ontology (RDF/SHACL, deterministic agents) | NEEDS_USER_APPROVAL | register, section 16 |
 

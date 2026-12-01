@@ -14,7 +14,7 @@ HTTPS is only Corporate→DMZ unless an approved exception exists. SSH/RDP only 
 Notes (Phase 21.9 decisions, approved 2026-11-16):
 
 - **FW-003** source *AI & Research* means VLAN 40 **research clients**. SGAI-AI01 (`10.30.20.13`) and SGAI-MLO01 (`10.30.20.14`) are servers in the Server Network (VLAN 20) and are not covered by FW-003 (ADR-P21-005).
-- **FW-004:** TCP 8007 (Proxmox Backup Server) was removed from the default rule; it applies only if PBS is ever chosen (ADR-P21-002). Restic is the single primary candidate. **The direction of FW-004 is unresolved** (it is written Backup -> Server, i.e. pull, while the database diagram implies the database side initiating, and the destination covers only Server VLAN 20): `ADR-P21-010` (`NEEDS_USER_APPROVAL`) lists the evidence and options; until the owner decides, the rule stays as written and must not be read as decided.
+- **FW-004:** TCP 8007 (Proxmox Backup Server) was removed from the default rule; it applies only if PBS is ever chosen (ADR-P21-002). Restic is the single primary candidate. The direction of FW-004 was unresolved until 2026-12-01 (it is written Backup -> Server, i.e. pull, while the database diagram implies the database side initiating, and the destination covers only Server VLAN 20). `ADR-P21-010` was `APPROVED` by the owner on 2026-12-01: no cross-zone backup rule while all servers share one laptop; once SGAI-BKP01 is a separate host, FW-004 is to be rewritten as push rules `<source zone> -> Backup VLAN 80` (SFTP 22 or HTTPS 443 depending on the repository backend). The rule text above is kept until that rewrite and is not an active rule.
 
 ## Planned flows (PLANNED - not active rules, not in `network-plan.json`)
 

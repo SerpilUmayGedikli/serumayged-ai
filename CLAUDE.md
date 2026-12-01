@@ -48,7 +48,7 @@ Bu tablo, ADR ile değiştirilmedikçe geçerlidir.
 | İzleme | Prometheus, Grafana, Loki, Alloy, Alertmanager | Loki ve Alloy/Grafana hattı kısmi runtime; Alertmanager planlı |
 | Log toplama | Grafana Alloy (Promtail yerine, Promtail EOL) | Yapılandırma statik; pipeline kısmi |
 | Kimlik | Samba AD (tasarım), OpenLDAP + FreeRADIUS (laboratuvar) | AD `DESIGNED`; laboratuvar planlı (21.30) |
-| Yedekleme | Restic (birincil aday), pg_dump, Proxmox Backup Server (ileri) | ADR-P21-010/011 onay bekliyor; DR tatbikatı lab kanıtı |
+| Yedekleme | Restic (birincil aday), pg_dump, Proxmox Backup Server (ileri) | ADR-P21-010/011 onaylandı (2026-12-01; yalnızca planlama, kurulum yok); DR tatbikatı lab kanıtı |
 | E-posta | Postfix / Dovecot | `DESIGNED`; Mailpit yalnızca SMTP test alıcısıdır, gerçek posta sunucusu değildir |
 | Orkestrasyon | k3s (K8S01, ileri aşama) | Tasarım |
 | Kaynak kontrolü | Git, GitHub | Yerel depo; uzak depo yok, push yok |

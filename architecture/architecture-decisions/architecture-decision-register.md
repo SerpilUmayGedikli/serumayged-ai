@@ -1,6 +1,6 @@
 # Architecture Decision Register (Phase 21.9)
 
-**Date:** 2026-11-09 (approvals 2026-11-16; reviewed Phase 21.10) · **Status: ADR-P21-001 ... 009 are `APPROVED` by the owner (one by one, 2026-11-16) and applied (section 12); ADR-P21-010 and ADR-P21-011 are `NEEDS_USER_APPROVAL` (sections 13 and 14).** An approval records the decision; the affected files were changed in a separate step on 2026-11-16 (section 12).
+**Date:** 2026-11-09 (approvals 2026-11-16; reviewed Phase 21.10) · **Status: ADR-P21-001 ... 009 are `APPROVED` by the owner (one by one, 2026-11-16) and applied (section 12); ADR-P21-010 and ADR-P21-011 were `NEEDS_USER_APPROVAL` until 2026-12-01 and are now `APPROVED` by the owner (sections 13 and 14; the decision is recorded, nothing was installed or deployed).** An approval records the decision; the affected files were changed in a separate step on 2026-11-16 (section 12).
 **Scope:** options and recommendations for the nine open architecture questions found by the Phase 21.8 audit (`docs/testing/phase-21.8-consistency-privacy-audit.md`, findings F1-F12). No file other than this register, the public-release plan and the CI plan was created or changed; no configuration, source code, DNS, hosts file, firewall or service was touched.
 
 ## 0. How to read this register
@@ -25,8 +25,8 @@
 | ADR-P21-007 | DB access vs Compose | WEB01 is not a DB client; container clients via a dedicated internal data network; host-run clients only via loopback-only publication, each with approval | **APPROVED 2026-11-16** (applied 2026-11-16) |
 | ADR-P21-008 | SEC01 / AUTO01 | Logical roles hosted on SGAI-LNX01 (WSL2), not additional servers: "11 logical servers + 2 logical roles" | **APPROVED 2026-11-16** (applied 2026-11-16) |
 | ADR-P21-009 | Nginx DNS names | Keep the separate concepts; plan one CNAME `web` -> `sgai-web01`; no DNS for `health`, `app`, `api` | **APPROVED 2026-11-16** (applied 2026-11-16) |
-| ADR-P21-010 | Backup flow direction (FW-004) | No recommendation is final: the documents conflict (pull in FW-004, push in the database diagram); push with write-only credentials is the likely fit for Restic | NEEDS_USER_APPROVAL |
-| ADR-P21-011 | Restic adoption prerequisites | Adopt only after disk/repository target, key management and a restore test are defined; nothing is installed | NEEDS_USER_APPROVAL |
+| ADR-P21-010 | Backup flow direction (FW-004) | Option C now (no cross-zone backup rule while everything runs on one laptop), option B (push from each source zone to BKP01) when a separate backup host exists; pull (A) is not extended | **APPROVED 2026-12-01** |
+| ADR-P21-011 | Restic adoption prerequisites | Adoption *planning* approved: repository on a user-provided external drive; repository password in a password manager plus an offline copy; installation and the restore test still need separate approval | **APPROVED 2026-12-01** |
 | ADR-P21-012 | SGAI-MON01 logging pipeline (Alloy agent, Loki access through Grafana only) | Log agent Grafana Alloy `v1.22.0` self-logs only; Loki internal; Grafana the only host port (`127.0.0.1:3000`); no Docker socket; Promtail not used | **APPROVED 2026-11-18** |
 | ADR-P21-013 | Agent-assisted infrastructure ontology (RDF/SHACL, deterministic agents) | Schema, SHACL rules and competency queries in `architecture/ontology/`; extraction is deterministic stdlib code with no LLM; the two SHACL findings are recorded as a baseline; no runtime or deployment effect | NEEDS_USER_APPROVAL |
 
@@ -208,7 +208,7 @@ Regression test: `tests/phase_21/test_architecture_decisions.py` (verified again
 
 ## 13. ADR-P21-010 - Direction of the backup flow (FW-004)
 
-**Status: NEEDS_USER_APPROVAL.** Nothing is changed by this record; the rule stays as written until the owner decides.
+**Status: APPROVED by the owner on 2026-12-01** (approval given in chat): option **C now, B later**. While every logical server runs on one laptop, no cross-zone backup rule is needed and FW-004 applies only once SGAI-BKP01 is a separate host; when that happens, each source zone pushes to the backup repository on BKP01 (option B, `<source zone> -> Backup VLAN 80`); the pull model (A) is not extended. Drafted in Phase 21.10 as NEEDS_USER_APPROVAL; the evidence and options below are kept as written. No firewall, network or configuration was applied: the rules remain design data.
 
 **Evidence.**
 
@@ -233,7 +233,9 @@ The direction is therefore **not decided by the evidence**: two documents say pu
 
 ## 14. ADR-P21-011 - Restic adoption prerequisites
 
-**Status: NEEDS_USER_APPROVAL.** ADR-P21-002 (approved) made Restic the single primary *candidate*; it is **not selected, not installed and has never run**. This record lists what must be settled before installation is even proposed. Nothing here is implemented.
+**Status: APPROVED by the owner on 2026-12-01** (approval given in chat) for adoption *planning*, with two prerequisites chosen: **repository target** = a user-provided external drive (not the project/Git disk; the drive is not yet available, so this row stays open in practice); **key management** = the repository password kept in a password manager plus an offline copy, never in Git, on the repository medium or in any tracked file. Not approved by this record: installing Restic on the host, scheduling, and the restore test; each needs its own approval. The Phase 21.28 DR drill used Restic inside a disposable lab container only (`DRILL_PASS`, lab evidence), which does not count as adoption. Drafted in Phase 21.10 as NEEDS_USER_APPROVAL; the original text follows unchanged.
+
+Original text: ADR-P21-002 (approved) made Restic the single primary *candidate*; it is **not selected, not installed and has never run**. This record lists what must be settled before installation is even proposed. Nothing here is implemented.
 
 | Prerequisite | Requirement | State |
 |---|---|---|
@@ -242,7 +244,7 @@ The direction is therefore **not decided by the evidence**: two documents say pu
 | Encryption key management | Restic repositories are always encrypted; losing the repository password makes the data unrecoverable; the password must be kept outside Git, outside the repository medium and outside any tracked `.env` or Compose file (for example in a password manager plus an offline copy); owner and recovery procedure must be named; rotation by adding/removing keys *(upstream feature)* | `NOT_DEFINED` |
 | Scope | what is protected: configuration and documentation are already versioned in Git; the real candidates are `pg_dump` artefacts and local `.env` files (the latter only with care); datasets, model weights and logs are excluded by policy | `NOT_DEFINED` |
 | Restore test | a documented restore into an empty, isolated directory, with `restic check` and a checksum comparison against the source, recorded as evidence; no restore over live data; RPO/RTO set before the test (`backup-retention-policy.md` marks several values `NOT_DEFINED until restore test`) | `NOT_RUN` |
-| Flow direction | ADR-P21-010 | `NEEDS_USER_APPROVAL` |
+| Flow direction | ADR-P21-010 | `APPROVED` 2026-12-01 (C now, B later) |
 | Installation | a pinned release from the upstream project (Windows or WSL), verified signature, installed only with the owner's approval; no package manager action is taken by documentation work | not approved |
 | Scheduling and resources | runs only while no other heavy profile is active (resource policy); CPU/RAM/IO use not measured | not measured |
 | Retention | map the retention table (7 daily/4 weekly/3 monthly for PostgreSQL metadata, others `NOT_DEFINED`) to Restic forget/prune rules after the restore test | `NOT_DEFINED` |

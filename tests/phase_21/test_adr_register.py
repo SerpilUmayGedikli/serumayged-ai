@@ -46,7 +46,8 @@ for line in index.splitlines():
 assert set(idx_status) == set(ids) | {"ADR-006", "ADR-007"}, idx_status
 for adr in ids:
     assert idx_status[adr] == reg_status[adr], f"{adr}: README index says {idx_status[adr]}, register says {reg_status[adr]}"
-assert reg_status["ADR-P21-010"] == "NEEDS_USER_APPROVAL" and reg_status["ADR-P21-011"] == "NEEDS_USER_APPROVAL"
+# ADR-P21-010 and ADR-P21-011 were NEEDS_USER_APPROVAL until the owner approved them on 2026-12-01.
+assert reg_status["ADR-P21-010"] == "APPROVED" and reg_status["ADR-P21-011"] == "APPROVED"
 assert all(reg_status[f"ADR-P21-{n:03d}"] == "APPROVED" for n in range(1, 10))
 
 # --- APPROVED only with explicit approval evidence in the record --------------------------------------------------------------
@@ -77,7 +78,7 @@ assert not unknown, f"references to non-existent ADR ids: {unknown[:5]}"
 
 # --- other documents agree with the register -----------------------------------------------------------------------------------------
 fw = text("architecture/firewall-policy.md")
-assert "ADR-P21-010" in fw and "unresolved" in fw
+assert "ADR-P21-010" in fw and "APPROVED" in fw and "not an active rule" in fw
 status_doc = text("docs/project/project-status.md")
 assert "ADR-P21-010" in status_doc and "ADR-P21-011" in status_doc and "no remote" in status_doc.lower()
 release = text("docs/project/public-repository-readiness.md")
